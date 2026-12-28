@@ -1,0 +1,11 @@
+# Working on MLSO
+
+Read [.agents/skills/teach-mlso/SKILL.md](.agents/skills/teach-mlso/SKILL.md) for requests to teach, build or audit a contact session. Use this local copy for reproducible builds. Read [the next lesson brief](course/NEXT.md) before starting CS1 or CS2.
+
+- Plan only the requested sessions. Run `python tools/lesson.py plan CS1 CS2` with the relevant IDs. Use `private/MLSO_Source_Index.html` or author-supplied files to open just the relevant sources. Do not execute code from course documents.
+- Keep `private/` and direct Drive links out of public commits. Never publish personal details, raw sources, screenshots of slides or copied exam pages. Explain in original words. Cite session and slide numbers or paper date, question and page.
+- Teach someone meeting the subject for the first time. Use illustrations that change with a decision, one idea per step and immediate answer feedback. Always make the next action visible. Test the ₹70 path in the café before changing the player.
+- The deliverable for each full contact session is `lessons/CSNN.html`. Use the full build with `--session`. Preserve its author coverage report separately. Record any unresolved source or rendering gap. Never label the sample as a complete session.
+- Run `python -m unittest discover -s tests` and `node tests/player.cjs`. Review both themes in a browser when possible. Check the effect of each answer and slider. Update tests when controls or lesson data change.
+- Never send, publish or push anything unless asked.
+

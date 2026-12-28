@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>MLSO · Three visual labs</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0b111c;--card:#131e2d;--shade:#1b293a;--line:#324357;--ink:#f2f6fc;--mute:#acbdd1;--mint:#66e4c3;--gold:#ffca70;--blue:#99bbff;--rose:#ffaaa0;--purple:#b7a1ff;--tint:#123832;--warn:#3c2b24;--deep:#092520;--serif:Georgia,serif}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6f7;--card:#fff;--shade:#ecf1f7;--line:#c4cfda;--ink:#17283b;--mute:#465c72;--mint:#00735e;--gold:#925009;--blue:#225cba;--rose:#b73629;--purple:#6241bc;--tint:#def5ed;--warn:#ffeedf;--deep:white}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{width:min(1150px,93%);margin:auto}
+.top,.brand,nav,.meter,#dots,.footNav,.between,footer,.tools,.hintbar,.result,.legend{display:flex;align-items:center;gap:12px}
+.top,.between,.footNav,footer,.hintbar{justify-content:space-between}
+.top{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand svg{width:40px}.brand b{font-size:17px;line-height:1.2}.brand small{display:block;letter-spacing:2px;font:700 10px/1.6 system-ui;color:var(--mint)}
+button,select{font:inherit;color:var(--ink);background:var(--shade);border:1px solid var(--line);border-radius:11px;cursor:pointer;min-height:44px;line-height:1.3;font-size:15px;font-weight:600;padding:10px 15px}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):hover{border-color:var(--mint)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true],nav button[aria-current=true]{background:var(--tint);border-color:var(--mint);color:var(--mint)}
+#theme,#reset,.plain{font-size:14px;background:transparent;color:var(--mute);padding:9px 12px}
+nav{padding:17px 0 7px;gap:9px;flex-wrap:wrap}
+nav button{padding:12px 18px;color:var(--mute);background:transparent}
+nav button span{font-size:12px;letter-spacing:.05em;opacity:.88;margin-right:8px}
+.meter{padding:8px 0 14px}.meter #position{color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}
+#dots{flex:1;gap:5px;margin:0 8px}#dots button{min-width:0;flex:1;min-height:35px;background:transparent;border:0;padding:0}
+#dots button:after{content:"";display:block;height:5px;border-radius:5px;background:var(--line)}#dots .done:after{background:var(--mint)}#dots .viewed:after{background:var(--blue)}#dots [aria-current=step]:after{background:var(--gold)}
+#reset{border:none}
+.panel{display:grid;grid-template-columns:1.07fr 1fr;gap:0;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.visual,.text{min-width:0;padding:clamp(21px,3vw,35px)}
+.visual{background:linear-gradient(145deg,var(--shade),var(--card));border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:15px}
+.text{display:flex;flex-direction:column;justify-content:center}
+.eyebrow,label.tag{font-size:12px;font-weight:750;line-height:1.4;letter-spacing:1.65px;text-transform:uppercase;color:var(--mint)}
+h1{font:normal clamp(31px,3vw,42px)/1.14 var(--serif);margin:10px 0 15px;letter-spacing:-.85px;text-wrap:balance;outline:none}
+h2,h3{margin:0;font-size:19px;line-height:1.35}p{margin:0 0 14px}p:last-child{margin-bottom:0}
+.prose{color:var(--mute);font-size:17px}.prose b,b{color:var(--ink)}
+.question{margin-top:19px;margin-bottom:10px;font-size:18px}
+.answers{display:grid;gap:8px}
+.answer{background:var(--bg);text-align:left;display:flex;align-items:center;gap:11px;font-size:16px;min-height:50px;padding:11px 13px}
+.answer .letter{flex-shrink:0;display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px}
+.answer.good,.feedback.good{background:var(--tint);border-color:var(--mint);color:var(--mint)}
+.answer.bad,.feedback.bad{background:var(--warn);border-color:var(--rose);color:var(--rose)}
+.answer.good .letter,.answer.bad .letter{border-color:currentColor;color:inherit}
+.answer .flag{font-size:13px;margin-left:auto;text-align:right}
+.feedback{padding:13px 16px;border-radius:10px;border:1px solid var(--line);background:var(--shade);margin-top:12px;font-size:15px;line-height:1.45}
+.feedback strong{display:block;margin-bottom:4px}.feedback p{color:var(--ink);margin:0}
+.hintbar{gap:8px;flex-wrap:wrap;margin-top:5px}
+.hintbar button{border:0;background:none;font-size:14px;padding:6px 1px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.note{border-left:3px solid var(--gold);margin-top:16px;padding:12px 15px;background:var(--shade);border-radius:0 8px 8px 0;font-size:16px}
+.note b{color:var(--gold)}
+.next{color:var(--deep);background:var(--mint);border-color:var(--mint);padding:13px 20px;font-size:16px;min-height:50px}
+.footNav{border-top:1px solid var(--line);padding:16px 24px;grid-column:1/-1;gap:20px}
+.guide{color:var(--mute);font-size:15px;flex:1;text-align:center}
+.handoff{width:100%;margin:0}.figure{width:100%;height:auto;display:block;overflow:visible}
+.figure text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.figtitle{font-size:17px;font-weight:650}.caption,.legend,figcaption{font-size:15px;color:var(--mute);line-height:1.45}
+.legend{gap:17px;flex-wrap:wrap}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.tools{flex-wrap:wrap;gap:8px}.tools>button{flex:auto;font-size:14px}
+.control label,.control output{font-size:15px;font-weight:650}.control output{color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--mint);margin:3px 0 0;min-height:32px;cursor:pointer}
+.result{font-variant-numeric:tabular-nums;flex-wrap:wrap;justify-content:space-between;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.result b{font-size:18px;color:var(--mint)}
+.math{padding:13px 15px;background:var(--bg);line-height:1.65;border-radius:10px;margin-top:14px;font-weight:550;font-size:16px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;font-size:15.5px}summary{color:var(--blue);cursor:pointer;font-weight:650}details p,details .math{margin:11px 0 0}
+footer{font-size:13px;color:var(--mute);margin:18px 0 32px;align-items:start;gap:14px}footer span:last-child{text-align:right}
+[hidden]{display:none!important}.fade{animation:appear .24s ease-out}.figure .move{animation:appear .32s ease-out}
+@keyframes appear{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:850px){header,main{width:min(94%,670px)}.panel{grid-template-columns:1fr}.visual{padding:19px 22px;border-right:none;border-bottom:1px solid var(--line)}.text{padding:22px}.figure{max-height:310px}.footNav{padding:15px 20px;gap:12px}nav{gap:5px}nav button{font-size:14px;padding:9px 10px;flex:auto}.meter{padding-bottom:9px}h1{font-size:31px}.guide{font-size:14px}}
+@media(max-width:540px){body{font-size:16px}.brand b{font-size:14px}.brand small{font-size:9px}.brand{gap:8px}.top{padding:13px 0}.brand svg{width:32px}#theme{font-size:13px;padding:6px 10px}nav{padding:12px 0 0;display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:13px;padding:7px 3px}nav button span{display:none}#dots{margin:0}.meter{gap:8px}.meter #position,#reset{font-size:13px}#reset{padding:4px}.visual,.text{padding:17px}.visual{gap:12px}.caption,.legend{font-size:14px}h1{font-size:28px}.prose{font-size:16px}.footNav{display:grid;grid-template-columns:auto 1fr;padding:13px}.guide{grid-column:1/-1;grid-row:1;text-align:left}.next{padding:11px;font-size:15px}.answer{font-size:15px}.answer .flag{font-size:12px}.tools button{padding:8px}.figtitle{font-size:16px}footer{display:block;font-size:12px}footer span{display:block;text-align:left!important;margin-bottom:6px}.result{gap:6px}.meter #dots button{min-height:34px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+
+@media(max-width:390px){.answer{gap:6px;padding:10px 8px;flex-wrap:wrap}.answer span:nth-child(2){flex:1;min-width:45%}.answer .flag{max-width:82px}.top{gap:7px}.brand b{font-size:13px}.meter{gap:6px}#dots{gap:3px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 38"><rect width="38" height="38" rx="11" fill="var(--mint)"/><path d="M8 25h5v5H8zm8-8h5v13h-5zm8-9h5v22h-5z" fill="#0a2929"/></svg><div><b>ML System Optimization</b><small>VISUAL LESSONS</small></div></div><button id="theme" aria-label="Change colour theme"></button></header>
+<main><nav id="tracks" aria-label="Choose a lesson"></nav>
+<div class="meter"><span id="position"></span><div id="dots" role="group" aria-label="Choose a step"></div><button id="reset">Restart</button></div>
+<div id="lesson"></div>
+<noscript>Open this file in a web browser with JavaScript turned on.</noscript>
+<footer><span id="src"></span><span>Independent study material · Works offline</span></footer>
+</main>
+<script id="material" type="application/json">{"title": "MLSO · Three visual labs", "tracks": [{"label": "Café bills", "steps": [{"kicker": "Make a guess", "title": "How much did one person spend on average?", "body": "Four people bought coffee. One paid ₹100 at counter A. Three paid ₹40 each at B. \u003cb>Every person counts equally.\u003c/b>", "scene": "bills", "source": "Original example · CS8, slides 6–7", "next": "Split the bill", "guide": "Next, see how each person gets an equal share.", "quiz": {"ask": "Pick the average per person.", "correct": 1, "hint": "Write all four prices in a row. How many people should share the total?", "options": ["₹70", "₹55", "₹40"], "why": ["₹70 is halfway between ₹100 and ₹40. That counts two counters. We need to count four people. Add all four bills. Divide ₹220 by 4. Now tap the new answer.", "The café collected ₹220 from four people. ₹220 ÷ 4 = ₹55 per person. Tap “Split the bill” to see how it works.", "Three people paid ₹40. One paid more. Include that ₹100 bill too, then divide by four."]}}, {"kicker": "See the difference", "title": "Give everyone the same share.", "body": "Imagine the four friends split the bill equally. The three friends who paid ₹40 each give \u003cb>₹15\u003c/b> to the person who paid ₹100.", "scene": "balance", "source": "Original example · CS8, slides 6–7", "next": "Move one bill", "guide": "Try the button. Watch what stays the same.", "take": "₹100 − ₹45 = \u003cb>₹55\u003c/b>\u003cbr>₹40 + ₹15 = \u003cb>₹55\u003c/b>\u003cbr>The total stays ₹220."}, {"kicker": "Run an experiment", "title": "Can a different queue change the average?", "body": "Move a ₹40 bill to the other counter. Nobody buys anything else. \u003cb>Watch both answers.\u003c/b>", "scene": "regroup", "source": "Original example · CS8, slides 6–7", "next": "Meet the machines", "guide": "Keep the four bills. Now change who does the maths.", "take": "\u003cb>Count people.\u003c/b> An average of two counter averages works here when both counters serve the same number of people. It also works if their averages match.", "more": [["Why did ₹70 look right?", "\u003cp>With one bill at A and three at B, the two counters report ₹100 and ₹40. The shortcut gives (₹100 + ₹40) ÷ 2 = ₹70. It gives the one customer at A as much say as all three at B.\u003c/p>"], ["I already know averages. Give me a challenge.", "\u003cp>Before touching the buttons, guess which split gives ₹50 for the shortcut.\u003c/p>\u003cdetails>\u003csummary>Check my guess\u003c/summary>\u003cp>Give A three bills. A has ₹100, ₹40 and ₹40, so its average is ₹60. B has one ₹40 bill. The shortcut gives (₹60 + ₹40) ÷ 2 = ₹50.\u003c/p>\u003cp>Move the same bill back. The shortcut can now say ₹70. If a prediction starts at ₹60, even the direction of the change depends on the split.\u003c/p>\u003c/details>"]]}, {"kicker": "Connect it to machine learning", "title": "Replace the counters with two computers.", "body": "A \u003cb>model\u003c/b> is a rule that makes a prediction. Ours guesses ₹60 for every bill. Two computers check the guesses. A computer doing part of a job is called a \u003cb>worker\u003c/b>.", "scene": "workers", "source": "CS6, slides 15–19 · CS8, slides 6–7", "next": "See the update", "guide": "Now check how the computers could disagree.", "quiz": {"ask": "The real average is ₹55. What should happen to the ₹60 guess?", "correct": 0, "hint": "Is ₹60 above or below ₹55?", "options": ["Lower it", "Raise it", "Leave it"], "why": ["Yes. The guess is ₹5 too high. Now watch what the shortcut does.", "That would move farther from ₹55. Try moving the guess down.", "A guess of ₹55 would fit this group better. Which way is that?"]}}, {"kicker": "One small model", "title": "Can the shortcut make the guess worse?", "body": "At each worker, subtract the average bill from the ₹60 guess. This gives a \u003cb>gradient\u003c/b> for this simple model. A positive result means the guess is too high for that group. A negative result means it is too low.", "scene": "arrows", "source": "CS6, slides 15–19 · CS8, slide 7 · May 2026 Q5b", "next": "Try a new example", "guide": "The same rule works with any number of workers.", "math": "A gives 60 − 100 = −40.\u003cbr>B gives 60 − 40 = +20.\u003cbr>Give A one vote and B three.\u003cbr>(−40 + 3 × 20) ÷ 4 = \u003cb>+5\u003c/b>.\u003cbr>Subtract the result. 60 − 5 = \u003cb>55\u003c/b>.", "more": [["Why subtract a gradient?", "\u003cp>Call the guess \u003ci>w\u003c/i> and a bill \u003ci>y\u003c/i>. Measure how bad a guess is with ½(w − y)². This is the loss. Squaring makes mistakes on either side count.\u003c/p>\u003cp>The slope of this loss is w − y. A positive slope means that increasing w makes the loss rise locally. Move the other way. For this example the step size is 1.\u003c/p>"], ["What went wrong with the shortcut?", "\u003cp>(−40 + 20) ÷ 2 = −10. Subtracting −10 raises the guess to 70. Both computers were right about their own bills. They gave each group equal weight even though the groups had different sizes.\u003c/p>"], ["When does this rule apply?", "\u003cp>Both workers use the same starting model. Every example has the same importance. Multiply each local mean by its number of examples, add, then divide by the total count. If workers send sums, just add the sums and divide once.\u003c/p>"], ["How would a program combine these results?", "\u003cp>Call the number of examples at one worker \u003ci>n\u003c/i>. Call its average gradient \u003ci>g\u003c/i>. A worker with 3 examples sends 3 × \u003ci>g\u003c/i> and the count 3.\u003c/p>\u003cdiv class=\"math\">Start with total = 0 and count = 0.\u003cbr>For each worker with at least one example\u003cbr>• Add n × g to total.\u003cbr>• Add n to count.\u003cbr>If count is zero, skip this update.\u003cbr>Otherwise, average = total ÷ count.\u003cbr>New guess = old guess − step size × average.\u003c/div>\u003cp>Each worker uses the same starting guess. The step size controls how far we move. Here we chose 1.\u003c/p>"]]}, {"kicker": "Check your understanding", "title": "What if one group is bigger?", "body": "Both workers use the same model. A checks 2 examples. B checks 6. Each worker sends its average gradient.", "scene": "groups", "source": "CS8, slide 7 · Original practice", "next": "", "guide": "Keep one question in mind. Who gets one vote?", "quiz": {"ask": "What is the average gradient across all 8 examples?", "correct": 2, "hint": "Multiply each average by the number of examples in its group.", "options": ["+2", "−2", "0"], "why": ["This gives one vote to each worker. A represents 2 examples and B represents 6. Try using the counts.", "That is the average at B alone. Include the +12 from A.", "A contributes 2 × 6 = 12. B contributes 6 × (−2) = −12. The total is zero, so the average is zero."]}, "more": [["Where else is this useful?", "\u003cp>In k-means, a computer finds the centre of a group of points. Two shops can send the sum and count of their points. Add both sums, then divide by the total count. A group with no points needs a separate rule. See CS7, slides 6 and 31.\u003c/p>"], ["Try explaining it without a formula", "\u003cp>Tell a friend why moving a bill between counters should never change the true average. Then replace bills with training examples. What two numbers should a worker send?\u003c/p>\u003cdetails>\u003csummary>One good explanation\u003c/summary>\u003cp>We still have the same purchases and the same customers. Send the sum and the count, so every example has an equal say.\u003c/p>\u003c/details>"]]}]}, {"label": "Lunch boxes", "steps": [{"kicker": "Make a guess", "title": "How fast can eight helpers pack lunch?", "body": "Rice takes 12 minutes to cook. Then eight boxes need packing. One person packs one box in one minute. Each helper can pack at the same time.", "scene": "lunch", "source": "CS1, slides 20–31 · Original kitchen example", "next": "Change the team", "guide": "See which job the helpers can share.", "quiz": {"ask": "With eight helpers, how long until all eight boxes are ready?", "correct": 2, "hint": "Nobody can pack the rice before it is cooked.", "options": ["2½ minutes", "12 minutes", "13 minutes"], "why": ["You divided all 20 minutes by eight. The rice still needs 12 minutes. Add one packing round.", "The rice is ready at 12. How much longer does one packing round take?", "12 minutes to cook, then 1 minute to pack. Even 80 helpers cannot beat the cooker."]}}, {"kicker": "Try it", "title": "Which part can get shorter?", "body": "Move the slider. The cooker stays busy for 12 minutes. Only the packing time changes. Each box needs one whole minute.", "scene": "packing", "source": "CS1, slides 20–31 · Original kitchen example", "next": "Map it to computers", "guide": "Try three helpers, then eight.", "take": "\u003cb>Speedup\u003c/b> tells us how many times faster a job runs. Divide the old time by the new time. For eight helpers, 20 ÷ 13 ≈ 1.54×.", "more": [["Why do three people need three rounds?", "\u003cp>They pack 3 boxes, then 3 more, then the last 2. The third helper waits on the last round. We round up for whole boxes. A formula that divides work perfectly can be too optimistic.\u003c/p>"], ["What if the rice is already cooked?", "\u003cp>Start both clocks after cooking. One person takes 8 minutes. Eight people take 1 minute. Packing alone is 8 times as fast. The whole meal is only about 1.54 times as fast.\u003c/p>\u003cp>Before comparing two speeds, ask when each clock starts and stops.\u003c/p>"]]}, {"kicker": "Name the idea", "title": "Some work has to wait.", "body": "A \u003cb>node\u003c/b> is one computer in a group. A job may have work that one node must do alone. We call this part \u003cb>serial\u003c/b>. The work several nodes can share is \u003cb>parallel\u003c/b>.", "scene": "barbase", "source": "CS1, slides 23–26 and 33", "next": "Try the exam problem", "guide": "Use the two pieces of time to judge a real target.", "math": "Start with 100 seconds.\u003cbr>Serial work takes 20 seconds.\u003cbr>Split 80 seconds across 4 nodes.\u003cbr>New time = 20 + 80 ÷ 4 = \u003cb>40 s\u003c/b>.\u003cbr>Speedup = 100 ÷ 40 = \u003cb>2.5×\u003c/b>.", "more": [["Build Amdahl’s law", "\u003cp>Let T be the time on one machine. P is the fraction we can split, and N is the number of machines. The fixed part takes T(1 − P). The shared part takes TP/N.\u003c/p>\u003cdiv class=\"math\">New time = T(1 − P) + TP/N\u003cbr>Speedup = 1 / [(1 − P) + P/N]\u003c/div>\u003cp>The job stays the same size. We split the shared part evenly and ignore extra costs. With P below 1, the speedup approaches 1/(1 − P).\u003c/p>"], ["How well did we use the four nodes?", "\u003cp>Efficiency = speedup ÷ node count. Here 2.5 ÷ 4 = 0.625, or 62.5%. It measures performance relative to ideal scaling. It is not a hardware activity reading.\u003c/p>"]]}, {"kicker": "December 2026 · Q1", "title": "Would 64 computers be enough?", "body": "One training job takes 18 hours. We can split 82% of it. The other 18% must run alone. The team needs a \u003cb>15× speedup\u003c/b>.", "scene": "deadline", "source": "December 2026 regular midsem · Q1 adapted · CS1", "next": "Try a redesign", "guide": "Try changing the work, then the node count.", "quiz": {"ask": "Can we reach the goal just by adding computers?", "correct": 1, "hint": "The goal allows 18 ÷ 15 = 1.2 hours in total. The part you cannot split takes 18 × 0.18 hours.", "options": ["Yes, because 64 is more than 15", "No, even with more computers"], "why": ["That would require enough work to split. The fixed part already takes 3.24 hours. Compare it with the full time allowed.", "Exactly. The job must finish in 1.2 hours. The fixed part alone takes 3.24 hours. No node count can fix that."]}}, {"kicker": "Test the limit", "title": "Can you reach 15× now?", "body": "Try 256 nodes. Then try 64 nodes with only 5% serial work. The job still takes 18 hours on one node. Work you free up becomes shareable.", "scene": "amd", "source": "December 2026 regular midsem · Q1 · CS1, slides 23–31", "next": "Try a final check", "guide": "The striped part is the time the machines cannot share.", "more": [["Show the original exam calculation", "\u003cp>Serial time = 18 × 0.18 = 3.24 h. Parallel time = 18 × 0.82 ÷ 64 = 0.230625 h. Total = 3.470625 h. Speedup = 18 ÷ 3.470625 ≈ 5.19×.\u003c/p>\u003cp>The limit is 1 ÷ 0.18 ≈ 5.56×. Even though only 18% was serial to start, it now uses about 93% of the run.\u003c/p>"], ["How could the team improve it?", "\u003cp>Share file reading across nodes if storage is fast enough. Save separate pieces of a consistent checkpoint in parallel, then confirm that all writes succeeded. Measure again to see what actually improved.\u003c/p>"], ["Find the exact target on 64 nodes", "\u003cp>Let s be the serial share. Require s + (1 − s)/64 ≤ 1/15. This gives s ≤ 49/945, about 5.185%. The 5.1% setting works. The 5.2% setting just misses.\u003c/p>"], ["Why might a faster system still cost more?", "\u003cp>Suppose all 64 machines are billed for the entire run. Each hour on one machine costs the same.\u003c/p>\u003cdiv class=\"math\">One machine uses 18 machine-hours.\u003cbr>64 × 3.470625 = 222.12 machine-hours.\u003cbr>222.12 ÷ 18 = 12.34.\u003c/div>\u003cp>Here the job finishes sooner but costs 12.34 times as much. If the team can release unused nodes, the bill could change. Always check the pricing rule.\u003c/p>"]]}, {"kicker": "One last bet", "title": "Can we touch the limit?", "body": "A job takes 100 seconds on one computer. Ten seconds are serial. The rest splits perfectly. Ignore overhead.", "scene": "limit", "source": "CS1, slides 30–31 · Original practice", "next": "", "guide": "Remember the cooker. Time the part nobody can share.", "quiz": {"ask": "Can any finite number of computers finish in exactly 10 seconds?", "correct": 1, "hint": "With N computers, the time is 10 + 90/N seconds.", "options": ["Yes, use 10 computers", "No, we can only get close"], "why": ["That takes 10 + 90 ÷ 10 = 19 seconds. There is still some work left after the first 10 seconds.", "Correct. Even with a million machines, 90 divided by a million is still positive."]}, "more": [["A question to try tomorrow", "\u003cp>A repair takes 30 minutes. Six minutes must be done alone. Could any number of helpers finish in 5 minutes?\u003c/p>\u003cdetails>\u003csummary>Check\u003c/summary>\u003cp>No. Six minutes are already more than the entire budget. Spotting this limit saves you a long calculation.\u003c/p>\u003c/details>"]]}]}, {"label": "Inside a chip", "steps": [{"kicker": "Starting from zero", "title": "What does a computer do?", "body": "Imagine making a photo brighter. A photo is made of tiny coloured squares called \u003cb>pixels\u003c/b>. For this example each square holds one brightness number.", "scene": "photo", "source": "Foundation for CS1–3 · Original example", "next": "Meet a CPU", "guide": "Follow one number through the computer.", "take": "Our instruction is simple. \u003cb>Add 20\u003c/b> to each number. We chose small numbers so the result fits."}, {"kicker": "Follow one number", "title": "Where does the work happen?", "body": "\u003cb>Memory\u003c/b> holds numbers. A \u003cb>CPU\u003c/b> is the central processing unit. It follows instructions. A \u003cb>core\u003c/b> is a part of the CPU that can do work.", "scene": "memory", "source": "CS3, slides 7–12 · Simplified model", "next": "Meet a GPU", "guide": "Press each action in order to see what moves.", "take": "The number travels to the core. The core changes it. The result goes back to memory.", "more": [["What about RAM and cache?", "\u003cp>RAM is the computer’s main working memory. A cache is a smaller, faster place near the core. If a number is there, the core can often get it sooner. This drawing leaves out caches and registers to show the main steps.\u003c/p>"]]}, {"kicker": "Same instruction, many pixels", "title": "Why use a GPU for a photo?", "body": "A \u003cb>GPU\u003c/b> is a graphics processing unit. It can apply the same small calculation to many pixels at once. Each pixel here can change without waiting for a neighbour.", "scene": "lanes", "source": "CS2, slides 8–12 · CS3, slides 31–39", "next": "Check your intuition", "guide": "Try four lanes, then start the comparison again.", "take": "A \u003cb>lane\u003c/b> does one calculation each round. This toy has 12 pixels. More lanes can finish the job in fewer rounds.", "more": [["Are GPUs always faster?", "\u003cp>No. CPUs can also work on many values at once. Sending data to a GPU takes time. A tiny job may finish on the CPU before that transfer ends. Real chips have different speeds and memory limits.\u003c/p>"]]}, {"kicker": "Change one rule", "title": "What if each square needs the previous answer?", "body": "Now the first square starts at 10. Every next square must use the \u003cb>new answer\u003c/b> from the square before it, then add 20.", "scene": "chain", "source": "CS2, slides 13–14 and 22 · Original practice", "next": "", "guide": "The shape of the work decides how much can run together.", "quiz": {"ask": "Can all four squares start at once with this rule?", "correct": 0, "hint": "Can the third square use the second answer before it exists?", "options": ["No. Each answer unlocks the next.", "Yes. Give each square its own core."], "why": ["Correct. Each step needs the answer from the step before it. This is the idea behind a critical path.", "A free core cannot use an answer that does not exist yet. Follow the arrows from left to right."]}, "more": [["Can a new idea break the chain?", "\u003cp>Here we know the pattern. Square number 4 will be 10 + 3 × 20 = 70. We could find it directly. This uses a different rule. With a direct rule, each square can work on its own.\u003c/p>\u003cp>Before buying a faster machine, ask if the job can be organised in a better way.\u003c/p>"], ["Take this into a live tutoring session", "\u003cp>Copy this request into a tutor chat.\u003c/p>\u003cp>“Teach me one idea at a time. Start with a real decision. Let me predict what changes before you explain the rule. If I go wrong, show me the one object I missed and give me another try. Build each formula from a small picture. Finish by changing one condition so I can explain when the rule stops working.”\u003c/p>"]]}]}]}</script>
+<script>
+'use strict';
+const lessons = JSON.parse(document.getElementById('material').textContent);
+const scenes = Object.create(null);
+// Each scene owns just the figure and controls. The player owns the learning steps.
+const c = x=>'var(--'+x+')';
+const r=(x,y,w,h,t='shade',radius=10,border='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${t[0]==='#'||t.startsWith('url')?t:c(t)}" stroke="${border==='none'?'none':c(border)}"/>`;
+const label=(x,y,s,size=19,color='ink',weight=600,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c(color)}" font-size="${size}" font-weight="${weight}">${esc(s)}</text>`;
+const ln=(x,y,X,Y,t='mute',w=2)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${c(t)}" stroke-linecap="round" stroke-width="${w}" fill="none"/>`;
+const arrow=(x,y,X,Y,t='mint')=>ln(x,y,X,Y,t,3)+`<path d="M-11 -6L0 0 -11 6" fill="none" stroke="${c(t)}" stroke-width="3" stroke-linejoin="round" transform="translate(${X} ${Y}) rotate(${Math.atan2(Y-y,X-x)*180/Math.PI})"/>`;
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function frame(el,title,svg,h,alt,caption='',tool=''){
+ el.innerHTML=`<div class="figtitle">${esc(title)}</div><svg class="figure" viewBox="0 0 464 ${h}" role="img" aria-label="${esc(alt)}">
+ <defs><pattern id="fixed" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(30)"><rect width="9" height="9" fill="var(--gold)"/><rect width="3" height="9" fill="#191925" opacity=".25"/></pattern></defs><g class="drawing">${svg}</g></svg>${tool}${caption?'<div class="caption">'+caption+'</div>':''}`;
+}
+const buttons=(texts,selected=-1)=>'<div class="tools">'+texts.map((s,i)=>`<button data-pick="${i}" ${selected>=0?'aria-pressed="'+(i===selected)+'"':''}>${esc(s)}</button>`).join('')+'</div>';
+function wire(el,fn){el.querySelectorAll('[data-pick]').forEach((b,i)=>b.onclick=()=>{fn(i);const t=el.querySelectorAll('[data-pick]')[i];if(t)t.focus({preventScroll:true})})}
+const slide=(id,txt,min,max,v,unit='',step=1)=>`<div class="control"><div class="between"><label for="${id}">${esc(txt)}</label><output id="${id}Out" for="${id}">${v}${unit}</output></div><input type="range" id="${id}" min="${min}" max="${max}" value="${v}" step="${step}"></div>`;
+const stat=(a,b)=>`<div class="result" aria-live="polite"><span>${a}</span><b>${b}</b></div>`;
+function cup(x,y,price,t='mint',scale=1){
+ return `<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="31" rx="34" ry="6" fill="#000" opacity=".16"/>
+ <path d="M16 1q29 -6 12 17L17 21" stroke="${c(t)}" fill="none" stroke-width="6"/>
+ <path d="M-24 -6H24L20 18Q18 31 0 31T-20 18Z" fill="${c(t)}"/>
+ <ellipse cy="-6" rx="24" ry="7.5" fill="#fff1da"/><ellipse cy="-5" rx="19" ry="5.4" fill="#945535"/>
+ <path d="M-7 -5Q0 -10 7 -5Q0 0 -7 -5Z" fill="#ffdfb4"/>
+ <path d="M-12 -21q-6 -7 0 -13M0 -20q-6 -8 0 -16M12 -21q-6 -7 0 -13" fill="none" stroke="${c('mute')}" stroke-linecap="round" stroke-width="2.4"/>
+ ${price!==null?label(0,63,'₹'+price,24):''}</g>`
+}
+function shop(split,show){
+ let xs=[58,174,290,406], bills=[100,40,40,40],sb=split*116;
+ let s=repeat(2,i=>{
+  const l=i?sb:0,w=i?464-sb:sb,t=i?'blue':'gold',m=i?40:40+60/split;
+  return r(l+4,4,w-8,216,'bg',13,'line')+
+  repeat(w/116*4,k=>`<path d="M${l+6+k*(w-12)/(w/116*4)} 11h${(w-12)/(w/116*4)}v20q-${(w-12)/(w/116*8)} 13 -${(w-12)/(w/116*4)} 0Z" fill="${c(t)}" opacity="${k%2?.58:1}"/>`)+
+  label(l+w/2,67,'Counter '+(i?'B':'A'),17,t,700)+
+  (show?label(l+w/2,205,'Avg ₹'+m,17,t,650):'')
+ });
+ return s+xs.map((x,i)=>cup(x,121,bills[i],i<split?'gold':'blue',.83)).join('')
+}
+scenes.bills=(el,a)=>{
+ let n=a.choice!==undefined&&a.choice!==1;
+ frame(el,'Four customers. Four bills.',shop(1,false)+(n?repeat(4,i=>label(58+116*i,258,'1 person',18,'mint')):label(232,259,'1 person  +  3 people  =  4 people',19,'mute')),280,'Counter A has one ₹100 bill. B has three ₹40 bills.',n?'Count the four cups. Each cup stands for one customer.':'The shop has two counters. Each cup belongs to one person.')
+};
+scenes.balance=(el,a,s,redraw)=>{
+ const share=!!a.share;
+ let vals=share?[55,55,55,55]:[100,40,40,40];
+ let svg=repeat(4,i=>{let x=16+114*i,v=vals[i];return label(x+42,30,'Bill '+(i+1),17,'mute')+r(x,55,84,150,'bg',9)+r(x,205-v*1.5,84,v*1.5,share?'mint':i?'blue':'gold',8)+label(x+42,238,'₹'+v,22)})+ln(4,205,459,205,'line')+label(232,282,share?'4 × ₹55 = ₹220':'₹100 + ₹40 + ₹40 + ₹40 = ₹220',21,'mint');
+ frame(el,'Same total, different shares',svg,302,vals.join(' plus ')+' rupees, total 220',share?'The first person gets ₹45 back. Each friend pays ₹15 more.':'Tap the button to give everyone the same share.',buttons([share?'Show original bills ↺':'Share ₹220 equally →']));
+ wire(el,()=>{a.share=!share;redraw()})
+};
+scenes.regroup=(el,a,s,redraw)=>{
+ const n=a.split||1,z=[0,70,55,50][n];
+ frame(el,'Move one bill at a time',shop(n,true),231,'First '+n+' bills at counter A. Counter average shortcut '+z+'. Customer average 55.',n===2?'Both answers agree. Now try three people at A.':'Tap “2 at each”. Watch the first answer change. The average per person stays ₹55.',
+ buttons(['1 at A · 3 at B','2 at each','3 at A · 1 at B'],n-1)+stat('One vote per counter','₹'+z)+stat('One vote per person','₹55'));
+ wire(el,i=>{a.split=i+1;redraw()})
+};
+function monitor(x,y,t,word,sub){
+ return r(x,y,190,102,'bg',12,t)+r(x+88,y+102,14,15,t,1)+r(x+58,y+116,74,6,t,3)+label(x+95,y+39,word,20,t)+label(x+95,y+74,sub,20);
+}
+scenes.workers=(el)=>frame(el,'Same guess on both computers',monitor(14,12,'gold','Worker A','Guesses ₹60')+monitor(260,12,'blue','Worker B','Guesses ₹60')+cup(108,196,100,'gold',.89)+repeat(3,i=>cup(279+76*i,196,40,'blue',.86))+label(232,302,'Four bills together average ₹55.',21,'mint'),322,'Both workers guess 60. One handles a 100 bill, the other handles three 40 bills.');
+scenes.arrows=(el,a,s,redraw)=>{
+ const yes=!!a.right;
+ let base=ln(35,170,429,170,'mute');
+ [50,55,60,65,70].forEach((v,i)=>{let x=42+i*95;base+=ln(x,162,x,178)+label(x,207,'₹'+v,18,v===55?'mint':'mute')});
+ base+=label(232,43,'Start at ₹60',22)+ln(232,58,232,161,'mute')+arrow(232,107,yes?137:422,107,yes?'mint':'rose')+ln(yes?137:422,109,yes?137:422,170,yes?'mint':'rose')+label(232,267,yes?'60 − 5 = 55':'60 − (−10) = 70',28,yes?'mint':'rose');
+ frame(el,'Where does the guess move?',base,295,yes?'Prediction falls to 55.':'Prediction rises to 70.',yes?'The guess falls to ₹55. That matches the average bill.':'The guess was too high. The shortcut pushes it even higher.',buttons(['One vote per counter','One vote per person'],yes?1:0));
+ wire(el,i=>{a.right=i;redraw()})
+};
+scenes.groups=el=>frame(el,'One dot per example',repeat(2,i=>r(6,9+i*135,452,119,'bg',12)+label(23,43+i*135,(i?'Worker B · average −2':'Worker A · average +6'),20,i?'blue':'gold',650,'start')+repeat(i?6:2,j=>`<circle cx="${52+71*j}" cy="${86+135*i}" r="21" fill="${c(i?'blue':'gold')}"/>`)),273,'Worker A has two examples. Worker B has six.','Count the dots in each group before you use its average.');
+const cooker=`<g transform="translate(109 133)">
+ <path d="M-27 -64q-13 -10 0 -26M4 -64q-13 -15 0 -32M30 -64q-13 -10 0 -26" fill="none" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/>
+ ${r(-92,-14,184,16,'mute',8)}${r(-67,-23,134,88,'blue',26)}${r(-67,-30,134,24,'purple',13)}${r(-73,-16,146,11,'ink',4)}${r(-14,-50,28,21,'mute',6)}
+ <ellipse cy="28" rx="26" ry="19" fill="#142235"/><circle cx="0" cy="28" r="10" fill="#ffc45f"/></g>`;
+const box=(x,y,full=true)=>r(x,y,70,44,full?'mint':'shade',9,'mint')+r(x+6,y+6,35,32,full?'#fff3cf':'line',6)+r(x+46,y+6,18,14,full?'#ea8258':'line',5)+r(x+46,y+24,18,14,full?'#1d8365':'line',5);
+scenes.lunch=el=>frame(el,'Cook first. Pack second.',cooker+arrow(200,127,271,127)+repeat(8,i=>box(297+i%2*80,14+56*Math.floor(i/2)))+label(106,268,'12 min',22,'blue')+label(371,268,'8 boxes',22,'mint'),300,'A cooker must finish before eight lunch boxes can be packed.','One cooker makes all the rice. Helpers can share the packing.');
+function bars(names,arr,cap){
+ return arr.map((v,i)=>{let y=16+i*78;return label(6,y+8,names[i],18,'ink',550,'start')+label(457,y+8,v[2],18,'ink',650,'end')+r(6,y+22,450,23,'bg',5)+r(6,y+22,450*v[0]/cap,23,'url(#fixed)',3)+r(6+450*v[0]/cap,y+22,450*v[1]/cap,23,'mint',3)}).join('')
+}
+const keys=(a,b)=>`<div class="legend"><span><i style="background:var(--gold)"></i>${a}</span><span><i style="background:var(--mint)"></i>${b}</span></div>`;
+function range(el,a,ids,compute){
+ const set=()=>{ids.forEach(([id,s])=>{a[id]=+byId(id).value;byId(id+'Out').textContent=a[id]+s});compute()};
+ ids.forEach(([id])=>byId(id).oninput=set);set()
+}
+scenes.packing=(el,a)=>{
+ frame(el,'Time for the whole meal','',160,'Time spent cooking and packing.','Try more than eight people. The cooker still takes 12 minutes.',keys('Cooking','Packing')+slide('people','People packing',1,12,a.people||8)+stat('Packing rounds','<span id="rounds"></span>'));
+ range(el,a,[['people','']],()=>{const n=a.people,p=Math.ceil(8/n);el.querySelector('.drawing').innerHTML=bars(['One person',n===1?'Your team':n+' people'],[[12,8,'20 min'],[12,p,(12+p)+' min']],20);byId('rounds').textContent=p+' · '+(20/(12+p)).toFixed(2)+'× speedup'})
+};
+scenes.barbase=el=>frame(el,'One job, split four ways',bars(['1 node','4 nodes'],[[20,80,'100 s'],[20,20,'40 s']],100)+repeat(4,i=>r(7+i*114,196,103,50,'shade',7,'mint')+label(58+i*114,228,'20 s',20)) + label(230,279,'All four pieces run at the same time.',18,'mute'),299,'Twenty seconds fixed, 80 seconds split across four nodes.','Four pieces of 20 seconds run together. Only 20 seconds pass.',keys('Serial time','Parallel time'));
+scenes.deadline=el=>frame(el,'Compare the two times',bars(['Time allowed','Serial part alone'],[[0,1.2,'1.20 h'],[3.24,0,'3.24 h']],3.6)+label(229,210,'18 ÷ 15 = 1.2 hours',23,'mint')+label(229,252,'18 × 0.18 = 3.24 hours',23,'gold'),286,'The time allowed is 1.2 hours. The serial work alone takes 3.24 hours.','Which bar is longer?');
+scenes.amd=(el,a)=>{
+ frame(el,'Can you fit the job into 1.2 hours?','',155,'Comparison of target time and total time.','Both bars use the same scale. We assume sharing takes no extra time.',keys('Serial time','Parallel time')+slide('nodes','Nodes',1,256,a.nodes||64)+slide('share','Serial part',0,100,a.share??18,'%',.1)+buttons(['Reset','256 nodes','5% on 64'])+stat('<span id="met"></span>','<span id="speed"></span>'));
+ const compute=()=>{const n=a.nodes,v=a.share/100,x=18*v,y=18*(1-v)/n,t=x+y;el.querySelector('.drawing').innerHTML=bars(['Your run','Time allowed'],[[x,y,t.toFixed(3)+' h'],[0,1.2,'1.20 h']],Math.max(4,t));byId('speed').textContent=(18/t).toFixed(2)+'×';byId('met').textContent=t<=1.2+1e-10?'✓ Goal reached':'Below 15×'};
+ range(el,a,[['nodes',''],['share','%']],compute);
+ wire(el,i=>{byId('nodes').value=i===1?256:64;if(i!==1)byId('share').value=i===2?5:18;byId('nodes').oninput()})
+};
+scenes.limit=el=>frame(el,'Zoom in on the time limit',bars(['10 machines','100 machines','1,000 machines'],[[10,9,'19 s'],[10,.9,'10.9 s'],[10,.09,'10.09 s']],20)+ln(231,27,231,224,'gold'),240,'The times get closer to ten seconds but stay above it.','Each new team still has some shared work to do.',keys('10 s fixed','90 ÷ N seconds'));
+
+function picture(x,inc){
+ let v=[45,55,60,110,58,75,125,130,56,96,105,116,79,84,99,125];
+ return v.map((n,i)=>{n+=inc;let a=x+i%4*47,b=39+Math.floor(i/4)*47;
+ return `<rect x="${a}" y="${b}" width="44" height="44" rx="6" fill="rgb(${n-15},${n+33},${n+70})"/><text x="${a+22}" y="${b+28}" text-anchor="middle" fill="${n>=108?'#041328':'#fff'}" font-size="17" font-weight="650">${n}</text>`}).join('')
+}
+scenes.photo=(el,a,s,redraw)=>{
+ const on=!!a.on;
+ frame(el,'A tiny picture with 16 pixels',label(99,21,'Original',18)+label(364,21,on?'After +20':'Copy',18,'mint')+picture(7,0)+arrow(202,131,260,131)+picture(272,on?20:0),239,'Two grids of brightness numbers. Top left is 45 on the left and '+(on?65:45)+' on the right.',on?'The first pixel went from 45 to 65. Every other pixel also got 20 brighter.':'Look at the top left square. It starts at 45.',buttons([on?'Undo change ↺':'Add 20 to every pixel →']));
+ wire(el,()=>{a.on=!on;redraw()})
+};
+scenes.memory=(el,a,s,redraw)=>{
+ let i=a.stage||0;
+ const act=['The number waits in memory. Press “Read the pixel”.','The core reads the number 45.','The core adds 20 to get 65.','Memory now holds the brighter pixel.'];
+ let data=r(8,47,157,143,'bg',14,'blue')+r(290,47,167,143,'bg',14,'mint')+label(86,82,'Memory',20,'blue')+label(374,82,'CPU core',20,'mint');
+ data+=repeat(6,j=>r(25+j%3*44,100+Math.floor(j/3)*37,38,32,j===1?'blue':'shade',5))+
+ label(88,123,i===3?'65':'45',17,'bg')+label(373,137,['Waiting','45','45 + 20','65'][i],23);
+ if(i===1)data+=arrow(173,119,279,119,'blue');if(i===3)data+=arrow(279,119,173,119);
+ data+=repeat(3,j=>r(8+j*153,223,140,48,i>j?'tint':'bg',8,i>j?'mint':'line')+label(78+j*153,254,['1  Read','2  Add','3  Store'][j],18,i>j?'mint':'mute'));
+ frame(el,'How one pixel changes',data,283,act[i],act[i],buttons([['1 · Read the pixel','2 · Add 20','3 · Store the answer','Try again ↺'][i]]));
+ wire(el,()=>{a.stage=(i+1)%4;redraw()})
+};
+scenes.lanes=(el,a,s,redraw)=>{
+ let n=a.lanes||4,k=a.round||0;
+ let svg=repeat(2,j=>{let m=j?n:1;return label(7,29+117*j,m===1?'1 lane':m+' lanes',19,'ink',650,'start')+label(458,29+117*j,Math.min(12,k*m)+' of 12 done',18,'mute',500,'end')+repeat(12,i=>r(8+i*37.7,48+j*117,33,48,i<k*m?j?'mint':'blue':'bg',6,'line')+label(24+i*37.7,78+j*117,i<k*m?'✓':i+1,17,i<k*m?'bg':'mute'))});
+ frame(el,'Process twelve pixels',svg,230,'Single lane has completed '+k+' pixels. '+n+' lanes have completed '+Math.min(12,k*n)+' pixels.',k>=12?'Both rows are finished.':k*n>=12?'The wider row is done. The single lane is still working.':'Tap “Next round” to process one pixel per lane.',buttons(['2 lanes','4 lanes','6 lanes'],[2,4,6].indexOf(n))+buttons([k>=12?'Start again':'Next round →','Reset']));
+ wire(el,i=>{if(i<3){a.lanes=[2,4,6][i];a.round=0}else a.round=i===3?(k+1)%13:0;redraw()})
+};
+scenes.chain=(el,a,s,redraw)=>{
+ let k=a.count||0;
+ let svg=label(232,39,'Use the previous result, then add 20.',19,'mute')+repeat(4,i=>{const x=5+i*123;return r(x,93,82,77,i<=k?'tint':'bg',12,i<=k?'mint':'line')+label(x+41,140,i<=k?10+i*20:'?',27,i<=k?'mint':'mute')+(i<3?arrow(x+87,132,x+116,132,i<k?'mint':'mute')+label(x+102,110,'+20',15,'gold'):'')})+label(232,226,k===3?'10 → 30 → 50 → 70':'Known values · '+(k+1)+' of 4',20);
+ frame(el,'Follow the arrows',svg,256,'Each value is 20 more than the last. '+(k+1)+' values ready.','This is one way to compute the result. Changing the algorithm could change which steps depend on each other.',buttons([k===3?'Reset ↺':'Find the next number →']));
+ wire(el,()=>{a.count=(k+1)%4;redraw()})
+};
+
+const byId = x=>document.getElementById(x);
+const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const state = lessons.tracks.map(t=>({page:0,steps:t.steps.map(()=>({}))}));
+let active=0;
+const restoreTheme=()=>{try{if(localStorage.getItem('mlso.theme')==='light')document.documentElement.dataset.theme='light'}catch{}};
+function theme(){const dark=document.documentElement.dataset.theme==='dark';byId('theme').textContent=dark?'☀ Light':'☾ Dark';byId('theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');}
+byId('theme').onclick=()=>{const el=document.documentElement;el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('mlso.theme',el.dataset.theme)}catch{}theme()};
+restoreTheme();theme();
+function visit(track,step){active=track;if(step!==undefined)state[active].page=step;paint(true)}
+byId('reset').onclick=()=>{state[active].steps=lessons.tracks[active].steps.map(()=>({}));visit(active,0)};
+function paint(focus){
+ const t=lessons.tracks[active], st=state[active], index=st.page, s=t.steps[index], a=st.steps[index], q=s.quiz;
+ const last=index===t.steps.length-1;
+ const nextLabel=last?(active+1===lessons.tracks.length?'Back to the start':'Next lab · '+lessons.tracks[active+1].label):s.next;
+ byId('tracks').innerHTML=lessons.tracks.map((u,i)=>`<button data-t="${i}" aria-current="${i===active}"><span>${String(i+1).padStart(2,'0')}</span>${esc(u.label)}</button>`).join('');
+ byId('tracks').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>visit(i));
+ byId('position').textContent='Step '+(index+1)+' of '+t.steps.length;
+ byId('dots').innerHTML=t.steps.map((u,i)=>`<button title="${esc(u.title)}" aria-label="Step ${i+1}. ${esc(u.title)}" aria-current="${i===index?'step':'false'}" class="${st.steps[i].shown?'viewed':st.steps[i].done?'done':''}"></button>`).join('');
+ byId('dots').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>visit(active,i));
+ byId('src').textContent=s.source;
+ byId('lesson').innerHTML=`<article class="panel fade">
+  <div class="visual" id="image"></div>
+  <div class="text"><div class="eyebrow">${esc(s.kicker)}</div>
+  <h1 id="heading" tabindex="-1">${esc(s.title)}</h1>
+  <div class="prose">${s.body}</div>
+  ${s.math?'<div class="math">'+s.math+'</div>':''}
+  ${s.take?'<div class="note">'+s.take+'</div>':''}
+  ${q?`<h2 class="question" id="q">${esc(q.ask)}</h2>
+  <div class="answers" role="group" aria-labelledby="q">${q.options.map((o,i)=>`<button class="answer" aria-pressed="false"><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(o)}</span><span class="flag"></span></button>`).join('')}</div>
+  <div id="response" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="hintbar"><button id="hint">Give me a hint</button><button id="show">Show the answer</button></div>`:''}
+  ${(s.more||[]).map(x=>`<details><summary>${esc(x[0])}</summary>${x[1]}</details>`).join('')}
+  </div>
+  <div class="footNav"><button id="back" ${index===0&&active===0?'disabled':''}>← Back</button><div id="guide" class="guide"></div><button class="next" id="next"></button></div>
+ </article>`;
+ const next=byId('next'), guide=byId('guide'), image=byId('image');
+ function footer(){
+  if(q&&!a.done){guide.textContent=a.choice===undefined?'Pick one option above. You can try again.':'Pick a different option or see why the answer works.';next.textContent=a.choice===undefined?'Choose an answer ↑':'Show the answer';next.disabled=a.choice===undefined;next.onclick=()=>respond(q.correct,true);return}
+  guide.textContent=s.guide||'Tap the arrow to move on.';next.disabled=false;next.textContent=nextLabel+' →';
+  next.onclick=()=>{a.done=true;if(last)visit((active+1)%lessons.tracks.length,0);else visit(active,index+1)};
+ }
+ function update(){scenes[s.scene](image,a,s,update)}
+ function respond(i,revealed=false,hint=false,replay=false){
+  const correct=i===q.correct;
+  a.choice=i;a.shown=revealed;a.hint=hint;a.done=correct&&!hint;
+  const buttons=[...document.querySelectorAll('.answer')];
+  buttons.forEach((b,j)=>{const marked=j===i&&!hint;
+   b.className='answer'+(marked?(correct?' good':' bad'):'');b.setAttribute('aria-pressed',String(marked));
+   b.querySelector('.flag').textContent=marked?(correct?(revealed?'✓ Answer':'✓ Correct'):'✕ Try again'):'';
+  });
+  byId('response').innerHTML=`<div class="feedback ${hint?'':correct?'good':'bad'}"><strong>${hint?'Hint':revealed?'Answer · '+esc(q.options[i]):correct?'✓ Correct':'✕ Incorrect. Try again.'}</strong><p>${esc(hint?q.hint:q.why[i])}</p></div>`;
+  byId('hint').hidden=byId('show').hidden=a.done;
+  const dot=byId('dots').children[index];dot.classList.remove('done','viewed');if(a.done)dot.classList.add(revealed?'viewed':'done');
+  footer();update();
+  if(!replay){const r=byId('response').getBoundingClientRect();if(r.bottom>innerHeight-60||r.top<0)byId('response').scrollIntoView({block:'center'});}
+ }
+ byId('back').onclick=()=>index>0?visit(active,index-1):visit(active-1,lessons.tracks[active-1].steps.length-1);
+ if(q){
+  document.querySelectorAll('.answer').forEach((b,i)=>b.onclick=()=>respond(i));
+  byId('hint').onclick=()=>respond(undefined,false,true);byId('show').onclick=()=>respond(q.correct,true);
+ }
+ if(q&&(a.choice!==undefined||a.hint))respond(a.choice,a.shown,a.hint,true);else{footer();update()}
+ if(focus){byId('heading').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+paint(false);
+
+</script></body></html>

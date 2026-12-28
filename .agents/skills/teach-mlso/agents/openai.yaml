@@ -1,0 +1,4 @@
+interface:
+  display_name: "MLSO Visual Lessons"
+  short_description: "Turn real MLSO slides into guided HTML lessons"
+  default_prompt: "Use $teach-mlso to build a beginner-friendly, illustrated MLSO contact session from verified slides and past papers."

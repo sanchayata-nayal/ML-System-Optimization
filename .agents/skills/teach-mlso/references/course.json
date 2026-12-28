@@ -1,0 +1,2137 @@
+{
+  "sources": {
+    "cs01.pptx": {
+      "file": "MLSO_Session_1.pptx",
+      "bytes": 3363807,
+      "sha256": "8d539b31c3fefdcb082fcf9ac2f68b3e2b724594fc3f08743badd099ebfe8085",
+      "pages": 36
+    },
+    "cs01.pdf": {
+      "file": "MLSO - Session 01 - Performance Metrics and Complexity Analysis.pdf",
+      "bytes": 1753112,
+      "sha256": "04189e19da81ba5472a3aa548932ee33f2da43142f990ae513efd0500db0d1ae",
+      "pages": 36
+    },
+    "cs02.pptx": {
+      "file": "MLSO_Session_2.pptx",
+      "bytes": 1481242,
+      "sha256": "ec8eeff021ac83a38d21d2e5a9dbbbd61aacebe8914b4d2e47c71406a241b1b9",
+      "pages": 29
+    },
+    "cs02.pdf": {
+      "file": "MLSO - Session 02 - Parallelization Paradigms.pdf",
+      "bytes": 947158,
+      "sha256": "69f2b5f4204d4775a149d9d7653d48fe0b293e5171f7b2a1ed4e0dee86d88abd",
+      "pages": 29
+    },
+    "cs03.pptx": {
+      "file": "MLSO_Session_3.pptx",
+      "bytes": 2856042,
+      "sha256": "7c8d44dcc428c4af45f38ab259d4554d17618dd72631a7fde2bc53b93b8ebafc",
+      "pages": 45
+    },
+    "cs03.pdf": {
+      "file": "MLSO - Session 03 - Multicore CPU and GPU Architectures.pdf",
+      "bytes": 1358741,
+      "sha256": "bb60424dc7d11ad8a210808a2f0ae7df98a49bdce59fc2438376ce101f0391e3",
+      "pages": 45
+    },
+    "cs04.pptx": {
+      "file": "MLSO_Session_4.pptx",
+      "bytes": 11961350,
+      "sha256": "af45f19b1630cd2d4da30d1b111094fda48ab377b509dc642e6fbbb16848dbed",
+      "pages": 45
+    },
+    "cs04.pdf": {
+      "file": "MLSO - Session 04 - Clusters, AI Accelerators and Parallel kNN.pdf",
+      "bytes": 1279548,
+      "sha256": "754f0355bea6b27c4ecd694ce1c8b98cf0783978e7c4d01abca769a923159aaf",
+      "pages": 45
+    },
+    "cs05.pptx": {
+      "file": "MLSO_Session_5.pptx",
+      "bytes": 1334905,
+      "sha256": "169e29681167a5ba69734857c992b2676927b8a3f5400a709a67ec2c9db66a6b",
+      "pages": 26
+    },
+    "cs05.pdf": {
+      "file": "MLSO - Session 05 - Parallel Trees and Random Forests.pdf",
+      "bytes": 852567,
+      "sha256": "0b25621032c6cf8b0e875374402550afcd5a6676376dc58e068ab933d9abe12b",
+      "pages": 26
+    },
+    "cs06.pptx": {
+      "file": "MLSO_Session_6.pptx",
+      "bytes": 1403398,
+      "sha256": "bfeb084394ccf53161856fcb8ae6b628a7eabc34cc62300ac73538f6e680252e",
+      "pages": 30
+    },
+    "cs06.pdf": {
+      "file": "MLSO - Session 06 - Parallel SVM and Gradient Descent.pdf",
+      "bytes": 1094458,
+      "sha256": "50a38f35579cd621fdb3085cbda3e90491aefca10ee1115f70610c606b899925",
+      "pages": 30
+    },
+    "cs07.pdf": {
+      "file": "MLSO - Session 07 - Parallel K-Means Clustering.pdf",
+      "bytes": 1067298,
+      "sha256": "a510b82bc68b8e178eb265391a40cf4071b1153cac4cf32bc231b9613ea78a0c",
+      "pages": 35
+    },
+    "cs08.pdf": {
+      "file": "MLSO - Session 08 - Distributed Training Strategies.pdf",
+      "bytes": 1016636,
+      "sha256": "81c0b144ee36ed49101a519704d591e73c70471fcf44b4b242eddf5ed763185a",
+      "pages": 36
+    },
+    "dec.pdf": {
+      "file": "MLSO - Dec 2026 - Midsem Regular.pdf",
+      "bytes": 127542,
+      "sha256": "9e31476f1bf095a3d99fb26372698abc686ceafa2b92ca82da38438ce70b9625",
+      "pages": 2
+    },
+    "march.pdf": {
+      "file": "MLSO - Mar 2026 - Midsem Regular.pdf",
+      "bytes": 269011,
+      "sha256": "400a49f4dad0659e0027cd5ab3b9197adf889af0c64488e42abbb3aab70675b9",
+      "pages": 2
+    },
+    "june.pdf": {
+      "file": "MLSO - Jun 2025 - Midsem Regular.pdf",
+      "bytes": 141694,
+      "sha256": "5fb1f515061bfa62d6b43033175c44c1959ab0eb29d36f1be216054cd1b5832c",
+      "pages": 2
+    },
+    "may.pdf": {
+      "file": "MLSO - May 2026 - Endsem Regular.pdf",
+      "bytes": 200661,
+      "sha256": "fa408a0a477f22506c2410cfd03a582f841a30129208ecb623530e4c741ef64b",
+      "pages": 3
+    },
+    "sepR.pdf": {
+      "file": "MLSO - Sep 2025 - Endsem Regular.pdf",
+      "bytes": 234164,
+      "sha256": "cfc3f0d24b7de85c2a4698f627040b5620b9d1edf9ca11610b8f719e5a887090",
+      "pages": 2
+    },
+    "sepM.pdf": {
+      "file": "MLSO - Sep 2025 - Endsem Makeup.pdf",
+      "bytes": 141791,
+      "sha256": "d560edcfc400efc1e058f9d7d6cb228abf2195e612da8a27898ee6c1ebf25a6f",
+      "pages": 2
+    },
+    "nums.pdf": {
+      "file": "MLSO - Slide Numerical Questions - Sessions 01-08.pdf",
+      "bytes": 96886,
+      "sha256": "8050408a3b13fad384d5d33925a015fbadee421ba94aaa10169f5a723f154eed",
+      "pages": 23
+    },
+    "handout.pdf": {
+      "file": "Handout - ML System Optimization.pdf",
+      "bytes": 324570,
+      "sha256": "ac8c1c0ba15824623e99e888b0df4e4bd77c345a692b2c1f21c4c9ad4b749619",
+      "pages": 13
+    },
+    "scope.txt": {
+      "file": "mlso prof announcement.txt",
+      "bytes": 318
+    }
+  },
+  "units": {
+    "cs01": {
+      "title": "How long will the job take?",
+      "source": "cs01.pptx",
+      "pages": "cs01.pdf",
+      "status": "original + PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            5
+          ],
+          "focus": "Why performance matters. Doubling the input, capacity, response time, limits of scaling"
+        },
+        {
+          "pages": [
+            6,
+            9
+          ],
+          "focus": "Time complexity. Growth, O, Ω, Θ, best/average/worst cases, searches and sorting"
+        },
+        {
+          "pages": [
+            10,
+            13
+          ],
+          "focus": "Input, auxiliary and stack space. Scalars, arrays, tables, recursion and memory limits"
+        },
+        {
+          "pages": [
+            14,
+            16
+          ],
+          "focus": "Batch size, throughput and latency. Counts, clocks and overlapping requests"
+        },
+        {
+          "pages": [
+            17,
+            19
+          ],
+          "focus": "Little’s law, steady flow, mean vs percentile, queue vs system, units and comparisons"
+        },
+        {
+          "pages": [
+            20,
+            22
+          ],
+          "focus": "Measured speedup, ideal speedup, worker count and what cannot be shared"
+        },
+        {
+          "pages": [
+            23,
+            29
+          ],
+          "focus": "Fixed-work Amdahl model. Fractions, stage times, video rendering and serial bottlenecks"
+        },
+        {
+          "pages": [
+            30,
+            31
+          ],
+          "focus": "Limiting speedup and infeasible goals"
+        },
+        {
+          "pages": [
+            32,
+            34
+          ],
+          "focus": "Efficiency, wasted capacity, sensitivity to serial work and overhead"
+        },
+        {
+          "pages": [
+            35,
+            36
+          ],
+          "focus": "Real ML examples. Link runtime, memory and user experience"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 1,
+          "slides": [
+            4
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 1,
+          "slides": [
+            8
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 1,
+          "slides": [
+            11
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 1,
+          "slides": [
+            14
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 1,
+          "slides": [
+            15
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 1,
+          "slides": [
+            16
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 2,
+          "slides": [
+            20
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 2,
+          "slides": [
+            21,
+            22
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 2,
+          "slides": [
+            24
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 2,
+          "slides": [
+            25,
+            26,
+            31,
+            33
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 2,
+          "slides": [
+            27,
+            28,
+            29
+          ]
+        }
+      ]
+    },
+    "cs02": {
+      "title": "Which jobs can run together?",
+      "source": "cs02.pptx",
+      "pages": "cs02.pdf",
+      "status": "original + PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            4
+          ],
+          "focus": "A job, a worker, a dependency. Same job vs different jobs"
+        },
+        {
+          "pages": [
+            5,
+            7
+          ],
+          "focus": "Decomposition, serial floor, coordination, finite differences, derivative and integer optimum"
+        },
+        {
+          "pages": [
+            8,
+            10
+          ],
+          "focus": "Data-level parallelism. Array kernels, uneven loads, ideal time and bandwidth cap"
+        },
+        {
+          "pages": [
+            11,
+            12
+          ],
+          "focus": "Local sums and tree reduction. Work, depth, efficiency and data examples"
+        },
+        {
+          "pages": [
+            13,
+            15
+          ],
+          "focus": "Task parallelism. Sum vs maximum, critical path, imbalance and idle time"
+        },
+        {
+          "pages": [
+            16,
+            18
+          ],
+          "focus": "Round robin, longest job first, lower and greedy upper bounds, overhead and granularity"
+        },
+        {
+          "pages": [
+            19,
+            22
+          ],
+          "focus": "Algorithm-specific parallelism. Merge sort, recurrence, dependency graph, work, span and Brent bounds"
+        },
+        {
+          "pages": [
+            23,
+            25
+          ],
+          "focus": "Block products, accumulation, Strassen’s seven products, recursion and work trade-offs"
+        },
+        {
+          "pages": [
+            26,
+            29
+          ],
+          "focus": "Split and combine, examples, compare paradigms and choose a strategy"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 3,
+          "slides": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 3,
+          "slides": [
+            8
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 3,
+          "slides": [
+            9
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 3,
+          "slides": [
+            10
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 3,
+          "slides": [
+            11
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 3,
+          "slides": [
+            14,
+            18
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 3,
+          "slides": [
+            15
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 4,
+          "slides": [
+            16,
+            17
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 4,
+          "slides": [
+            18
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 4,
+          "slides": [
+            20
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 4,
+          "slides": [
+            21,
+            22
+          ]
+        },
+        {
+          "id": "Q12",
+          "bank_page": 4,
+          "slides": [
+            22
+          ]
+        },
+        {
+          "id": "Q13",
+          "bank_page": 4,
+          "slides": [
+            23
+          ]
+        },
+        {
+          "id": "Q14",
+          "bank_page": 4,
+          "slides": [
+            24,
+            25
+          ]
+        }
+      ]
+    },
+    "cs03": {
+      "title": "Why do chips wait?",
+      "source": "cs03.pptx",
+      "pages": "cs03.pdf",
+      "status": "original + PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            8
+          ],
+          "focus": "CPU, cores, power limits, compute and memory units"
+        },
+        {
+          "pages": [
+            9,
+            15
+          ],
+          "focus": "Caches, locality, shared DRAM, controller, bandwidth, interconnects, coherence and false sharing"
+        },
+        {
+          "pages": [
+            16,
+            19
+          ],
+          "focus": "Processes, threads, life cycle, mapping and scheduling"
+        },
+        {
+          "pages": [
+            20,
+            24
+          ],
+          "focus": "Five pipeline stages, cycles, registers, clock, hazards, latency and throughput"
+        },
+        {
+          "pages": [
+            25,
+            30
+          ],
+          "focus": "Scalar, SIMD, MIMD, vector addition and the multi-core model"
+        },
+        {
+          "pages": [
+            31,
+            36
+          ],
+          "focus": "GPU, SIMT, divergence, memory levels, coalescing, banks, occupancy and latency hiding"
+        },
+        {
+          "pages": [
+            37,
+            39
+          ],
+          "focus": "Bandwidth limits, transfers, memory optimisation and when acceleration pays off"
+        },
+        {
+          "pages": [
+            40,
+            45
+          ],
+          "focus": "Cluster types, communication, sharing, scheduling and hardware choice"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 5,
+          "slides": [
+            6
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 5,
+          "slides": [
+            10
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 5,
+          "slides": [
+            11
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 5,
+          "slides": [
+            13
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 5,
+          "slides": [
+            14
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 5,
+          "slides": [
+            15
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 5,
+          "slides": [
+            19
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 5,
+          "slides": [
+            21,
+            22
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 6,
+          "slides": [
+            23
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 6,
+          "slides": [
+            24
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 6,
+          "slides": [
+            24
+          ]
+        },
+        {
+          "id": "Q12",
+          "bank_page": 6,
+          "slides": [
+            26
+          ]
+        },
+        {
+          "id": "Q13",
+          "bank_page": 6,
+          "slides": [
+            30
+          ]
+        },
+        {
+          "id": "Q14",
+          "bank_page": 6,
+          "slides": [
+            32
+          ]
+        },
+        {
+          "id": "Q15",
+          "bank_page": 6,
+          "slides": [
+            32
+          ]
+        },
+        {
+          "id": "Q16",
+          "bank_page": 6,
+          "slides": [
+            34
+          ]
+        },
+        {
+          "id": "Q17",
+          "bank_page": 6,
+          "slides": [
+            35
+          ]
+        },
+        {
+          "id": "Q18",
+          "bank_page": 7,
+          "slides": [
+            35
+          ]
+        },
+        {
+          "id": "Q19",
+          "bank_page": 7,
+          "slides": [
+            36
+          ]
+        },
+        {
+          "id": "Q20",
+          "bank_page": 7,
+          "slides": [
+            37
+          ]
+        },
+        {
+          "id": "Q21",
+          "bank_page": 7,
+          "slides": [
+            38
+          ]
+        },
+        {
+          "id": "Q22",
+          "bank_page": 8,
+          "slides": [
+            39
+          ]
+        },
+        {
+          "id": "Q23",
+          "bank_page": 8,
+          "slides": [
+            41
+          ]
+        },
+        {
+          "id": "Q24",
+          "bank_page": 8,
+          "slides": [
+            42
+          ]
+        },
+        {
+          "id": "Q25",
+          "bank_page": 8,
+          "slides": [
+            43
+          ]
+        },
+        {
+          "id": "Q26",
+          "bank_page": 8,
+          "slides": [
+            44
+          ]
+        }
+      ]
+    },
+    "cs04": {
+      "title": "When does moving data cost more than computing?",
+      "source": "cs04.pptx",
+      "pages": "cs04.pdf",
+      "status": "original + PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            10
+          ],
+          "focus": "Distributed memory, startup plus bytes, strong and weak scaling, efficiency and cluster costs"
+        },
+        {
+          "pages": [
+            11,
+            17
+          ],
+          "focus": "TPU motivation, specialisation, systolic array, memory and processor comparison"
+        },
+        {
+          "pages": [
+            18,
+            26
+          ],
+          "focus": "TPU generations, units, trends, edge devices and the limits of peak specifications"
+        },
+        {
+          "pages": [
+            27,
+            35
+          ],
+          "focus": "Emerging CPU designs, SoCs, NPU, energy, buses, data movement and resource allocation"
+        },
+        {
+          "pages": [
+            36,
+            39
+          ],
+          "focus": "Distance, nearest neighbours, votes, regression and tie handling"
+        },
+        {
+          "pages": [
+            40,
+            45
+          ],
+          "focus": "Work, data partition, local top k, merging, communication, latency and hardware choice"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 9,
+          "slides": [
+            6
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 9,
+          "slides": [
+            7,
+            9
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 9,
+          "slides": [
+            8
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 9,
+          "slides": [
+            10
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 9,
+          "slides": [
+            13
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 9,
+          "slides": [
+            15,
+            18
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 10,
+          "slides": [
+            23,
+            24
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 10,
+          "slides": [
+            29
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 10,
+          "slides": [
+            31
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 10,
+          "slides": [
+            41
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 10,
+          "slides": [
+            42
+          ]
+        },
+        {
+          "id": "Q12",
+          "bank_page": 10,
+          "slides": [
+            43
+          ]
+        }
+      ]
+    },
+    "cs05": {
+      "title": "Which branches can grow together?",
+      "source": "cs05.pptx",
+      "pages": "cs05.pdf",
+      "status": "original + PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            6
+          ],
+          "focus": "Tree work and span, depth, split dependencies"
+        },
+        {
+          "pages": [
+            7,
+            11
+          ],
+          "focus": "Prefix sums, growth order, row vs column partitions, histogram subtraction, level scheduling"
+        },
+        {
+          "pages": [
+            12,
+            14
+          ],
+          "focus": "Subtree balance, LPT schedule and GPU histograms"
+        },
+        {
+          "pages": [
+            15,
+            19
+          ],
+          "focus": "Forest parallelism, bootstrap weights, feature sampling, budget and data placement"
+        },
+        {
+          "pages": [
+            20,
+            22
+          ],
+          "focus": "Oblivious trees, CPU/GPU inference and out-of-bag predictions"
+        },
+        {
+          "pages": [
+            23,
+            26
+          ],
+          "focus": "Forest vs boosting, dependencies and strategy choice"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 11,
+          "slides": [
+            5
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 11,
+          "slides": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 11,
+          "slides": [
+            7
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 11,
+          "slides": [
+            8
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 11,
+          "slides": [
+            9
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 11,
+          "slides": [
+            10
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 11,
+          "slides": [
+            11
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 12,
+          "slides": [
+            13
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 12,
+          "slides": [
+            15
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 12,
+          "slides": [
+            16
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 12,
+          "slides": [
+            17
+          ]
+        },
+        {
+          "id": "Q12",
+          "bank_page": 12,
+          "slides": [
+            18
+          ]
+        },
+        {
+          "id": "Q13",
+          "bank_page": 13,
+          "slides": [
+            19
+          ]
+        },
+        {
+          "id": "Q14",
+          "bank_page": 13,
+          "slides": [
+            21
+          ]
+        },
+        {
+          "id": "Q15",
+          "bank_page": 13,
+          "slides": [
+            22
+          ]
+        },
+        {
+          "id": "Q16",
+          "bank_page": 13,
+          "slides": [
+            23,
+            24
+          ]
+        }
+      ]
+    },
+    "cs06": {
+      "title": "What can a training step share?",
+      "source": "cs06.pptx",
+      "pages": "cs06.pdf",
+      "status": "original + PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            8
+          ],
+          "focus": "SVM, margin, dual, kernels and a matrix that may not fit"
+        },
+        {
+          "pages": [
+            9,
+            14
+          ],
+          "focus": "Parallel kernels, training, SMO cache, cascade, random features and RBF scale"
+        },
+        {
+          "pages": [
+            15,
+            18
+          ],
+          "focus": "Objective, loss, gradient, learning rate, convergence and cost"
+        },
+        {
+          "pages": [
+            19,
+            21
+          ],
+          "focus": "Worker gradients, iteration time, parameter server vs ring all-reduce"
+        },
+        {
+          "pages": [
+            22,
+            28
+          ],
+          "focus": "SGD, batch choice, critical batch, synchronous and stale updates, communication and scale"
+        },
+        {
+          "pages": [
+            29,
+            30
+          ],
+          "focus": "Compare independent work and bottlenecks across algorithms"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 14,
+          "slides": [
+            5
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 14,
+          "slides": [
+            7
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 14,
+          "slides": [
+            8
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 14,
+          "slides": [
+            9
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 14,
+          "slides": [
+            11
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 14,
+          "slides": [
+            12
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 14,
+          "slides": [
+            13
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 15,
+          "slides": [
+            14
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 15,
+          "slides": [
+            16
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 15,
+          "slides": [
+            17
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 15,
+          "slides": [
+            18,
+            20
+          ]
+        },
+        {
+          "id": "Q12",
+          "bank_page": 15,
+          "slides": [
+            19
+          ]
+        },
+        {
+          "id": "Q13",
+          "bank_page": 15,
+          "slides": [
+            20
+          ]
+        },
+        {
+          "id": "Q14",
+          "bank_page": 16,
+          "slides": [
+            21
+          ]
+        },
+        {
+          "id": "Q15",
+          "bank_page": 16,
+          "slides": [
+            22,
+            23
+          ]
+        },
+        {
+          "id": "Q16",
+          "bank_page": 16,
+          "slides": [
+            24
+          ]
+        },
+        {
+          "id": "Q17",
+          "bank_page": 16,
+          "slides": [
+            25,
+            26
+          ]
+        },
+        {
+          "id": "Q18",
+          "bank_page": 16,
+          "slides": [
+            27
+          ]
+        },
+        {
+          "id": "Q19",
+          "bank_page": 16,
+          "slides": [
+            28
+          ]
+        }
+      ]
+    },
+    "cs07": {
+      "title": "Where should a depot go?",
+      "source": "cs07.pdf",
+      "pages": "cs07.pdf",
+      "status": "supplementary session PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            10
+          ],
+          "focus": "Features, assignment, centroids, squared objective, improvement and four variants"
+        },
+        {
+          "pages": [
+            11,
+            13
+          ],
+          "focus": "Lloyd steps, complexity, communication, empty clusters and seeding"
+        },
+        {
+          "pages": [
+            14,
+            17
+          ],
+          "focus": "Elkan bounds, pruning tests and updates"
+        },
+        {
+          "pages": [
+            18,
+            21
+          ],
+          "focus": "Mini-batch updates, noise, Hartigan–Wong moves and an example"
+        },
+        {
+          "pages": [
+            22,
+            27
+          ],
+          "focus": "Shared storage, byte layout, standardise, assign, recompute, convergence and undo scaling"
+        },
+        {
+          "pages": [
+            28,
+            31
+          ],
+          "focus": "Scalability, measured latency, inertia and distributed aggregation"
+        },
+        {
+          "pages": [
+            32,
+            35
+          ],
+          "focus": "Restarts, choosing k, comparing variants and selecting a strategy"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 17,
+          "slides": [
+            5
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 17,
+          "slides": [
+            7
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 17,
+          "slides": [
+            9
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 17,
+          "slides": [
+            12
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 17,
+          "slides": [
+            13
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 17,
+          "slides": [
+            14
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 18,
+          "slides": [
+            16,
+            17
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 18,
+          "slides": [
+            18
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 18,
+          "slides": [
+            19
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 18,
+          "slides": [
+            21
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 18,
+          "slides": [
+            22,
+            23
+          ]
+        },
+        {
+          "id": "Q12",
+          "bank_page": 19,
+          "slides": [
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "id": "Q13",
+          "bank_page": 19,
+          "slides": [
+            27
+          ]
+        },
+        {
+          "id": "Q14",
+          "bank_page": 20,
+          "slides": [
+            28
+          ]
+        },
+        {
+          "id": "Q15",
+          "bank_page": 20,
+          "slides": [
+            29,
+            30
+          ]
+        },
+        {
+          "id": "Q16",
+          "bank_page": 20,
+          "slides": [
+            31
+          ]
+        },
+        {
+          "id": "Q17",
+          "bank_page": 20,
+          "slides": [
+            32
+          ]
+        },
+        {
+          "id": "Q18",
+          "bank_page": 20,
+          "slides": [
+            33
+          ]
+        }
+      ]
+    },
+    "cs08": {
+      "title": "What should each machine keep?",
+      "source": "cs08.pdf",
+      "pages": "cs08.pdf",
+      "status": "supplementary session PDF",
+      "blocks": [
+        {
+          "pages": [
+            1,
+            9
+          ],
+          "focus": "Data parallelism, weighted gradients, communication and four-worker example"
+        },
+        {
+          "pages": [
+            10,
+            13
+          ],
+          "focus": "Model split, forward and backward transfers, memory, time and comparison"
+        },
+        {
+          "pages": [
+            14,
+            16
+          ],
+          "focus": "Pipelines, microbatches, bubbles, throughput and balancing"
+        },
+        {
+          "pages": [
+            17,
+            20
+          ],
+          "focus": "Activations, checkpoint intervals, recomputation and backward pass"
+        },
+        {
+          "pages": [
+            21,
+            26
+          ],
+          "focus": "Training state, mixed precision, FP16, underflow, loss scaling and selecting a design"
+        },
+        {
+          "pages": [
+            27,
+            36
+          ],
+          "focus": "Integrated practice. Throughput, Little, Amdahl, efficiency, tasks, cache, growth, tree, message cost and arrays"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "Q01",
+          "bank_page": 21,
+          "slides": [
+            7
+          ]
+        },
+        {
+          "id": "Q02",
+          "bank_page": 21,
+          "slides": [
+            8
+          ]
+        },
+        {
+          "id": "Q03",
+          "bank_page": 21,
+          "slides": [
+            9
+          ]
+        },
+        {
+          "id": "Q04",
+          "bank_page": 21,
+          "slides": [
+            11
+          ]
+        },
+        {
+          "id": "Q05",
+          "bank_page": 21,
+          "slides": [
+            12
+          ]
+        },
+        {
+          "id": "Q06",
+          "bank_page": 21,
+          "slides": [
+            14,
+            15
+          ]
+        },
+        {
+          "id": "Q07",
+          "bank_page": 21,
+          "slides": [
+            16
+          ]
+        },
+        {
+          "id": "Q08",
+          "bank_page": 21,
+          "slides": [
+            17
+          ]
+        },
+        {
+          "id": "Q09",
+          "bank_page": 22,
+          "slides": [
+            18,
+            19
+          ]
+        },
+        {
+          "id": "Q10",
+          "bank_page": 22,
+          "slides": [
+            21
+          ]
+        },
+        {
+          "id": "Q11",
+          "bank_page": 22,
+          "slides": [
+            23,
+            24
+          ]
+        },
+        {
+          "id": "Q12",
+          "bank_page": 22,
+          "slides": [
+            28
+          ]
+        },
+        {
+          "id": "Q13",
+          "bank_page": 22,
+          "slides": [
+            29
+          ]
+        },
+        {
+          "id": "Q14",
+          "bank_page": 22,
+          "slides": [
+            30
+          ]
+        },
+        {
+          "id": "Q15",
+          "bank_page": 23,
+          "slides": [
+            31
+          ]
+        },
+        {
+          "id": "Q16",
+          "bank_page": 23,
+          "slides": [
+            32
+          ]
+        },
+        {
+          "id": "Q17",
+          "bank_page": 23,
+          "slides": [
+            33
+          ]
+        },
+        {
+          "id": "Q18",
+          "bank_page": 23,
+          "slides": [
+            34
+          ]
+        },
+        {
+          "id": "Q19",
+          "bank_page": 23,
+          "slides": [
+            35
+          ]
+        },
+        {
+          "id": "Q20",
+          "bank_page": 23,
+          "slides": [
+            36
+          ]
+        }
+      ]
+    },
+    "cs09": {
+      "title": "Parameter servers and tuning",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    },
+    "cs10": {
+      "title": "Synchronisation strategies and frameworks",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    },
+    "cs11": {
+      "title": "Decentralised SGD and all-reduce",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    },
+    "cs12": {
+      "title": "Asynchronous training and large networks",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    },
+    "cs13": {
+      "title": "Distributed convolution and halo exchange",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    },
+    "cs14": {
+      "title": "Model compression and pruning",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    },
+    "cs15": {
+      "title": "Quantisation, edge inference and trade-offs",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    },
+    "cs16": {
+      "title": "Generative AI systems and revision",
+      "source": "handout.pdf",
+      "status": "outline only",
+      "blocks": [],
+      "exercises": []
+    }
+  },
+  "questions": {
+    "D26-Q1": {
+      "paper": "dec.pdf",
+      "question": "Q1",
+      "pages": [
+        1
+      ],
+      "focus": "Fixed job, 64 nodes, 15× goal, limit and redesign",
+      "sessions": [
+        "cs01"
+      ]
+    },
+    "D26-Q2": {
+      "paper": "dec.pdf",
+      "question": "Q2",
+      "pages": [
+        1
+      ],
+      "focus": "Cache, last-level cache, occupancy and locality",
+      "sessions": [
+        "cs03"
+      ]
+    },
+    "D26-Q3": {
+      "paper": "dec.pdf",
+      "question": "Q3",
+      "pages": [
+        1
+      ],
+      "focus": "Choose a cluster for 80% training and 20% ETL. Defend cost and memory",
+      "sessions": [
+        "cs03",
+        "cs04"
+      ]
+    },
+    "D26-Q4": {
+      "paper": "dec.pdf",
+      "question": "Q4",
+      "pages": [
+        2
+      ],
+      "focus": "Distributed mini-batch SGD, aggregation, update and sync choice",
+      "sessions": [
+        "cs06",
+        "cs08"
+      ]
+    },
+    "D26-Q5a": {
+      "paper": "dec.pdf",
+      "question": "Q5a",
+      "pages": [
+        2
+      ],
+      "focus": "Throughput and ideal six-way parallel service",
+      "sessions": [
+        "cs01",
+        "cs02"
+      ]
+    },
+    "D26-Q5b": {
+      "paper": "dec.pdf",
+      "question": "Q5b",
+      "pages": [
+        2
+      ],
+      "focus": "Tree levels, reduction time and a separate message cost",
+      "sessions": [
+        "cs02",
+        "cs04"
+      ]
+    },
+    "M26-Q1": {
+      "paper": "march.pdf",
+      "question": "Q1",
+      "pages": [
+        1
+      ],
+      "focus": "SIMD vs MIMD, divergence and bandwidth",
+      "sessions": [
+        "cs03"
+      ]
+    },
+    "M26-Q2": {
+      "paper": "march.pdf",
+      "question": "Q2",
+      "pages": [
+        1
+      ],
+      "focus": "Capacity sizing, utilisation and Little’s law",
+      "sessions": [
+        "cs01"
+      ]
+    },
+    "M26-Q3": {
+      "paper": "march.pdf",
+      "question": "Q3",
+      "pages": [
+        1,
+        2
+      ],
+      "focus": "Distributed top-k, local cost, candidate bytes and merge",
+      "sessions": [
+        "cs02",
+        "cs04"
+      ]
+    },
+    "M26-Q4": {
+      "paper": "march.pdf",
+      "question": "Q4",
+      "pages": [
+        2
+      ],
+      "focus": "Parallel bootstrap models, aggregation and recovery",
+      "sessions": [
+        "cs05"
+      ]
+    },
+    "M26-Q5a": {
+      "paper": "march.pdf",
+      "question": "Q5a",
+      "pages": [
+        2
+      ],
+      "focus": "Compare growth estimates. Inspect embedded maths",
+      "sessions": [
+        "cs01"
+      ]
+    },
+    "M26-Q5b": {
+      "paper": "march.pdf",
+      "question": "Q5b",
+      "pages": [
+        2
+      ],
+      "focus": "Reduction stages, startup time and byte cost",
+      "sessions": [
+        "cs02",
+        "cs04"
+      ]
+    },
+    "J25-Q1": {
+      "paper": "june.pdf",
+      "question": "Q1",
+      "pages": [
+        1
+      ],
+      "focus": "Amdahl, 20% serial and finite processors",
+      "sessions": [
+        "cs01"
+      ]
+    },
+    "J25-Q2": {
+      "paper": "june.pdf",
+      "question": "Q2",
+      "pages": [
+        1
+      ],
+      "focus": "Data parallel vs task parallel with ML examples",
+      "sessions": [
+        "cs02"
+      ]
+    },
+    "J25-Q3": {
+      "paper": "june.pdf",
+      "question": "Q3",
+      "pages": [
+        1
+      ],
+      "focus": "Parameter server and all-reduce",
+      "sessions": [
+        "cs06",
+        "cs08",
+        "cs09",
+        "cs11"
+      ]
+    },
+    "J25-Q4": {
+      "paper": "june.pdf",
+      "question": "Q4",
+      "pages": [
+        1
+      ],
+      "focus": "Boosting dependencies and pipelining",
+      "sessions": [
+        "cs02",
+        "cs03",
+        "cs05"
+      ]
+    },
+    "J25-Q5a": {
+      "paper": "june.pdf",
+      "question": "Q5a",
+      "pages": [
+        1
+      ],
+      "focus": "Kernel cost as n and dimension grow",
+      "sessions": [
+        "cs06"
+      ]
+    },
+    "J25-Q5b": {
+      "paper": "june.pdf",
+      "question": "Q5b",
+      "pages": [
+        1
+      ],
+      "focus": "MapReduce k-means. State scaling assumptions",
+      "sessions": [
+        "cs07"
+      ]
+    },
+    "J25-Q6": {
+      "paper": "june.pdf",
+      "question": "Q6",
+      "pages": [
+        2
+      ],
+      "focus": "Reducing k-means communication",
+      "sessions": [
+        "cs07"
+      ]
+    },
+    "E26-Q1": {
+      "paper": "may.pdf",
+      "question": "Q1",
+      "pages": [
+        1
+      ],
+      "focus": "Stragglers, staleness, bottlenecks and ring choice",
+      "sessions": [
+        "cs06",
+        "cs08",
+        "cs09",
+        "cs11"
+      ]
+    },
+    "E26-Q2": {
+      "paper": "may.pdf",
+      "question": "Q2",
+      "pages": [
+        1
+      ],
+      "focus": "Bounded stale iterations and blocking decisions",
+      "sessions": [
+        "cs10"
+      ]
+    },
+    "E26-Q3": {
+      "paper": "may.pdf",
+      "question": "Q3",
+      "pages": [
+        2
+      ],
+      "focus": "K-means work, throughput, scaling and serial fraction",
+      "sessions": [
+        "cs01",
+        "cs07"
+      ]
+    },
+    "E26-Q4": {
+      "paper": "may.pdf",
+      "question": "Q4",
+      "pages": [
+        2
+      ],
+      "focus": "Ring communication, bandwidth, throughput, PS assumptions",
+      "sessions": [
+        "cs04",
+        "cs06",
+        "cs08",
+        "cs11"
+      ]
+    },
+    "E26-Q5": {
+      "paper": "may.pdf",
+      "question": "Q5",
+      "pages": [
+        3
+      ],
+      "focus": "Barrier, when gradient averages work, asynchronous update",
+      "sessions": [
+        "cs06",
+        "cs08",
+        "cs09"
+      ]
+    },
+    "E26-Q6": {
+      "paper": "may.pdf",
+      "question": "Q6",
+      "pages": [
+        3
+      ],
+      "focus": "Decentralised update, consensus and heterogeneous all-reduce",
+      "sessions": [
+        "cs11"
+      ]
+    },
+    "S25-Q1": {
+      "paper": "sepR.pdf",
+      "question": "Q1",
+      "pages": [
+        1
+      ],
+      "focus": "Push/pull protocols, failure recovery and scaling",
+      "sessions": [
+        "cs08",
+        "cs09"
+      ]
+    },
+    "S25-Q2": {
+      "paper": "sepR.pdf",
+      "question": "Q2",
+      "pages": [
+        1
+      ],
+      "focus": "Graph scheduling and framework choice",
+      "sessions": [
+        "cs10"
+      ]
+    },
+    "S25-Q3": {
+      "paper": "sepR.pdf",
+      "question": "Q3",
+      "pages": [
+        1
+      ],
+      "focus": "Quantisation, pruning and distillation",
+      "sessions": [
+        "cs14",
+        "cs15"
+      ]
+    },
+    "S25-Q4": {
+      "paper": "sepR.pdf",
+      "question": "Q4",
+      "pages": [
+        2
+      ],
+      "focus": "GPU tiling and kernel fusion",
+      "sessions": [
+        "cs03",
+        "cs13"
+      ]
+    },
+    "S25-Q5": {
+      "paper": "sepR.pdf",
+      "question": "Q5",
+      "pages": [
+        2
+      ],
+      "focus": "Convolution operations and effective rate",
+      "sessions": [
+        "cs13"
+      ]
+    },
+    "S25-Q6a": {
+      "paper": "sepR.pdf",
+      "question": "Q6a",
+      "pages": [
+        2
+      ],
+      "focus": "Untiled convolution pseudocode",
+      "sessions": [
+        "cs13"
+      ]
+    },
+    "S25-Q6b": {
+      "paper": "sepR.pdf",
+      "question": "Q6b",
+      "pages": [
+        2
+      ],
+      "focus": "K-means on GPU",
+      "sessions": [
+        "cs03",
+        "cs07"
+      ]
+    },
+    "SM25-Q1": {
+      "paper": "sepM.pdf",
+      "question": "Q1",
+      "pages": [
+        1
+      ],
+      "focus": "Distributed frameworks and fault tolerance",
+      "sessions": [
+        "cs10"
+      ]
+    },
+    "SM25-Q2": {
+      "paper": "sepM.pdf",
+      "question": "Q2",
+      "pages": [
+        1
+      ],
+      "focus": "Ring vs tree latency and bandwidth",
+      "sessions": [
+        "cs08",
+        "cs11"
+      ]
+    },
+    "SM25-Q3": {
+      "paper": "sepM.pdf",
+      "question": "Q3",
+      "pages": [
+        1
+      ],
+      "focus": "Non-IID federated learning. Historical extension only",
+      "sessions": [
+        "cs12"
+      ]
+    },
+    "SM25-Q4": {
+      "paper": "sepM.pdf",
+      "question": "Q4",
+      "pages": [
+        1
+      ],
+      "focus": "Edge compression and quality recovery",
+      "sessions": [
+        "cs14",
+        "cs15"
+      ]
+    },
+    "SM25-Q5a": {
+      "paper": "sepM.pdf",
+      "question": "Q5a",
+      "pages": [
+        2
+      ],
+      "focus": "K-means scaling with MapReduce",
+      "sessions": [
+        "cs07"
+      ]
+    },
+    "SM25-Q5b": {
+      "paper": "sepM.pdf",
+      "question": "Q5b",
+      "pages": [
+        2
+      ],
+      "focus": "Convolution arithmetic",
+      "sessions": [
+        "cs13"
+      ]
+    },
+    "SM25-Q6a": {
+      "paper": "sepM.pdf",
+      "question": "Q6a",
+      "pages": [
+        2
+      ],
+      "focus": "Knowledge distillation pseudocode",
+      "sessions": [
+        "cs14",
+        "cs15"
+      ]
+    },
+    "SM25-Q6b": {
+      "paper": "sepM.pdf",
+      "question": "Q6b",
+      "pages": [
+        2
+      ],
+      "focus": "GPU work in one mini-batch",
+      "sessions": [
+        "cs03",
+        "cs06"
+      ]
+    }
+  }
+}

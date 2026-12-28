@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 38"><rect width="38" height="38" rx="11" fill="var(--mint)"/><path d="M8 25h5v5H8zm8-8h5v13h-5zm8-9h5v22h-5z" fill="#0a2929"/></svg><div><b>ML System Optimization</b><small>VISUAL LESSONS</small></div></div><button id="theme" aria-label="Change colour theme"></button></header>
+<main><nav id="tracks" aria-label="Choose a lesson"></nav>
+<div class="meter"><span id="position"></span><div id="dots" role="group" aria-label="Choose a step"></div><button id="reset">Restart</button></div>
+<div id="lesson"></div>
+<noscript>Open this file in a web browser with JavaScript turned on.</noscript>
+<footer><span id="src"></span><span>Independent study material · Works offline</span></footer>
+</main>
+<script id="material" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const lessons = JSON.parse(document.getElementById('material').textContent);
+const scenes = Object.create(null);
+@@SCENES@@
+@@PLAYER@@
+</script></body></html>
