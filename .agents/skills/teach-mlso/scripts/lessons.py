@@ -171,6 +171,12 @@ def coverage(doc,code):
     seen['session']=dict(title=doc['title'],steps=n,percent_per_step=100/n,
         glossary_terms=len(doc.get('glossary',{})),
         topics=[dict(topic=t['label'],steps=len(t['steps'])) for t in doc['tracks']])
+    if doc.get("thread"):
+        seen["story"]=dict(**doc["thread"],chapters=[
+            dict(topic=t["label"],ability=t.get("power"),steps=[
+                dict(scene=s["scene"],ability=s.get("story",{}).get("move"),
+                     question=s.get("story",{}).get("hook"),next=s.get("story",{}).get("nextScene"))
+                for s in t["steps"]]) for t in doc["tracks"]])
     return seen
 
 def validate_session(doc, js):
@@ -183,10 +189,26 @@ def validate_session(doc, js):
     check(re.fullmatch(r'[A-Za-z0-9_.-]+',doc.get('revision','')), "Set a progress revision")
     words=doc.get('glossary')
     check(isinstance(words,dict) and words and all(filled(k) and filled(v) for k,v in words.items()), "Add a glossary with definitions")
+    thread=doc.get("thread")
+    check(isinstance(thread,dict) and all(filled(thread.get(k)) for k in ("title","goal","question")),
+          "Give the story a title, goal and question")
+    check(re.search(r"\bfunction\s+drawStory\s*\(|\b(?:const|let|var)\s+drawStory\s*=",js),
+          "Add drawStory for the illustrated reading view")
+    order=[s["scene"] for t in doc["tracks"] for s in t["steps"]]+[""]
     ids=set()
     for t in doc['tracks']:
+        check(filled(t.get("power")),'Name the ability for '+t['label'])
         for s in t['steps']:
             title=s['title']
+            story=s.get("story")
+            check(isinstance(story,dict) and all(filled(story.get(k)) for k in
+                  ("picture","meaning","move","impact","art","hook")),'Missing story detail on '+title)
+            check(story.get("nextScene")==order[len(ids)+1],'Broken transition after '+title)
+            if story["nextScene"]:
+                check(filled(s.get("next")) and s["next"].strip().lower()!="next",'Name the next action on '+title)
+            if "link" in story:
+                check(filled(story["link"]) and story["link"] in ids,'Recall an earlier step on '+title)
+            check(story["impact"]==s.get("take"),'Keep the takeaway consistent on '+title)
             check(s['scene'] not in ids,'Use a unique scene per step for bookmarks')
             ids.add(s['scene'])
             check(items(s.get('facts'),1),'Add setup bullets to '+title)

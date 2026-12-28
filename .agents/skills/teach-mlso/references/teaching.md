@@ -2,9 +2,20 @@
 
 ## Start with a small surprise
 
+Start with the end in mind. Decide on a tiny, recognisable problem that a learner can solve in a better way by the last page. Keep one question alive. For a timed job, “What are we waiting for?” is enough. Make the answer change as each obstacle is removed.
+
+### Read the story without clicking
+
+1. Sketch the whole journey in one paragraph. Read it with the section titles, equations and navigation removed. A child should be able to say who wants what, what got in their way, why it matters and what they will try next.
+2. Write the last question of one step and the first sentence of the next as a pair. “The totals are ready. How do we turn four bills into one?” can lead to two pairs of cashiers adding at the same time. A sudden switch to a tree diagram needs that question. On a direct jump, bring the last question along.
+3. Draw a small scene a reader can remember and a second diagram they can operate. Point at one detail to watch. Say what this picture stands for, why a simpler approach breaks down and what the new idea lets us do. Keep scales and colour meanings steady. If the numbers change, explain the new case and keep earlier values available. When replaying a schedule, specify who is ready at the start. An extra checkout lane cannot serve someone who has yet to arrive.
+4. Give the learner a useful verb. “Find the worker who decides when we leave” is a testable ability. Show its value by improving a different worker first. Invite an explanation for why everyone still leaves at the same time.
+5. At exam time, point back to the picture, translate the new words and units, and let the reader apply the idea. At the end, return to the very first problem and let the reader change its outcome. Change a constraint once more to check whether they really understand the idea.
+6. Review all joins, especially the last step of each chapter and the first of the next. In the continuous view, include enough facts for the explanations to stand on their own. Give each picture a useful text alternative. Verify that opening and closing this view leaves the current calculation, answer and progress alone.
+
 Begin with something familiar that makes a real decision possible. An example is whether paying for a 13th worker finishes a job sooner. Give all facts needed for a question. Invite one guess. Keep the next action visible on the same screen. When the answer is surprising, let the learner point at what caused it.
 
-Carry one setting through a chapter. Familiar objects should correspond to a real number, constraint or operation. Show the mapping and where it stops working. The pot sets one limit on preparing lunch. Eight boxes need whole rounds. Continuous Amdahl assumes divisible work. Use that mismatch to teach rounding and balance.
+Carry one setting through the session. Familiar objects should correspond to a real number, constraint or operation. Show the mapping and where it stops working. The pot sets one limit on preparing lunch. Eight boxes need whole rounds. Continuous Amdahl assumes divisible work. Use that mismatch to teach rounding and balance.
 
 ## Build the concept in layers
 

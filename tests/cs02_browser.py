@@ -19,6 +19,15 @@ def run(page, width, light):
     assert '0.8 min left' in page.locator('#image').inner_text()
     page.locator('#smallSteps summary').click()
     assert "40 tenths" in page.locator('#smallSteps').inner_text()
+    page.locator('#openBook').click()
+    assert page.locator('#bookList .strip').count()==41
+    assert page.locator('#bookList .part').count()==9
+    assert '24 ÷ 5 = 4.8 min' in page.locator('#bookList .bookWork').first.inner_text()
+    assert page.locator('#bookList').evaluate('(el) => el.scrollWidth <= el.clientWidth + 1')
+    page.locator('#bookCurrent').click()
+    page.locator('#bookStart').click()
+    page.locator('#exitBook').click()
+    assert '0.8 min left' in page.locator('#image').inner_text()
     page.locator('#words').click()
     page.locator('#findWord').fill('GPU')
     assert 'Graphics processing unit' in page.locator('#entries').inner_text()
@@ -32,8 +41,8 @@ def run(page, width, light):
     assert "Incorrect" in page.locator('#answer').inner_text()
     page.locator('.ans').nth(1).click()
     assert "Correct" in page.locator('#answer').inner_text()
-    assert page.locator('#pct').inner_text().endswith(' 2.5%')
-    for i in range(40):
+    assert page.locator('#pct').inner_text().endswith(' 2.4%')
+    for i in range(41):
         page.locator('#map').click()
         page.locator(f'[data-go="{i}"]').click()
         setup=page.locator('.prose').bounding_box()
@@ -44,6 +53,8 @@ def run(page, width, light):
             assert figure['x']+figure['width'] <= question['x']+1
         else:
             assert figure['y']+figure['height'] <= question['y']+1
+        assert page.locator('.vignette .sceneArt').is_visible()
+        assert page.locator('#carry').inner_text()
         assert page.locator('.guidebox').is_visible()
         assert page.locator('#image svg').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')

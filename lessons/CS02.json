@@ -1,19 +1,19 @@
 {
-  "title": "CS2 · Parallelization paradigms | ML System Optimization",
+  "title": "The lunch bell · CS2 · Parallelization paradigms",
   "tracks": [
     {
-      "label": "One more helper",
-      "sub": "What can run together?",
+      "label": "The lunch rush",
+      "sub": "Compare what the next worker saves with what they cost.",
       "steps": [
         {
           "scene": "lunch",
-          "title": "Two lunch teams, one deadline",
-          "body": "<p>You run a lunch stall. You know the job. Four people are packing today. A fifth person offers to help.</p>",
+          "title": "Twelve minutes until the bell",
+          "body": "<p>It’s school fair day. You run the lunch stall. First, time just the packing and teaching. We’ll add the bill and the walk to the gate later. A fifth person runs over to help. You almost say yes. Then you remember who has to teach them.</p>",
           "action": "Start with 6 min, then try 12 min. Follow the clock mark. See who is still packing at minute 12.",
-          "kicker": "The lunch rush",
+          "kicker": "The challenge · Lunch by minute 12",
           "source": "CS2 · Slides 1–4",
-          "next": "Meet the computer",
-          "take": "One more helper saves 1.2 minutes of packing but adds 2 minutes of teaching. Lunch leaves 48 seconds later.",
+          "next": "Follow the photo",
+          "take": "Four people finish packing at the bell. Five finish 48 seconds late. Keep that extra helper around. We’ll find a job for them.",
           "math": "<div>Team of four. You teach 4 − 1 = 3 people.</div><div>Teaching = 3 × 2 = 6 min.</div><div>Packing = 24 ÷ 4 = 6 min.</div><div>Total = 6 + 6 = 12 min.</div><div>Team of five. You teach 5 − 1 = 4 people.</div><div>Teaching = 4 × 2 = 8 min.</div><div>Packing = 24 ÷ 5 = 4.8 min.</div><div>Total = 8 + 4.8 = 12.8 min.</div><div>Extra wait = 12.8 − 12 = 0.8 min.</div><div>0.8 × 60 = 48 seconds.</div>",
           "eq": "",
           "rule": "",
@@ -139,17 +139,26 @@
               "Pack",
               "Finish"
             ]
+          },
+          "story": {
+            "picture": "Count the hats. You are one of the five. The other four need to learn before anyone starts packing.",
+            "meaning": "Two clocks matter. Teaching grows with the team. Packing shrinks. The lunch leaves only after both.",
+            "move": "Count the cost of helping",
+            "impact": "Four people finish packing at the bell. Five finish 48 seconds late. Keep that extra helper around. We’ll find a job for them.",
+            "hook": "The app that took the order is slow too. Could extra helpers slow down a computer? Let’s follow one lunch photo inside.",
+            "art": "kitchen",
+            "nextScene": "pixel"
           }
         },
         {
           "scene": "pixel",
-          "title": "One tiny square in a photo",
-          "body": "<p>A photo is a grid of tiny squares called pixels. Imagine brightening just one of them.</p>",
+          "title": "A sandwich made of numbers",
+          "body": "<p>First, let’s find out what work a computer can share. A student takes a photo of a tray. The app guesses the dish and makes a bill. The photo looks dark, so let’s brighten one tiny square.</p>",
           "action": "Press the three actions in order. Watch where 45 becomes 65.",
           "kicker": "The smallest useful picture",
           "source": "CS2 · Slides 1–4",
-          "next": "Time a training step",
-          "take": "A CPU handles many kinds of instructions. A GPU can run a large number of similar calculations together.",
+          "next": "Train the food app",
+          "take": "Thousands of squares can need the same change. That is why a chip with lots of working lanes can be useful.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -182,9 +191,9 @@
           "worked": "",
           "reflect": "Where does 45 turn into 65?",
           "facts": [
-            "Memory stores its brightness as the number 45. Your instruction says “add 20”.",
-            "A CPU is a chip that follows instructions. A core is one of its working parts.",
-            "A GPU is a chip with many lanes. It can do the same kind of maths on many pixels at once."
+            "A photo is a grid of coloured squares called pixels. Here we use just brightness. Add 20 to a square that starts at 45.",
+            "Memory holds the numbers. A CPU is a chip that follows instructions. A core is a working part of that chip.",
+            "A GPU has many lanes for similar jobs. It could brighten many squares together."
           ],
           "terms": [
             "Pixel",
@@ -217,17 +226,26 @@
           ],
           "routeTitle": "Read, change, save",
           "slowTitle": "Add by hand and follow the trip back",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Zoom in until the sandwich turns into squares. Give just one of those squares a brightness of 45.",
+            "meaning": "Picture a cupboard and a worktop. Memory keeps the number. A core takes it out, changes it and puts the answer back.",
+            "move": "Follow a number through a chip",
+            "impact": "Thousands of squares can need the same change. That is why a chip with lots of working lanes can be useful.",
+            "hook": "What if the app gets the dish wrong? The computer has to learn from old photos. Will extra chips help it learn faster?",
+            "art": "camera",
+            "nextScene": "gpu"
+          }
         },
         {
           "scene": "gpu",
-          "title": "From lunch boxes to training a model",
-          "body": "<p>A food app tries to name a dish from a photo. A model uses adjustable numbers to make that guess. Training changes the numbers to improve the guesses.</p>",
+          "title": "The fifth helper is back. This time it’s a chip.",
+          "body": "<p>Yesterday the app called a sandwich a cake. To teach it, we show it photos with the right names and adjust its guesses. We can share the photos across chips.</p>",
           "action": "Set the team to 3 GPUs. Look at the three pieces of time.",
           "kicker": "Q01 · Part A",
           "source": "CS2 · Slide 5 · Practice Q01 · p. 3",
-          "next": "Test the 13th GPU",
-          "take": "Only the shared part shrinks. Always add the fixed time and the time spent talking.",
+          "next": "Try one more GPU",
+          "take": "Going from one GPU to three cuts 300 ms to 114 ms. Only the 285 ms of shared work shrinks. The CPU still works and the GPUs still talk.",
           "math": "<div>Fixed work = 15 ms</div><div>Shared work = 285 ÷ 3 = 95 ms</div><div>Messages = 2 × (3 − 1) = 4 ms</div><div>Total = <b>114 ms</b> · Speedup ≈ <b>2.63×</b></div>",
           "eq": "1–2",
           "rule": "<p>Use when a fixed job has a part that can be shared. T₁ means T<sub>serial</sub>, the whole time on one worker. T(N) means T<sub>parallel</sub>, the time on the team. P is the shareable fraction, 285/300 = 0.95. N is the number of workers. The rest, 1 − P, stays fixed. H is the extra time spent sharing.</p><p>T(N) = (1 − P)T₁ + PT₁/N + H(N). This extends Amdahl’s law. Here H(N) = 2(N − 1) ms. Speedup S = T₁/T(N). A value of 2 means half the time.</p>",
@@ -285,9 +303,9 @@
           ],
           "reflect": "Where did the missing speed go?",
           "facts": [
-            "One training step takes 300 milliseconds (ms) on one GPU. There are 1,000 ms in a second.",
-            "The CPU needs 15 ms for work that cannot be shared. The GPUs can share the remaining 285 ms.",
-            "Each GPU after the first adds 2 ms for messages. Add this time after the shared work."
+            "One learning step takes 300 milliseconds (ms). A second has 1,000 ms. This is a new clock, separate from the kitchen timer.",
+            "A CPU gets things ready. Its 15 ms stay fixed. The GPUs can divide the other 285 ms evenly.",
+            "Allow 2 ms of extra messages for every GPU after the first. Here we count that time separately."
           ],
           "terms": [
             "Training",
@@ -338,17 +356,27 @@
           ],
           "routeTitle": "Slide example · 3 GPUs",
           "slowTitle": "Why do we divide only 285?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "The cooks each pack a share. Then they have to agree on one final order count.",
+            "meaning": "Each GPU studies a share of the photos. Then the GPUs must agree on one update. That talk costs time, just like the briefing.",
+            "move": "Split the clock into three parts",
+            "impact": "Going from one GPU to three cuts 300 ms to 114 ms. Only the 285 ms of shared work shrinks. The CPU still works and the GPUs still talk.",
+            "hook": "Three GPUs helped. Would you pay for one more every time?",
+            "art": "hardware",
+            "link": "lunch",
+            "nextScene": "change"
+          }
         },
         {
           "scene": "change",
-          "title": "The price of one more GPU",
-          "body": "<p>Keep the same job. The next GPU saves some maths time but adds 2 ms for messages.</p>",
+          "title": "Will one more chip help?",
+          "body": "<p>Three chips helped. The school can borrow a fourth. It could also borrow a thirteenth. Each one costs the same 2 ms in messages. Will they save the same amount of work?</p>",
           "action": "Compare 3 → 4, 11 → 12 and 12 → 13. The last gap is tiny.",
           "kicker": "Q01 · Part B",
           "source": "CS2 · Slide 6 · Practice Q01 · p. 3",
-          "next": "Find the fastest team",
-          "take": "The team gets faster only while the time saved is bigger than the time added.",
+          "next": "Find the turning point",
+          "take": "The fourth GPU saves 23.75 ms of maths for 2 ms of talk. The thirteenth saves only about 1.827 ms for the same 2 ms. It loses the race.",
           "math": "<div>3 → 4 &nbsp; 114 → 92.25 ms &nbsp; <b>−21.75 ms</b></div><div>11 → 12 &nbsp; 60.909 → 60.750 ms &nbsp; <b>−0.159 ms</b></div><div>12 → 13 &nbsp; 60.750 → 60.923 ms &nbsp; <b>+0.173 ms</b></div>",
           "eq": "3",
           "rule": "<p>Δ means “new minus old”. A negative time change is good. The fixed 15 ms cancels.</p><p>ΔT = T(N+1) − T(N) = 2 + 285/(N+1) − 285/N. Put the two fractions over N(N+1). The top becomes 285N − 285(N+1) = −285.</p><p>So ΔT = 2 − 285/[N(N+1)] ms. To get a negative answer we need N(N+1) &lt; 142.5. At 11 the product is 132. At 12 it is 156.</p>",
@@ -442,17 +470,27 @@
           ],
           "routeTitle": "Time in ms · fixed + shared + messages",
           "slowTitle": "Where did each time come from?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Cut one pizza into four slices. Now cut the same size pizza into thirteen. By the thirteenth slice, adding one more person barely changes each share.",
+            "meaning": "Take the old time to do one share. Subtract the new time for a smaller share. Compare this saving with the extra time spent talking.",
+            "move": "Judge the next worker",
+            "impact": "The fourth GPU saves 23.75 ms of maths for 2 ms of talk. The thirteenth saves only about 1.827 ms for the same 2 ms. It loses the race.",
+            "hook": "That tiny loss tells us there is a fastest team. Can we find it without testing every size?",
+            "art": "slices",
+            "link": "gpu",
+            "nextScene": "optimum"
+          }
         },
         {
           "scene": "optimum",
-          "title": "The quickest team",
-          "body": "<p>Every extra GPU saves a little less work. The price of the next GPU stays the same. The best team is near the bottom of the curve.</p>",
+          "title": "Where the two costs meet",
+          "body": "<p>We could try every team size. A quicker way is to look for the spot where a smaller share stops paying for another message.</p>",
           "action": "Switch to four times the work. Does the best team get four times bigger?",
           "kicker": "Q01 · Part C",
           "source": "CS2 · Slide 7 · Practice Q01 · p. 3",
-          "next": "Next",
-          "take": "Four times as much shareable work calls for about twice as many workers in this model.",
+          "next": "Divide a row of pixels",
+          "take": "Try four times the shareable work. The best whole team rises from 12 to 24. Buying four times as many chips would waste money in this model.",
           "math": "<div>√(285 ÷ 2) = √142.5 ≈ 11.94</div><div>T(11) ≈ 60.909 ms &nbsp;·&nbsp; T(12) = 60.75 ms</div><div>Winner = <b>12 GPUs</b> &nbsp;·&nbsp; 300 ÷ 60.75 ≈ <b>4.94×</b></div>",
           "eq": "4–6",
           "rule": "<p>Let A = PT₁ be the amount of time we can split. The time is T(N) = (1 − P)T₁ + A/N + c(N − 1). At the lowest point of the smooth curve, the saving per tiny increase in N equals its cost. A/N² = c. So N* = √(A/c). A square root asks which number times itself gives the value inside.</p><p>N* may sit between whole numbers. Try the whole number below it and the one above. Keep at least one worker and respect any hardware limit.</p>",
@@ -530,23 +568,34 @@
           ],
           "routeTitle": "Find the best count for 285 ms",
           "slowTitle": "Try it without calculus, then with Calc",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Think of a shallow valley. A step to the right first takes you down, then up. The fastest team lives at the bottom.",
+            "meaning": "The gain from dividing the work falls, but the cost of each extra GPU stays at 2 ms. A square root gives us a place to look.",
+            "move": "Find the best team size",
+            "impact": "Try four times the shareable work. The best whole team rises from 12 to 24. Buying four times as many chips would waste money in this model.",
+            "hook": "All this assumes the work can be shared. How do we know which bits of a real photo can start together?",
+            "art": "valley",
+            "link": "change",
+            "nextScene": "vector"
+          }
         }
-      ]
+      ],
+      "power": "Know when to stop adding workers"
     },
     {
-      "label": "One rule, many inputs",
-      "sub": "Data-level parallelism",
+      "label": "A photo order",
+      "sub": "Find the parts that can start now. Check how fast you can feed them.",
       "steps": [
         {
           "scene": "vector",
-          "title": "Twelve pixels, three workers",
-          "body": "<p>An array is a list. Row A contains 12 brightness values. Row B tells us how much to add at each position.</p>",
+          "title": "Give each worker a strip of the photo",
+          "body": "<p>Go back to the dark lunch photo. We could fix one square at a time. But the square at position 5 already has its own brightness and its own change. Why wait for position 4?</p>",
           "action": "Choose a worker. Follow its four positions, then change the highlighted position.",
           "kicker": "Q02 · Data-level parallelism",
           "source": "CS2 · Slide 8 · Practice Q02 · p. 3",
-          "next": "Check what has to wait",
-          "take": "The same rule runs on different inputs. This is data-level parallelism, or DLP.",
+          "next": "Share a neighbour",
+          "take": "The 12 changes can finish in four rounds on three workers. All three can start because each has what it needs.",
           "math": "<div>12 outputs ÷ 3 workers = <b>4 each</b></div><div>P1 → C1–C4 &nbsp;·&nbsp; P2 → C5–C8 &nbsp;·&nbsp; P3 → C9–C12</div>",
           "eq": "7–8",
           "rule": "<p>The small i is an address in the list. Cᵢ = f(Aᵢ, Bᵢ). The letter f means “apply this rule”. Here Cᵢ = Aᵢ + Bᵢ. If one operation takes tₒₚ, one worker takes n × tₒₚ for n items. Lowercase n counts items. Capital N counts processors.</p>",
@@ -590,9 +639,9 @@
           },
           "reflect": "Can three people edit one photo?",
           "facts": [
-            "For position i, add A at i to B at i. Save it in C at the same position.",
-            "Number the outputs 1 to 12. Each worker gets a neighbouring group.",
-            "This is data-level parallelism (DLP). Each worker uses the same rule on different inputs."
+            "An array is a list. A lists 12 brightness values. B lists 12 changes. C is the result.",
+            "At each position, add the A number and the B number. Save the result in C.",
+            "Each of three workers takes one group of neighbouring positions. Start counting at 1."
           ],
           "terms": [
             "Array",
@@ -627,17 +676,27 @@
           ],
           "routeTitle": "Count both ends of a group",
           "slowTitle": "Why add 3 for four positions?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Three painters each get four numbered tiles. Give each painter their own brush and a list of colours.",
+            "meaning": "Each worker uses one rule on its own positions. This is data-level parallelism, or DLP. Position 5 never needs the answer at 4.",
+            "move": "Find independent work",
+            "impact": "The 12 changes can finish in four rounds on three workers. All three can start because each has what it needs.",
+            "hook": "The edges of the photo look rough. To smooth them, two workers need the same nearby pixel. Must one wait?",
+            "art": "pixels",
+            "link": "pixel",
+            "nextScene": "neighbour"
+          }
         },
         {
           "scene": "neighbour",
-          "title": "Two editors and the same photo",
-          "body": "<p>One way to blur a photo is to average nearby brightness values. Each pair here has equal weight.</p>",
+          "title": "Reading together or waiting for an answer?",
+          "body": "<p>To soften an edge, take the average of two nearby squares. Now two workers want to read the very same 30. That sounds like trouble. Try the two rules below.</p>",
           "action": "Switch between reading the original and reading a new answer.",
           "kicker": "Independence",
           "source": "CS2 · Slides 8, 12",
-          "next": "Count empty places",
-          "take": "Sharing an input is fine. Needing someone else’s unfinished answer creates a wait.",
+          "next": "Load the next tray",
+          "take": "Using the old 30 lets both start and gives 40 on the right. Using the new 20 creates a wait and gives 35. Changing the order can change the answer itself.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -706,17 +765,27 @@
           ],
           "routeTitle": "Original inputs or a new result?",
           "slowTitle": "Explain the waiting",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Two people can read one menu at the same time. If one person is still writing tomorrow’s price, the other must wait to copy it.",
+            "meaning": "Reading the same old value is safe here. Needing a new answer creates a dependency. It decides who can start.",
+            "move": "Spot a hidden wait",
+            "impact": "Using the old 30 lets both start and gives 40 on the right. Using the new 20 creates a wait and gives 35. Changing the order can change the answer itself.",
+            "hook": "Suppose every box really is independent. Will four workers always make the job four times faster?",
+            "art": "shared",
+            "link": "vector",
+            "nextScene": "rounds"
+          }
         },
         {
           "scene": "rounds",
-          "title": "Ten boxes and four hands",
-          "body": "<p>One hand can carry one box per round. It takes a whole round even if only one box is left.</p>",
+          "title": "Two boxes ride for free",
+          "body": "<p>The app has ten photo requests ready. Picture each request as a lunch box. Each of four helpers carries one box per trip. One last trip with two boxes still takes a full round.</p>",
           "action": "Move the box count from 10 to 12. Keep four workers.",
           "kicker": "Q03 · Whole rounds",
           "source": "CS2 · Slide 9 · Practice Q03 · p. 3",
-          "next": "Find the narrow door",
-          "take": "Two more boxes can be free in time. They fill the two places that were empty.",
+          "next": "Test the serving hatch",
+          "take": "Change ten boxes to twelve. The finish stays at three rounds. A thirteenth box makes it four rounds. That little jump explains the ceiling sign.",
           "math": "<div>Loads = 3, 3, 2, 2 &nbsp;·&nbsp; 3 rounds</div><div>Speedup = 10 ÷ 3 ≈ <b>3.33×</b></div><div>Efficiency = 10 ÷ (4 × 3) ≈ <b>83.33%</b></div><div><b>Also in Q03 · One million items</b><br>10⁶ × 1 ns = 1,000,000 ns = 1 ms.<br>On 4 processors, 250,000 ns each = 0.25 ms.<br>Speedup = 1 ÷ 0.25 = <b>4×</b>. No slots are wasted.</div>",
           "eq": "9–11",
           "rule": "<p>For equal shares with no overhead, T(N) = (n/N)tₒₚ. Divide ntₒₚ by that time. Both n and tₒₚ cancel, so S = N. If each item has to stay whole, use T(N) = ⌈n/N⌉ tₒₚ. The brackets mean round up to a whole number. S = n/⌈n/N⌉ and E = S/N.</p>",
@@ -839,17 +908,27 @@
                 "4 ÷ 4 × 100 = 100%"
               ]
             ]
-          ]
+          ],
+          "story": {
+            "picture": "Look at the empty places in the last row of trips. Could we use those places without adding another trip?",
+            "meaning": "Each whole item needs a slot. A partly filled final round costs the same time as a full one. That is why we round up.",
+            "move": "Count whole rounds",
+            "impact": "Change ten boxes to twelve. The finish stays at three rounds. A thirteenth box makes it four rounds. That little jump explains the ceiling sign.",
+            "hook": "Even a full tray has to get through the serving hatch. What if that hatch is the slowest part?",
+            "art": "boxes",
+            "link": "vector",
+            "nextScene": "bandwidth"
+          }
         },
         {
           "scene": "bandwidth",
-          "title": "One supply hatch for every cook",
-          "body": "<p>A fast cook still needs ingredients. Processors also wait if memory cannot supply numbers fast enough.</p>",
+          "title": "The hatch that holds up a hundred cooks",
+          "body": "<p>We filled the empty places. Now everyone reaches for ingredients through one hatch. You can hire more cooks, but can they squeeze more trays through it?</p>",
           "action": "Try 64 and 128 processors. Then widen the hatch.",
           "kicker": "Q04 · Memory bandwidth",
           "source": "CS2 · Slide 10 · Practice Q04 · p. 3",
-          "next": "Next",
-          "take": "A flat line means more workers cannot lift this limit. Move fewer bytes or widen the path.",
+          "next": "Join the bills",
+          "take": "With 12 bytes per result the limit is about 83.33 results per ns. At 128 workers, more hands alone cannot lift it. Reducing traffic to 8 bytes lifts the limit to 125.",
           "math": "<div>1 TB/s = 10¹² bytes/s &nbsp;·&nbsp; 1 ns = 10⁻⁹ s</div><div>10¹² × 10⁻⁹ = 1,000 bytes in 1 ns</div><div>Speedup ceiling = 1,000/12 ≈ <b>83.33×</b></div><div>83 is just below. <b>84</b> is the first whole count to hit the cap.</div>",
           "eq": "12–14",
           "rule": "<p>If N = n and memory is instant, each processor does one operation. T = tₒₚ and S = n. Real data takes time. Use total items n, processors N, seconds per operation tₒₚ, bytes per item b and bytes per second B.</p><p>Compute needs at least (n/N)tₒₚ. Movement needs at least nb/B. Even perfect overlap must wait for the slower one. T ≥ max((n/N)tₒₚ, nb/B). Divide the one-processor compute time ntₒₚ by this lower bound. S ≤ min(N, Btₒₚ/b). Also, there are only n elements.</p>",
@@ -940,23 +1019,34 @@
           ],
           "routeTitle": "Use the original 1 TB/s connection",
           "slowTitle": "Divide 1,000 by 12 one piece at a time",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "A narrow hatch can leave fast cooks standing still. Make each parcel smaller or make the opening wider.",
+            "meaning": "The hatch is the link to memory. Its bandwidth is how much data can pass per second. Each result spends some of that shared budget.",
+            "move": "Find the real speed limit",
+            "impact": "With 12 bytes per result the limit is about 83.33 results per ns. At 128 workers, more hands alone cannot lift it. Reducing traffic to 8 bytes lifts the limit to 125.",
+            "hook": "Our workers can now handle many orders. The cashier wants one total from all those separate bills. Who adds them?",
+            "art": "hatch",
+            "link": "rounds",
+            "nextScene": "tree"
+          }
         }
-      ]
+      ],
+      "power": "Spot work that can run together"
     },
     {
-      "label": "Many answers become one",
-      "sub": "Reduction trees",
+      "label": "One total",
+      "sub": "Join in pairs so nobody has to add the whole pile alone.",
       "steps": [
         {
           "scene": "tree",
-          "title": "Sixteen bills, one total",
-          "body": "<p>A reduction turns many numbers into one answer. Four people add the bills numbered 1 through 16.</p>",
+          "title": "Sixteen bills, one answer",
+          "body": "<p>Hand sixteen lunch bills to one cashier. They will add fifteen times. What if the four people who read the bills each send a subtotal instead?</p>",
           "action": "Tap “Next round” five times. All rows in the same round move together.",
           "kicker": "Q05 · Part A",
           "source": "CS2 · Slide 11 · Practice Q05 · p. 3",
-          "next": "Try 1,024 workers",
-          "take": "Count work with a pencil. Count time with a clock. Fifteen additions can fit into five ticks.",
+          "next": "Give everyone one bill",
+          "take": "The answer is still 136. Count every addition and you get 15. Watch the clock and only five ticks pass. Same work, shorter wait.",
           "math": "<div>One worker = 16 − 1 = 15 ticks</div><div>Local = 16/4 − 1 = 3 ticks</div><div>Pair rounds = log₂ 4 = 2 ticks</div><div>Speedup = 15/5 = <b>3×</b> &nbsp;·&nbsp; E = 3/4 = <b>75%</b></div>",
           "eq": "15–16",
           "rule": "<p>One worker needs n − 1 additions. In a balanced split each worker has n/N values. Making its local sum takes n/N − 1 additions. The workers do this together. Joining N answers in pairs takes log₂ N rounds, meaning how often we can halve N to reach 1.</p><p>T(N) = (n/N − 1 + log₂ N)tₒₚ. So S = (n − 1)/(n/N − 1 + log₂ N). Here N is a power of two that divides n, each addition costs one tick and communication is free.</p>",
@@ -995,9 +1085,9 @@
           },
           "reflect": "Why do four numbers need three additions?",
           "facts": [
-            "Each person gets four bills. Start with the first number, then add the next three.",
-            "One addition takes one tick. All four people work at the same time.",
-            "Join the four local totals in pairs. Each pair makes one new total."
+            "The bills are worth 1, 2, 3 and so on up to 16 coins. Give four bills to each cashier.",
+            "The first number starts a total. Each extra number needs one addition. Each addition takes one tick.",
+            "All four cashiers start together. Combine the four totals two at a time. Ignore the time to pass each total."
           ],
           "terms": [
             "Reduction",
@@ -1046,17 +1136,27 @@
           ],
           "routeTitle": "Count time and work separately",
           "slowTitle": "Show all 15 additions",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Four cashiers add their own piles. Then they meet in pairs. Finally two people bring the last two totals together.",
+            "meaning": "Combining many answers into one is called a reduction. The pairs in the same round can work together. The next round has to wait.",
+            "move": "Join answers in pairs",
+            "impact": "The answer is still 136. Count every addition and you get 15. Watch the clock and only five ticks pass. Same work, shorter wait.",
+            "hook": "If everyone gets just one bill, will the total be ready instantly?",
+            "art": "tree",
+            "link": "rounds",
+            "nextScene": "scale"
+          }
         },
         {
           "scene": "scale",
-          "title": "More people, more joining",
-          "body": "<p>There are now 1,024 bills. Everyone starts together. A worker with just one bill has nothing to add locally.</p>",
+          "title": "A thousand helpers still have to meet",
+          "body": "<p>The four cashiers finished in five ticks. Now imagine a whole school fair with 1,024 bills. We can give every bill its own cashier. Each starts with a total, yet nobody knows the grand total.</p>",
           "action": "Compare 4, 64 and 1,024 workers. Watch both time and efficiency.",
           "kicker": "Q05 · Part B",
           "source": "CS2 · Slide 11 · Practice Q05 · p. 3",
-          "next": "Spot it in a model",
-          "take": "A team can finish sooner while a bigger fraction of the team sits idle.",
+          "next": "Open a GPU message",
+          "take": "Moving from 64 to 1,024 workers multiplies the team by 16, but the time falls only from 21 ticks to 10. The shortest wait and the best use of workers can be different goals.",
           "math": "<div>4 workers &nbsp;·&nbsp; 255 + 2 = 257 ticks<br><b>3.98× · 99.51%</b></div><div>64 workers &nbsp;·&nbsp; 15 + 6 = 21 ticks<br><b>48.71× · 76.12%</b></div><div>1,024 workers &nbsp;·&nbsp; 0 + 10 = 10 ticks<br><b>102.3× · 9.99%</b></div>",
           "eq": "15–16",
           "rule": "<p>Count all the additions for the serial clock. Count the local chain plus tree depth for the parallel clock. In each line below S = 1,023 ÷ ticks and E = S ÷ N. With one worker per number the speedup is (n − 1)/log₂ n, about n/log₂ n.</p>",
@@ -1179,17 +1279,27 @@
                 "1,023 ÷ (10 × 1,024) × 100 ≈ 9.99%"
               ]
             ]
-          ]
+          ],
+          "story": {
+            "picture": "At the first meeting the crowd halves. At the next it halves again. Near the end, almost everyone is waiting.",
+            "meaning": "Counting how often a power of two halves to reach one gives its base-two logarithm. That is the number of pair meetings.",
+            "move": "Check how much time people spend waiting",
+            "impact": "Moving from 64 to 1,024 workers multiplies the team by 16, but the time falls only from 21 ticks to 10. The shortest wait and the best use of workers can be different goals.",
+            "hook": "That explains a bill total. What exactly were the chips in our photo app sending each other?",
+            "art": "halves",
+            "link": "tree",
+            "nextScene": "positions"
+          }
         },
         {
           "scene": "positions",
-          "title": "One column for each model setting",
-          "body": "<p>Two GPUs look at different photos. Each makes a list of numbers called gradients. They help decide how to adjust the model.</p>",
+          "title": "What the chips were talking about",
+          "body": "<p>Remember the 2 ms message cost? The chips were learning from different trays. One chip saw more rice, another more juice. The app needs one set of changes they can both use.</p>",
           "action": "Select a column. Find the two input values and their sum.",
-          "kicker": "Data-level parallelism in training",
+          "kicker": "How chips share what they learned",
           "source": "CS2 · Slide 12",
-          "next": "Next",
-          "take": "Across columns we have independent work. Down each column we have a reduction.",
+          "next": "Overlap two jobs",
+          "take": "Across columns, the sums can run together. Down each column, contributions must meet. You can now point to a reason why adding another chip costs time.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -1246,15 +1356,19 @@
           ],
           "reflect": "Which numbers can ignore each other?",
           "facts": [
-            "Each column belongs to one model setting. Add down each column.",
-            "Different columns can be added at the same time. Send the combined list back to both GPUs."
+            "GPU A and GPU B send one row each. Each column is one setting in the model.",
+            "A gradient is a clue about which way the error changes. Here we add the clues. A later step uses them to update the model.",
+            "The three columns can be added separately. Within a column we need both numbers."
           ],
           "terms": [
             "Gradient",
             "All-reduce",
             "Tensor",
             "ReLU",
-            "Inference"
+            "Inference",
+            "SGD",
+            "Synchronous",
+            "Asynchronous"
           ],
           "route": [
             [
@@ -1278,23 +1392,34 @@
           ],
           "routeTitle": "Add matching positions",
           "slowTitle": "Why is the last sum 5?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Put two shopping lists side by side. Add rice to rice and juice to juice. There is no reason to finish adding rice before starting on juice.",
+            "meaning": "The lists here hold gradients. Each number says how one setting affects the error. Sum matching positions and share the results with every chip. This is all-reduce.",
+            "move": "See two kinds of work in one picture",
+            "impact": "Across columns, the sums can run together. Down each column, contributions must meet. You can now point to a reason why adding another chip costs time.",
+            "hook": "While one batch of photos is being studied, could the CPU get the next batch ready?",
+            "art": "columns",
+            "link": "gpu",
+            "nextScene": "pipe"
+          }
         }
-      ]
+      ],
+      "power": "Turn many answers into one"
     },
     {
-      "label": "Different jobs at once",
-      "sub": "Tasks and schedules",
+      "label": "A busy kitchen",
+      "sub": "Draw one row per worker. Improve the row that finishes last.",
       "steps": [
         {
           "scene": "pipe",
-          "title": "One tray bakes while the next is prepared",
-          "body": "<p>You can prepare the next tray while the first tray is baking. A computer can work this way too.</p>",
+          "title": "The next tray need not wait",
+          "body": "<p>Until now, many workers did the same job. A kitchen has different jobs too. You can prepare tray 2 while tray 1 bakes. Does that help the first tray or the people behind it?</p>",
           "action": "Switch from “Take turns” to “Overlap”. Follow the number 2 through both rows.",
           "kicker": "Task-level parallelism",
           "source": "CS2 · Slide 13",
-          "next": "Find the last finish",
-          "take": "The first batch still waits. Once the pipeline fills, a new result can arrive more often.",
+          "next": "Watch three finish lines",
+          "take": "The first batch still needs two ticks. The fourth finishes after five ticks instead of eight. That is why the queue shrinks even when one customer still waits just as long.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -1351,9 +1476,8 @@
           ],
           "reflect": "Can you wash the next tray while I bake?",
           "facts": [
-            "The CPU loads each group of photos, called a batch. The GPU trains on that batch.",
-            "A load takes one tick. Training takes one more tick. There are 4 batches.",
-            "Different jobs can overlap. This is task-level parallelism (TLP). The chain of stages is a pipeline."
+            "A batch is a group of photos. The CPU loads it. The GPU uses it to learn.",
+            "Loading takes one tick. Learning takes one tick. The four batches use the same two stages in order."
           ],
           "terms": [
             "Batch",
@@ -1388,17 +1512,27 @@
           ],
           "routeTitle": "Four batches on two stages",
           "slowTitle": "Trace all five ticks",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "One person fills trays. An oven bakes them. A tray must be filled first, but the person and the oven can work on different trays together.",
+            "meaning": "A CPU loads photos while a GPU learns from an earlier batch. This is a pipeline. Overlapping different jobs is task-level parallelism, or TLP.",
+            "move": "Overlap work safely",
+            "impact": "The first batch still needs two ticks. The fourth finishes after five ticks instead of eight. That is why the queue shrinks even when one customer still waits just as long.",
+            "hook": "Training finishes. Testing, saving and sending results can now start. When can everyone leave?",
+            "art": "oven",
+            "link": "neighbour",
+            "nextScene": "tasks"
+          }
         },
         {
           "scene": "tasks",
-          "title": "Three jobs leave the starting line",
-          "body": "<p>Training has finished. Three jobs can start now and each has a worker.</p>",
+          "title": "Who gets to switch off the lights?",
+          "body": "<p>The training run is over. A teacher wants the model checked, a copy saved and some earlier results sent. There is a worker for each job. The doors can close only after everyone finishes.</p>",
           "action": "Run the jobs together. Then add one second of coordination.",
           "kicker": "Q06 · Test, save and upload",
           "source": "CS2 · Slides 14, 18 · Practice Q06 · p. 3",
-          "next": "Balance the trays",
-          "take": "In a line, times add. Side by side, the longest row sets the time. Count extra delays once.",
+          "next": "Move work across",
+          "take": "The 5-second test decides the finish. Making the 2-second upload faster saves no time on this job. Cutting the test by a second would help.",
           "math": "<div>One worker = 5 + 3 + 2 = <b>10 s</b></div><div>Three workers = max(5, 3, 2) = <b>5 s</b> · 2×</div><div>Idle times = 0 s, 2 s, 3 s</div><div>Add a 1 s delay → 6 s · 10/6 ≈ <b>1.67×</b></div>",
           "eq": "17–19, 27–28",
           "rule": "<p>For m independent jobs, tᵢ is the length of job i. Σ means add the listed values. Serial time = Σtᵢ. With at least m workers and a common start, parallel time = max(tᵢ). Speedup = Σtᵢ/max(tᵢ) ≤ m.</p><p>A delay H that cannot overlap changes the time to max(tᵢ) + H. Divide Σtᵢ by this longer time. If the upload needs new test results, it must wait. Draw the arrows before using max.</p>",
@@ -1438,9 +1572,8 @@
           },
           "reflect": "Do I add the times or take the biggest?",
           "facts": [
-            "Testing takes 5 seconds. Saving the model takes 3 seconds.",
-            "Uploading results that are already ready takes 2 seconds.",
-            "The whole job ends when all three finish. Try adding 1 second of extra delay at the end."
+            "Testing takes 5 seconds. Saving the model takes 3 seconds. Sending results we already have takes 2 seconds.",
+            "Each job has its own worker. None needs another job’s new answer. Try adding 1 second of team delay at the end."
           ],
           "terms": [
             "TLP",
@@ -1485,19 +1618,29 @@
             "The extra delay happens once for the whole team. Add it once.",
             "If the upload needs the new test score, it must wait. Try the changed example below."
           ],
-          "routeTitle": "All three start together",
+          "routeTitle": "First take turns, then start together",
           "slowTitle": "Explain why the longest job matters",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "If three friends go on separate errands, you wait for the last friend to return. If one friend does them all, you wait for every trip in turn.",
+            "meaning": "Add times along one worker’s row. Compare the ends of different rows. The word max simply means the largest.",
+            "move": "Decide whether to add or take the longest time",
+            "impact": "The 5-second test decides the finish. Making the 2-second upload faster saves no time on this job. Cutting the test by a second would help.",
+            "hook": "If the long job can be shared, can the people who finish early take some of it?",
+            "art": "errands",
+            "link": "pipe",
+            "nextScene": "balance"
+          }
         },
         {
           "scene": "balance",
-          "title": "The worker holding everyone up",
-          "body": "<p>Three GPUs must finish 300 photos before the next training step. Each photo takes 1 ms.</p>",
+          "title": "The fastest worker is the one who can help",
+          "body": "<p>The test took longest. It checks many separate photos, so we can move some. Suppose three GPUs got unequal piles. One is still working while the other two wait.</p>",
           "action": "Move photos until all rows end together. The question uses the starting split of 150, 100 and 50.",
           "kicker": "Q07 · Load balance",
           "source": "CS2 · Slide 15 · Practice Q07 · p. 3",
-          "next": "Make a schedule",
-          "take": "Equal counts help when items cost the same. For sentences of different lengths, balance expected time.",
+          "next": "Assign whole jobs",
+          "take": "Moving 50 photos takes the finish from 150 ms to 100 ms. Three workers do the same useful work, and 150 GPU-ms of waiting disappear.",
           "math": "<div>Balanced = 300 ÷ 3 = <b>100 ms</b> · Actual = <b>150 ms</b></div><div>LBR = 150/100 = <b>1.5</b> · Speedup = 300/150 = 2×</div><div>Idle = 0 + 50 + 100 = <b>150 GPU-ms</b></div><div>E = 1/1.5 = 300/450 ≈ <b>66.67%</b></div>",
           "eq": "20–22",
           "rule": "<p>Mean time t̄ = Σtᵢ/m. This is the balanced target. The load balance ratio LBR = largest time ÷ mean time. It is 1 when everyone finishes together.</p><p>With one task per worker and no extra delay, E = S/m = Σtᵢ/(m × largest time) = 1/LBR. A GPU-ms means one GPU for one millisecond. Add GPU-ms across rows. Read elapsed time along one row.</p>",
@@ -1606,17 +1749,27 @@
                 "300 ÷ 450 × 100 ≈ 66.67%"
               ]
             ]
-          ]
+          ],
+          "story": {
+            "picture": "Pass 50 photos from the tallest pile to the shortest. No photo disappeared. No worker got faster.",
+            "meaning": "When each photo takes the same time, equal piles finish together. If some photos cost more, balance the time each pile will take.",
+            "move": "Recover wasted time",
+            "impact": "Moving 50 photos takes the finish from 150 ms to 100 ms. Three workers do the same useful work, and 150 GPU-ms of waiting disappear.",
+            "hook": "Moving a photo was easy. What if each job has to stay in one piece?",
+            "art": "piles",
+            "link": "tasks",
+            "nextScene": "schedule"
+          }
         },
         {
           "scene": "schedule",
-          "title": "Five trials and three GPUs",
-          "body": "<p>We want to test five sets of model settings. Each trial stays on one GPU until it finishes.</p>",
+          "title": "Five jobs that cannot be cut up",
+          "body": "<p>The school wants to try five versions of the food app. Each test run must stay on one GPU. You cannot cut a long run in half. You can decide where the next run goes.</p>",
           "action": "Give the next trial to a GPU. Or compare the two automatic schedules.",
           "kicker": "Q08 · Part A",
           "source": "CS2 · Slide 16 · Practice Q08 · p. 4",
-          "next": "Prove the best time",
-          "take": "A job that takes a long time should go where it has the shortest queue.",
+          "next": "Prove the deadline",
+          "take": "The work still totals 16 hours. A change in the plan brings the last finish from hour 7 to hour 6 with the same three GPUs.",
           "math": "<div>Round-robin → 4+3, 4+2, 3 → <b>7 h</b></div><div>LPT → 4+2, 4, 3+3 → <b>6 h</b></div>",
           "eq": "23",
           "rule": "<p>With m jobs and p workers, Aⱼ means the jobs assigned to worker j. Add their times to get a row total. Makespan = maxⱼ Σᵢ∈Aⱼ tᵢ. Here p and N both mean a worker count.</p><p><b>Round-robin</b> hands out jobs in turn. Job i goes to ((i − 1) mod p) + 1. “mod” means the remainder after division. <b>LPT</b> means longest processing time first. Sort from long to short. Give each job to the least loaded worker. Break ties by lower worker number.</p>",
@@ -1656,7 +1809,7 @@
           "reflect": "Can you save an hour for free?",
           "facts": [
             "The trials take 4, 4, 3, 3 and 2 hours. Each GPU can run one trial at a time.",
-            "Round-robin takes turns assigning jobs. LPT gives the longest remaining job to the least busy GPU.",
+            "Round-robin takes turns. LPT means longest processing time first. Give each next job to the least busy GPU.",
             "The latest finish is called the makespan. A smaller makespan means everyone can go home sooner."
           ],
           "terms": [
@@ -1703,17 +1856,27 @@
           ],
           "routeTitle": "Two schedules, same five jobs",
           "slowTitle": "Place each trial one at a time",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Three checkout lines can have the same number of people but very different waits. Look at what is in each basket.",
+            "meaning": "Round-robin takes turns. Longest processing time first (LPT) sends the next long job to the worker with the smallest time already assigned.",
+            "move": "Place the next job wisely",
+            "impact": "The work still totals 16 hours. A change in the plan brings the last finish from hour 7 to hour 6 with the same three GPUs.",
+            "hook": "You have a six-hour plan. How would you convince someone that five hours is impossible?",
+            "art": "schedule",
+            "link": "balance",
+            "nextScene": "bounds"
+          }
         },
         {
           "scene": "bounds",
-          "title": "A deadline we can prove",
-          "body": "<p>Before trying every schedule, we can work out how early the five trials could possibly finish.</p>",
+          "title": "Can we promise a five-hour finish?",
+          "body": "<p>The organiser asks for the five tests in five hours. Instead of trying more arrangements, count how much work can fit. Three GPUs in five hours can supply only 15 hours of work.</p>",
           "action": "Switch between the time limits and the last job. Look left of its start.",
           "kicker": "Q08 · Part B",
           "source": "CS2 · Slide 17 · Practice Q08 · p. 4",
-          "next": "Count the setup cost",
-          "take": "The average is a bound. The LPT schedule actually finishes in 6 hours. Whole-hour trials make 6 the best possible here.",
+          "next": "Price the labels",
+          "take": "The jobs take whole hours. Every finish under six hours is impossible here, and you found a six-hour plan. There is no better plan to hunt for.",
           "math": "<div>Lower bound = max(16/3, 4) = <b>5⅓ h</b></div><div>Greedy upper bound = 16/3 + 4 = <b>9⅓ h</b></div><div>Whole-hour loads need at least 6 h. LPT achieves <b>6 h</b>.</div>",
           "eq": "24–26",
           "rule": "<p>Write W for all the work, L for the longest indivisible job and p for the worker count. Tₒₚₜ ≥ max(W/p, L). A greedy schedule gives a free worker the next waiting job. All jobs are available at the start.</p><p>If j finishes last and starts at sⱼ, all p workers were busy before sⱼ. Otherwise j could have started earlier. Thus p × sⱼ ≤ W − tⱼ. So sⱼ ≤ (W − tⱼ)/p ≤ W/p. Add tⱼ ≤ L. The slide uses Tgreedy ≤ W/p + L ≤ 2Tₒₚₜ. Each of those two terms is at most the optimum.</p>",
@@ -1757,8 +1920,8 @@
           },
           "reflect": "Could a clever schedule beat six hours?",
           "facts": [
-            "The jobs take 4, 4, 3, 3 and 2 hours. We have three GPUs.",
-            "A lower bound is a time no plan can beat. An upper bound is a time a given method can promise to stay within."
+            "The five test runs take 4, 4, 3, 3 and 2 hours. They cannot be split. All three GPUs are free at the start.",
+            "A finish before the lower bound is impossible. A method with an upper bound promises to finish by that time."
           ],
           "terms": [
             "Lower bound",
@@ -1801,17 +1964,27 @@
           ],
           "routeTitle": "Limits versus the time we got",
           "slowTitle": "Why the answer can be exactly 6",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "You cannot pour sixteen cups into fifteen cup-sized spaces. You also cannot fit one four-hour job into a three-hour space.",
+            "meaning": "A lower bound rules out finishes that are too early. An upper bound gives a safe latest time under the stated method. A real schedule shows what is possible.",
+            "move": "Prove when to stop searching",
+            "impact": "The jobs take whole hours. Every finish under six hours is impossible here, and you found a six-hour plan. There is no better plan to hunt for.",
+            "hook": "Can we keep every worker busy by making the jobs much smaller?",
+            "art": "proof",
+            "link": "schedule",
+            "nextScene": "tiny"
+          }
         },
         {
           "scene": "tiny",
-          "title": "When the labels cost more than the job",
-          "body": "<p>A manager must label every piece of work before handing it out. Only the manager creates tasks.</p>",
+          "title": "A label on every grain of rice",
+          "body": "<p>Smaller pieces can help us share. But imagine writing a name on each grain of rice before handing it out. The writing might take longer than cooking.</p>",
           "action": "Change the number of tasks. Find where setup alone equals the original job.",
           "kicker": "Q09 · Granularity",
           "source": "CS2 · Slide 18 · Practice Q09 · p. 4",
-          "next": "Next",
-          "take": "A good piece is small enough to share and big enough to be worth setting up.",
+          "next": "Join the order lists",
+          "take": "Making 1,000 tasks costs 10 ms for a job that originally needed 1 ms. In this example, even instant workers cannot recover that setup cost.",
           "math": "<div>1,000 × 0.01 ms = <b>10 ms</b></div><div>10 ms ÷ 1 ms = <b>10 times</b> the original work</div><div>With 100 tasks, setup = 100 × 0.01 ms = 1 ms. The original job also took 1 ms.</div>",
           "eq": "29",
           "rule": "<p>k is the task count. o is the creation time for one task. If one manager creates tasks serially, overhead = k × o. With perfectly even work one tiny task here has only 1/1,000 = 0.001 ms of useful work. Creating it costs ten times as much.</p>",
@@ -1889,23 +2062,34 @@
           ],
           "routeTitle": "Count setup time only",
           "slowTitle": "Multiply by 0.01 without mental maths",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "One label looks cheap. A thousand labels can swallow the whole lunch break.",
+            "meaning": "A computer creates, records and sends out tasks. The size of each piece is called granularity. Count the setup before choosing a size.",
+            "move": "Choose a useful piece size",
+            "impact": "Making 1,000 tasks costs 10 ms for a job that originally needed 1 ms. In this example, even instant workers cannot recover that setup cost.",
+            "hook": "We split the orders between three stalls. Each stall kept a list as the orders came in. Can we simply stick the lists together?",
+            "art": "labels",
+            "link": "lunch",
+            "nextScene": "logs"
+          }
         }
-      ]
+      ],
+      "power": "Keep the slowest worker moving"
     },
     {
-      "label": "Sort and merge",
-      "sub": "Work, span and speed limits",
+      "label": "The order queue",
+      "sub": "Follow the arrows. Some answers have to arrive before others can start.",
       "steps": [
         {
           "scene": "logs",
-          "title": "Three sorted lists, one jumbled day",
-          "body": "<p>Three shops have orders stored in time order. We want one list for the whole day.</p>",
+          "title": "The 9 am order stuck behind 5 pm",
+          "body": "<p>Three stalls each keep their orders in time order. Put the lists end to end. A child who ordered at 9 am can now be behind someone who ordered at 5 pm. Every stall did its own job correctly.</p>",
           "action": "Join the piles, then merge them. Look for a time that goes backwards.",
           "kicker": "Algorithm-specific parallelism",
           "source": "CS2 · Slide 19",
-          "next": "Merge eight cards",
-          "take": "An algorithm is a recipe. When its recipe tells us how to split and put things back, the course calls it algorithm-specific parallelism (ASP).",
+          "next": "Merge eight tickets",
+          "take": "Sorting separate piles helps only if the final list is in the right order. The recipe can tell us exactly what must meet. That is algorithm-specific parallelism, or ASP.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -1944,9 +2128,8 @@
           },
           "reflect": "Three tidy piles. One messy list.",
           "facts": [
-            "A large log of 1 TB can live on three machines. Each part is a shard.",
-            "The small picture uses hours on a 24-hour clock. 17 means 5 pm.",
-            "The first shop closes its list at 17. The second starts at 9."
+            "The picture uses hours on a 24-hour clock. 17 means 5 pm. Find the jump from 17 back to 9.",
+            "The course example has a 1 TB record of events spread over three machines. A part on one machine is called a shard. We need one list ordered by time."
           ],
           "terms": [
             "Shard",
@@ -1976,17 +2159,27 @@
           ],
           "routeTitle": "Watch where time goes backwards",
           "slowTitle": "Follow the first few choices",
-          "quantitative": false
+          "quantitative": false,
+          "story": {
+            "picture": "Three tidy queues are still three queues. To make one fair queue, compare the people at the front.",
+            "meaning": "The same problem occurs when a large training log lives on three computers. The rule for joining the results is part of the algorithm, the recipe for solving the problem.",
+            "move": "Check that the pieces fit",
+            "impact": "Sorting separate piles helps only if the final list is in the right order. The recipe can tell us exactly what must meet. That is algorithm-specific parallelism, or ASP.",
+            "hook": "Could we make one fair queue by looking at only two front cards at a time?",
+            "art": "queues",
+            "link": "tiny",
+            "nextScene": "merge"
+          }
         },
         {
           "scene": "merge",
-          "title": "Sorting a hand of eight cards",
-          "body": "<p>Two people sort the cards 38, 27, 43, 3, 9, 82, 10, 5. Give four cards to each person. One person then merges the results.</p>",
+          "title": "Let the earliest ticket through",
+          "body": "<p>Shrink the order lists to eight ticket numbers. A smaller number arrived earlier. Give one half to each of two helpers. You will run the final queue.</p>",
           "action": "Choose the smaller front card. You can also ask for the next move. Fill all eight places.",
           "kicker": "Q10 · Merge sort",
           "source": "CS2 · Slide 20 · Practice Q10 · p. 4",
-          "next": "Follow one chain",
-          "take": "The halves finish together. The final merge must wait for both halves.",
+          "next": "Trace the waiting path",
+          "take": "Two workers cut 24 steps to 16. They cannot make it 12 by dividing everything by two. All eight cards still have to go through the last hand.",
           "math": "<div>Left → 3, 27, 38, 43 &nbsp;·&nbsp; Right → 5, 9, 10, 82</div><div>Together → <b>3, 5, 9, 10, 27, 38, 43, 82</b></div><div>One = 8 × 3 = 24 steps</div><div>Two = 4 × 2 + 8 = 16 steps</div><div>Speedup = 24/16 = <b>1.5×</b></div>",
           "eq": "30",
           "rule": "<p>The slide charges k log₂ k steps to sort k cards. log₂ k counts how often a power of two can be halved until one remains. For k = 4, that is 2. Each merge costs one step per card written.</p><p>On one worker T₁ = n log₂ n. With two workers T₂ = (n/2)log₂(n/2) + n. Only one half-sort appears on the clock because both halves run at once.</p>",
@@ -2030,7 +2223,7 @@
           },
           "reflect": "Which card comes out next?",
           "facts": [
-            "Both halves can be sorted at once. During the merge, pick the smaller front card each time.",
+            "Start with 38, 27, 43, 3, 9, 82, 10, 5. Each helper sorts four numbers at the same time as the other.",
             "Use the slide’s estimate for sorting. Multiply the card count by the number of times it halves to reach 1.",
             "Writing a card during the final merge costs one step."
           ],
@@ -2079,17 +2272,27 @@
           ],
           "routeTitle": "Two workers, then one final merge",
           "slowTitle": "Follow each card",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Each helper has already put their four tickets in order. The smallest ticket must be at the front of one of the two piles.",
+            "meaning": "This is merge sort. Both halves can be sorted together. A single final merge needs both halves to be ready.",
+            "move": "Build a safe join",
+            "impact": "Two workers cut 24 steps to 16. They cannot make it 12 by dividing everything by two. All eight cards still have to go through the last hand.",
+            "hook": "Would a worker at every little merge cut those sixteen steps further?",
+            "art": "merge",
+            "link": "logs",
+            "nextScene": "graph"
+          }
         },
         {
           "scene": "graph",
-          "title": "One picture, two ways to count",
-          "body": "<p>The arrows show which earlier results a merge needs. This arrow map has no loops. Its formal name is a directed acyclic graph (DAG).</p>",
+          "title": "Count the hands. Then count the wait.",
+          "body": "<p>The two helpers each did several small merges alone. Imagine a helper at every merge. The same cards still move through the same stages. The only change is how many hands are free.</p>",
           "action": "Switch between “All work” and “One chain”. Count only the coloured merges.",
           "kicker": "Q12 · The eight-card tree",
           "source": "CS2 · Slide 22 · Practice Q12 · p. 4",
-          "next": "Give every merge a worker",
-          "take": "The same picture answers two questions. How much did we do? How long must we wait?",
+          "next": "Scale up the queue",
+          "take": "The job still contains 24 ticks of work. Its best possible time is 14 ticks in this model. A fifth worker cannot make an arrow disappear.",
           "math": "<div>Work = 4 × 2 + 2 × 4 + 1 × 8 = <b>24</b></div><div>Span = 2 + 4 + 8 = <b>14</b></div><div>Speedup ceiling = 24/14 ≈ <b>1.71×</b></div><div>With 5 workers the work limit is 24 ÷ 5 = 4.8 ticks. The chain still takes 14 ticks. Choose max(4.8, 14) = 14 ticks.</div>",
           "eq": "33",
           "rule": "<p>We charge only for writing merged cards. The eight starting cards cost zero. With p workers, time Tₚ ≥ W/p because the work has to fit. Also Tₚ ≥ D because of the longest chain. Therefore Tₚ ≥ max(W/p, D), and speedup S ≤ min(p, W/D).</p>",
@@ -2134,7 +2337,7 @@
           "reflect": "How can 24 steps take only 14 ticks?",
           "facts": [
             "Each merge costs one tick per output card. Count merges only.",
-            "Work counts every merge. Span counts the longest chain that must happen in order.",
+            "Work counts the cost of all merges. Span counts the longest chain of merges that must happen in order.",
             "This time there are enough workers for every ready merge."
           ],
           "terms": [
@@ -2178,17 +2381,27 @@
           ],
           "routeTitle": "Work versus elapsed time",
           "slowTitle": "Where did the other 2 ticks go?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Draw a line from each pile to the pile it helps make. Your pencil can visit every line. A single ticket travels up only one route.",
+            "meaning": "The diagram is a DAG, an arrow map with no loop. Work counts all the effort. Span follows the slowest chain of linked jobs.",
+            "move": "Read the longest chain",
+            "impact": "The job still contains 24 ticks of work. Its best possible time is 14 ticks in this model. A fifth worker cannot make an arrow disappear.",
+            "hook": "That last merge was expensive with eight tickets. What happens with a million?",
+            "art": "path",
+            "link": "merge",
+            "nextScene": "span"
+          }
         },
         {
           "scene": "span",
-          "title": "A million cards, one last merge",
-          "body": "<p>Imagine giving every ready merge its own worker. One final merge still has to write every card.</p>",
+          "title": "The last hand still touches every ticket",
+          "body": "<p>Imagine the ordering app grows from one fair to many schools. You have a million tickets. Even if every small pile were ready now, the final helper must still write one long list.</p>",
           "action": "Change the number of cards. Compare the total work with one chain.",
           "kicker": "Q11 · Part A",
           "source": "CS2 · Slide 21 · Practice Q11 · p. 4",
-          "next": "Put time between two limits",
-          "take": "In this version each individual merge still runs on one worker. A different merge method can change the limit.",
+          "next": "Make a time promise",
+          "take": "For about a million cards the speedup ceiling is only about 10× under this recipe. To go beyond it, change how the final merge works.",
           "math": "<div>n = 2²⁰ = 1,048,576 &nbsp;·&nbsp; log₂ n = 20</div><div>W = 20n &nbsp;·&nbsp; D ≈ 2n</div><div>W/D ≈ <b>10×</b> with the slide approximation</div>",
           "eq": "31–32",
           "rule": "<p>Recursion means using the same recipe on smaller inputs. On one worker the two halves add. T₁(n) = 2T₁(n/2) + O(n). O(n) means work bounded by a constant times n for large inputs. The card model charges exactly n per level.</p><p>With unlimited workers the halves overlap, so T∞(n) = T∞(n/2) + n. For powers of two with free starting cards, D = n + n/2 + … + 2 = 2n − 2. Divide n log₂ n by that. For large n the result is about (log₂ n)/2. This speedup grows slowly, on the order of log n.</p>",
@@ -2289,17 +2502,27 @@
                 "2 × 1,048,576 = 2,097,152 ticks"
               ]
             ]
-          ]
+          ],
+          "story": {
+            "picture": "Lay out a full strip of paper. Then half a strip, then a quarter. The whole trail almost fills two full strips.",
+            "meaning": "One long wait is n + n/2 + n/4 and so on down to 2. With one worker per merge this gives a span just under 2n.",
+            "move": "See the limit before buying machines",
+            "impact": "For about a million cards the speedup ceiling is only about 10× under this recipe. To go beyond it, change how the final merge works.",
+            "hook": "The school can afford four workers. How close can four come to that ceiling?",
+            "art": "fold",
+            "link": "graph",
+            "nextScene": "brent"
+          }
         },
         {
           "scene": "brent",
-          "title": "Four workers and a finish-time promise",
-          "body": "<p>Brent’s theorem gives a safe time range for work with dependencies. We use a schedule that starts ready work whenever a worker is free.</p>",
+          "title": "What can four workers promise?",
+          "body": "<p>The last estimate assumed as many helpers as we wanted. We have four. There are now two reasons to wait. We can run out of hands, or we can run out of jobs that are ready.</p>",
           "action": "Move the processor slider. Compare the lower and upper times, then check the speedup.",
           "kicker": "Q11 · Part B",
           "source": "CS2 · Slide 22 · Practice Q11 · p. 4",
-          "next": "Next",
-          "take": "When you divide work by time, shorter time gives bigger speedup. The direction of the bound flips.",
+          "next": "Price the baskets",
+          "take": "On four workers the slide model puts the time between 5n and 7n ticks. This gives at least 20/7 times the solo speed under the stated schedule.",
           "math": "<div>W = 20n · D ≈ 2n · p = 4</div><div>Lower time = max(5n, 2n) = <b>5n</b></div><div>Upper time = 5n + 2n = <b>7n</b> = 7,340,032 ticks</div><div>Speedup on four ≥ 20/7 ≈ <b>2.86×</b> and ≤ <b>4×</b></div><div>The near-10× ceiling concerns unlimited workers.</div>",
           "eq": "33–34",
           "rule": "<p>Brent’s bound gives a good schedule with Tₚ ≤ W/p + D in the ideal work-and-span model. Full ticks cost at most W/p ticks in all. Ticks with a spare worker use up the chain, so there are at most D of those. We ignore task and communication costs.</p><p>With the lower bound we get max(W/p, D) ≤ Tₚ ≤ W/p + D for such a schedule. These are limits, not an exact stopwatch reading.</p>",
@@ -2336,8 +2559,8 @@
           },
           "reflect": "What can four workers promise?",
           "facts": [
-            "For 2²⁰ cards, n = 1,048,576. Work W = 20n ticks. The slide estimates span D at 2n ticks.",
-            "Give the work to 4 processors. Ignore extra scheduling and communication time."
+            "Use n = 2²⁰ cards, or 1,048,576. Work W is 20n ticks. The slide estimates span D at 2n ticks.",
+            "Use four processors. Start ready work whenever a processor is free. Ignore the extra cost of handing out jobs."
           ],
           "terms": [
             "Brent’s theorem",
@@ -2380,23 +2603,34 @@
           ],
           "routeTitle": "Four processors · use the slide estimate",
           "slowTitle": "Why does a time limit reverse the inequality?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "If every hand is busy, the pile shrinks quickly. If a hand is free even after giving out all ready work, a necessary link in the chain is getting done.",
+            "meaning": "Brent’s theorem turns those two kinds of time into a promise. Budget for sharing all the work, then allow for the chain.",
+            "move": "Give an honest time range",
+            "impact": "On four workers the slide model puts the time between 5n and 7n ticks. This gives at least 20/7 times the solo speed under the stated schedule.",
+            "hook": "The earliest order is now first in line. The next job is pricing each order. Could we choose a recipe where no two helpers need to write on the same bill?",
+            "art": "four",
+            "link": "bounds",
+            "nextScene": "dot"
+          }
         }
-      ]
+      ],
+      "power": "Find the wait that cannot be skipped"
     },
     {
-      "label": "Multiply in blocks",
-      "sub": "Matrices and Strassen",
+      "label": "The shopping bill",
+      "sub": "Give each result an owner. Look for calculations you can reuse.",
       "steps": [
         {
           "scene": "dot",
-          "title": "Four bills from two price lists",
-          "body": "<p>Two shops order rice and juice. Each shop wants a quote from two suppliers. A matrix is a rectangular grid of numbers.</p>",
+          "title": "A cheap rice box can hide an expensive bill",
+          "body": "<p>The lunch stall and its neighbour need rice and juice. Two suppliers offer prices. We want every possible quote before we choose where to buy.</p>",
           "action": "Choose a bill. The highlighted row and column are all it needs.",
           "kicker": "Q13 · Start with a bill",
           "source": "CS2 · Slide 23 · Practice Q13 · p. 4",
-          "next": "Split four outputs",
-          "take": "A cheaper item need not give the cheaper basket. Multiply each quantity by its own price before adding.",
+          "next": "Give each worker a tile",
+          "take": "Supplier 1 has cheaper rice. Supplier 2 still wins the first order by one coin. The whole basket decides. Four people could price the four baskets at once.",
           "math": "",
           "eq": "35",
           "rule": "<p>Cᵢⱼ = Σₖ Aᵢₖ Bₖⱼ. Here i picks a shop, j picks a supplier, and k runs across items. The symbol Σ means add those products. The number of columns of A must match the number of rows of B.</p>",
@@ -2475,17 +2709,27 @@
           ],
           "routeTitle": "Multiply matching items, then add",
           "slowTitle": "Read every row and column",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Run a finger along one shop’s basket. Run another down a supplier’s price list. Match rice with rice and juice with juice.",
+            "meaning": "A matrix is a grid of numbers. Multiply matching entries and add them. This one bill is a dot product. A learning model uses the same pattern to turn many clues into one score.",
+            "move": "Read a row and a column",
+            "impact": "Supplier 1 has cheaper rice. Supplier 2 still wins the first order by one coin. The whole basket decides. Four people could price the four baskets at once.",
+            "hook": "If there are thousands of orders, can each worker own a whole patch of this grid?",
+            "art": "bill",
+            "link": "positions",
+            "nextScene": "blocks"
+          }
         },
         {
           "scene": "blocks",
-          "title": "When each square holds a smaller grid",
-          "body": "<p>Cut two large matrices into four blocks each. Now each square in the diagram holds a small grid. The same row and column rule still works.</p>",
+          "title": "Give each worker a patch of the bill sheet",
+          "body": "<p>Imagine a giant version of that price sheet. A single bill is now a small grid of bills. Divide each sheet into four patches. Each patch is called a block, or tile.</p>",
           "action": "Choose any C block. Switch from 4 to 8 workers and follow the two terms.",
           "kicker": "Q13 · Block multiplication",
           "source": "CS2 · Slide 23 · Practice Q13 · p. 4",
-          "next": "Trade a multiply for additions",
-          "take": "Anyone can read the inputs. One owner for each output avoids two workers writing over each other.",
+          "next": "Try seven products",
+          "take": "Four workers can each own an answer. Eight can start more products at once, but they still need four final additions. The block layout determines who has to talk.",
           "math": "<div>C₁₁ = A₁₁B₁₁ + A₁₂B₂₁</div><div>C₁₂ = A₁₁B₁₂ + A₁₂B₂₂</div><div>C₂₁ = A₂₁B₁₁ + A₂₂B₂₁</div><div>C₂₂ = A₂₁B₁₂ + A₂₂B₂₂</div><div>4 outputs × 2 terms = <b>8 products</b></div>",
           "eq": "35–36",
           "rule": "<p>For a 2 by 2 block grid, Cᵢⱼ = Aᵢ₁B₁ⱼ + Aᵢ₂B₂ⱼ. Each of the eight products reads only A and B. With four workers each owns one C block, makes two products and adds locally. With eight, each makes one product, then the two pieces per output have to meet.</p>",
@@ -2567,17 +2811,27 @@
           ],
           "routeTitle": "Count products first, then additions",
           "slowTitle": "Follow one output block",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Two helpers can read the same price list. Give each a different patch of blank paper to write on and their pencils never collide.",
+            "meaning": "A worker that owns one output block can add its two products locally. If two workers make those products separately, their partial answers still have to meet.",
+            "move": "Prevent two writers from colliding",
+            "impact": "Four workers can each own an answer. Eight can start more products at once, but they still need four final additions. The block layout determines who has to talk.",
+            "hook": "The recipe calls for eight products. Is eight a law of nature, or just the way we chose to do it?",
+            "art": "tiles",
+            "link": "neighbour",
+            "nextScene": "seven"
+          }
         },
         {
           "scene": "seven",
-          "title": "Seven multiplications for the same four bills",
-          "body": "<p>Strassen found a way to reuse seven specially chosen products. Mixing the inputs first lets us cancel the extra terms later.</p>",
+          "title": "Seven products can give the same four bills",
+          "body": "<p>Suppose multiplication is expensive and addition is cheap. Could we mix some numbers first, multiply fewer times, and undo the mixing later? This is the idea behind Strassen’s method.</p>",
           "action": "Choose a bill again. Compare its ordinary calculation with the seven-product recipe.",
           "kicker": "Strassen’s idea",
           "source": "CS2 · Slide 24",
-          "next": "Repeat the saving ten times",
-          "take": "Each of the seven products can start as soon as its own inputs are ready. None needs another product.",
+          "next": "Grow the two trees",
+          "take": "The four bills still read 11, 10, 19 and 16. We replaced one product with extra adding. On a tiny sheet that can be slower. The surprise comes when the split repeats.",
           "math": "",
           "eq": "37–38",
           "rule": "<p>Let n be the side of a square matrix. One split gives seven products of side n/2. The additions touch a number of entries that grows like n². T(n) = 7T(n/2) + O(n²).</p><p>If only the top level shares its products among N ≤ 7 workers, T<sub>N</sub>(n) = ⌈7/N⌉ × T(n/2) + O(n²). Seven workers need one round of products. The additions still take time.</p>",
@@ -2622,9 +2876,9 @@
           },
           "reflect": "Could seven products do the job of eight?",
           "facts": [
-            "Use the prices and quantities from the bill example. Each M in the picture stands for one product.",
-            "The ordinary recipe uses 8 products and 4 additions. Strassen trades a product for more adding and subtracting.",
-            "For this question, count product rounds only. Four workers can do 4 products per round."
+            "Keep the same two order rows, (2, 1) and (3, 2). The price rows are (3, 4) and (5, 2).",
+            "The ordinary method makes 8 products and 4 additions. Strassen makes 7 products and 18 additions or subtractions.",
+            "Count product rounds on four workers. The mixing and rebuilding take extra work. See every product below."
           ],
           "terms": [
             "Strassen",
@@ -2671,17 +2925,27 @@
           ],
           "routeTitle": "Four workers · use the original first bill",
           "slowTitle": "Calculate every M and every bill",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Imagine adding an extra juice to two totals. Subtract one total from the other and that extra juice cancels out.",
+            "meaning": "The seven M values are reusable products. For the second bill, a term is subtracted inside one product and added back in another. The unwanted part disappears.",
+            "move": "Trade one kind of work for another",
+            "impact": "The four bills still read 11, 10, 19 and 16. We replaced one product with extra adding. On a tiny sheet that can be slower. The surprise comes when the split repeats.",
+            "hook": "If one large product disappears, what happens to all the little products that would have been inside it?",
+            "art": "seven",
+            "link": "dot",
+            "nextScene": "multiply"
+          }
         },
         {
           "scene": "multiply",
-          "title": "One saving repeated ten times",
-          "body": "<p>A big product splits into smaller ones. Each of those splits again. Every level multiplies the number of products.</p>",
+          "title": "A missing branch has a whole family",
+          "body": "<p>Keep splitting the large bill sheet into smaller grids. A product we skip at the first split can never create any smaller products. The same saving happens inside every remaining branch.</p>",
           "action": "Move from one split to ten. Watch the gap between the two totals grow.",
           "kicker": "Q14 · Count the leaves",
           "source": "CS2 · Slides 24–25 · Practice Q14 · p. 4",
-          "next": "Find the exponent 2.81",
-          "take": "Saving one branch at the top also removes all the smaller branches below it.",
+          "next": "Count the extra sums",
+          "take": "After ten splits the two recipes differ by 791,266,575 multiplications. That number counts work saved. Actual time also depends on additions and moving data.",
           "math": "<div>Ordinary = 8¹⁰ = <b>1,073,741,824</b></div><div>Strassen = 7¹⁰ = <b>282,475,249</b></div><div>8¹⁰ ÷ 7¹⁰ ≈ <b>3.80</b></div><div>Strassen keeps about 26.31% of the multiplications. It removes about 73.69%.</div>",
           "eq": "37, 39–40",
           "rule": "<p>If every product creates r smaller products, after d splits there are rᵈ leaves. For a power-of-two side n, d = log₂ n. Compare the two leaf counts with the same stopping point. These are counts of simple multiplications, not all arithmetic.</p>",
@@ -2815,17 +3079,27 @@
                 "134,217,728 × 8 = 1,073,741,824  •  40,353,607 × 7 = 282,475,249"
               ]
             ]
-          ]
+          ],
+          "story": {
+            "picture": "Think of a tree. Cutting one branch also removes the twigs and leaves that grew from it.",
+            "meaning": "Each split multiplies the count again. That repeated multiplication is why an exponent appears. A leaf is a single-number product.",
+            "move": "See why a small saving grows",
+            "impact": "After ten splits the two recipes differ by 791,266,575 multiplications. That number counts work saved. Actual time also depends on additions and moving data.",
+            "hook": "Seven branches look good. But where did all those extra additions go?",
+            "art": "branches",
+            "link": "seven",
+            "nextScene": "level"
+          }
         },
         {
           "scene": "level",
-          "title": "Small squares, growing work",
-          "body": "<p>Halve the side of a square in both directions. It now covers a quarter of the area. Strassen makes seven such smaller problems at every split.</p>",
+          "title": "Small tiles, big total area",
+          "body": "<p>The products saved us work. Now pay the bill for mixing numbers. Adding two tiles means visiting each square, like wiping a table one small patch at a time.</p>",
           "action": "Step through the levels. Compare the cost of the additions with the level above.",
           "kicker": "The exponent in Strassen’s method",
           "source": "CS2 · Slide 25 · Practice Q14 · p. 4",
-          "next": "Next",
-          "take": "Halve the side, make seven children. That repeated trade gives the exponent log₂ 7 ≈ 2.807.",
+          "next": "Spot the same shape",
+          "take": "The exponent falls from 3 to about 2.807. For large grids that matters. For small grids the extra mixing can outweigh the saving, so a program may switch recipes partway down.",
           "math": "<div>At depth d, 2ᵈ = n, so 4ᵈ = n².</div><div>n²(7/4)ᵈ = 7ᵈ = n<sup>log₂ 7</sup></div><div>Seven children → <b>Θ(n<sup>2.807…</sup>)</b></div><div>Eight children → <b>Θ(n³)</b></div>",
           "eq": "39–40",
           "rule": "<p>At level i there are 7ⁱ problems of side n/2ⁱ. Call the constant cost per unit area c. This c is unrelated to the GPU message cost. Total additions at level i cost 7ⁱ × c(n/2ⁱ)² = cn²(7/4)ⁱ.</p><p>Let d = log₂ n. Add the internal levels i = 0 through d − 1 and the 7ᵈ leaf products. The sum of 1 + r + … + rᵈ⁻¹ is (rᵈ − 1)/(r − 1). With r = 7/4 &gt; 1 the last levels set the growth rate. The slide counts the leaf level in the same growth estimate.</p>",
@@ -2890,23 +3164,34 @@
           ],
           "routeTitle": "Compare each level with the top",
           "slowTitle": "Where does 2.807 come from?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "One tile with half the width and half the height needs a quarter as much wiping. Seven such tiles still cover more than one full table.",
+            "meaning": "Every level has seven times as many problems, each with a quarter of the area. That repeated change explains the factor 7/4. The height of the tree gives log₂ 7 in the exponent.",
+            "move": "Understand where the power comes from",
+            "impact": "The exponent falls from 3 to about 2.807. For large grids that matters. For small grids the extra mixing can outweigh the saving, so a program may switch recipes partway down.",
+            "hook": "Both the order queue and the bill sheet were split and joined. Can we use this pattern outside the stall?",
+            "art": "area",
+            "link": "multiply",
+            "nextScene": "combine"
+          }
         }
-      ]
+      ],
+      "power": "Save work by changing the recipe"
     },
     {
-      "label": "Choose the split",
-      "sub": "One workload, several methods",
+      "label": "The whole app",
+      "sub": "Decide whether to divide the inputs, the jobs or the recipe itself.",
       "steps": [
         {
           "scene": "combine",
-          "title": "Many editors, one final video",
-          "body": "<p>The clips can be edited independently. One person must then join the edited clips in order.</p>",
-          "action": "Change the team size. Find the part that stays put.",
+          "title": "The school fair film",
+          "body": "<p>The school wants a short film of the fair. Friends can edit separate clips. One person must put them in order. You have already met this last person twice, joining tickets and combining products.</p>",
+          "action": "Try 4 and 100 editors. Watch the striped part that never gets smaller.",
           "kicker": "Split and combine",
           "source": "CS2 · Slide 26",
-          "next": "See two more patterns",
-          "take": "If the join takes too long, change how you join. More people editing clips will have little effect.",
+          "next": "Follow two other recipes",
+          "take": "The join takes 20 seconds by itself. Even a hundred editors cannot meet a 15-second deadline. Redesign the join before paying for more editors.",
           "math": "<div>Four workers → 80/4 + 20 = <b>40 s</b></div><div>Speedup = 100/40 = <b>2.5×</b></div><div>Upper limit = 100/20 = <b>5×</b></div>",
           "eq": "41–42",
           "rule": "<p>W<sub>sub</sub> is the one-worker time for all the independent pieces. T<sub>combine</sub> is the time that stays fixed. Under perfect sharing with enough pieces and no extra cost, T(N) = W<sub>sub</sub>/N + T<sub>combine</sub>.</p><p>S = T₁/T(N) ≤ T₁/T<sub>combine</sub> when the join costs more than zero. It acts like the serial part in Amdahl’s law. When there are many joins, follow the whole longest chain.</p>",
@@ -2957,8 +3242,8 @@
           ],
           "reflect": "What can no extra worker remove?",
           "facts": [
-            "One editor needs 80 seconds for all the clips. Assume the editing can be divided evenly.",
-            "The final join always takes 20 seconds. Editing must finish first."
+            "One editor needs 80 seconds to edit the clips. This work divides evenly.",
+            "Joining the clips always takes 20 more seconds. Editing must finish first. These are example times."
           ],
           "terms": [
             "Serial work",
@@ -3004,17 +3289,27 @@
           ],
           "routeTitle": "Share only the editing",
           "slowTitle": "Test the deadline with unlimited editors",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Give each friend a video clip to edit. Nobody can finish the final film until every clip arrives.",
+            "meaning": "Many algorithms have a part you can split and a join that remains. In this example only the editing time shrinks.",
+            "move": "Separate the split from the join",
+            "impact": "The join takes 20 seconds by itself. Even a hundred editors cannot meet a 15-second deadline. Redesign the join before paying for more editors.",
+            "hook": "Does joining always happen at the very end? Listen to the film and look at the hot plate in it.",
+            "art": "film",
+            "link": "span",
+            "nextScene": "patterns"
+          }
         },
         {
           "scene": "patterns",
-          "title": "A sound wave and a hot plate",
-          "body": "<p>The recipe tells us which pieces can be solved separately. Sometimes the pieces need information from a neighbour.</p>",
+          "title": "A sound and a sizzling plate",
+          "body": "<p>The film has a hum. The cook asks why one edge of the plate stays cold. One problem has a row of sound samples. The other has a grid of temperatures. Both have a useful split.</p>",
           "action": "Switch between the signal and the plate. Find which values must cross the boundary.",
           "kicker": "Sound and heat",
           "source": "CS2 · Slide 27",
-          "next": "Choose a method",
-          "take": "Choose enough pieces to keep workers busy. Leave each piece big enough to repay the cost of splitting it.",
+          "next": "Put the app together",
+          "take": "Two jobs can both use many workers and still need different messages. Knowing which values must meet helps you choose what to send.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3040,8 +3335,8 @@
           "worked": "",
           "reflect": "Where do the two workers need each other?",
           "facts": [
-            "A sound recording is a list of measurements. A fast Fourier transform (FFT) helps find the frequencies inside it.",
-            "For a hot plate, each square holds a temperature. A new value may depend on the old values of nearby squares."
+            "A sound recording is a list of measurements. The fast Fourier transform (FFT) finds the frequencies in it. Here we split the list into even and odd positions.",
+            "The hot plate is a grid of temperatures. Each worker updates a region using old values from nearby cells."
           ],
           "terms": [
             "FFT",
@@ -3075,17 +3370,27 @@
           ],
           "routeTitle": "Look for what has to travel",
           "slowTitle": "Follow the two splits",
-          "quantitative": false
+          "quantitative": false,
+          "story": {
+            "picture": "Split alternate beats of a tune between two people. Now draw a line across a hot plate. Heat can still cross the line.",
+            "meaning": "The sound recipe joins matching results from two lists. For the plate, workers need temperatures from across the edge before updating nearby squares.",
+            "move": "Find the information that must travel",
+            "impact": "Two jobs can both use many workers and still need different messages. Knowing which values must meet helps you choose what to send.",
+            "hook": "Could the same food app use all three ways of splitting work at once?",
+            "art": "plate",
+            "link": "blocks",
+            "nextScene": "mix"
+          }
         },
         {
           "scene": "mix",
-          "title": "Three ways to divide one training step",
-          "body": "<p>Imagine following one group of food photos through a training system. Zoom into a different part and you may find a different split.</p>",
+          "title": "One photo passes through all three ideas",
+          "body": "<p>Return to the sandwich photo. Watch the app prepare a batch, work on the pixels, multiply grids and share what the chips learned. You have met each part separately.</p>",
           "action": "Explore the three parts of one training step. Each has a different limit.",
           "kicker": "One training step",
           "source": "CS2 · Slides 28–29",
-          "next": "Next",
-          "take": "First find what has to wait. Then decide where a new worker would help.",
+          "next": "Open December Q5(a)",
+          "take": "An idle GPU may need a faster loader. A busy GPU may need fewer memory trips. A slow join may need a new recipe. Each problem calls for a different fix.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3097,10 +3402,6 @@
             [
               "Trace the whole training step",
               "<p>CPU threads prepare batch k + 1 while the GPU trains on batch k. This is TLP. Inside a GPU, kernels work on many entries using DLP and matrix tiles use ASP. Links between GPUs carry gradient values. Different positions can be reduced separately, while each position has a combining step. If every worker receives the result we have all-reduce.</p>"
-            ],
-            [
-              "Return to the lunch stall",
-              "<p>What should the owner do instead of adding the fifth person? Try a single shared briefing. You changed the coordination cost. On a computer you might send a larger combined message, reuse data, balance the assignments or replace a slow join. Measure the same job again.</p>"
             ]
           ],
           "covers": {
@@ -3163,23 +3464,34 @@
           ],
           "routeTitle": "Classify each piece separately",
           "slowTitle": "Choose where to improve the system",
-          "quantitative": false
+          "quantitative": false,
+          "story": {
+            "picture": "One kitchen can have a loader and a cook, many people packing identical boxes, and two teams making parts of the same dish.",
+            "meaning": "Look at one part at a time. The same app can divide inputs, run different jobs together and use a recipe with its own way to split.",
+            "move": "Choose the right split for each part",
+            "impact": "An idle GPU may need a faster loader. A busy GPU may need fewer memory trips. A slow join may need a new recipe. Each problem calls for a different fix.",
+            "hook": "The exam now takes the stall away and gives you a processor. Can you still see a checkout line?",
+            "art": "system",
+            "link": "gpu",
+            "nextScene": "rate"
+          }
         }
-      ]
+      ],
+      "power": "Choose what to split"
     },
     {
-      "label": "Exam room",
-      "sub": "December, March and June",
+      "label": "Paper practice",
+      "sub": "Match an exam question to a picture you already understand.",
       "steps": [
         {
           "scene": "rate",
-          "title": "Exam practice · The checkout line",
-          "body": "<p>Customers are waiting. One checkout finishes one customer every 0.2 seconds. The question calls a checkout a processor and each customer a task.</p>",
+          "title": "One second at the checkout",
+          "body": "<p>Try December 2026 Q5(a). A processor finishes tasks just as a cashier serves customers. Draw a line one second long. Count how many customers reach the end of it.</p>",
           "action": "Switch from one checkout to six. Count the boxes in the same one-second window.",
           "kicker": "December 2026 · Q5(a) · 2 marks",
           "source": "Dec 2026 midsem · p. 2 · Q5(a) · 2 marks · CS2 · Slides 9, 14",
-          "next": "Solve December Q5(b)",
-          "take": "A customer still needs 0.2 seconds at a counter. Opening more counters lets more customers finish in that second.",
+          "next": "Open December Q5(b)",
+          "take": "The six tills finish 30 tasks each second. A single task still needs 0.2 seconds. A shorter queue and a shorter service time are two different promises.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3219,8 +3531,8 @@
           },
           "reflect": "How many tasks finish in a second?",
           "facts": [
-            "Find the rate for one processor, then for six identical processors.",
-            "Assume each can work independently. There is always another task waiting."
+            "One task takes 0.2 seconds. First use one processor, then six identical ones.",
+            "Assume a queue of waiting tasks. Each processor can work independently. Find completions per second."
           ],
           "terms": [
             "Throughput",
@@ -3253,17 +3565,27 @@
           ],
           "routeTitle": "December 2026 · Q5(a)",
           "slowTitle": "How do we divide by 0.2?",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "Opening six tills lets more customers finish. Each customer still spends the same time with their cashier.",
+            "meaning": "Throughput is a count per second. Latency is the time for one task. Check which unit the question asks for.",
+            "move": "Turn a waiting time into a rate",
+            "impact": "The six tills finish 30 tasks each second. A single task still needs 0.2 seconds. A shorter queue and a shorter service time are two different promises.",
+            "hook": "The tills have six totals. The next question asks how to combine many totals and send one message.",
+            "art": "tills",
+            "link": "pipe",
+            "nextScene": "mail"
+          }
         },
         {
           "scene": "mail",
-          "title": "Exam practice · Two separate clocks",
-          "body": "<p>There are two questions here. The first joins numbers in pairs. The second sends one message.</p>",
+          "title": "Add the bills. Send one envelope.",
+          "body": "<p>December Q5(b) looks like one long sum. Think of two stopwatches. One times the cashiers joining their totals. The other times a courier carrying one envelope.</p>",
           "action": "Move through the tree. Switch the KB convention and watch which answer changes.",
           "kicker": "December 2026 · Q5(b) · 3 marks",
           "source": "Dec 2026 midsem · p. 2 · Q5(b) · 3 marks · CS2 · Slides 11, 18",
-          "next": "Try the March version",
-          "take": "The reduction and the message are two separate calculations. Only add times if the question puts them in sequence.",
+          "next": "Compare March Q5(b)",
+          "take": "The tree takes 64 µs. The message takes 46.384 µs under the 1,024-byte convention. Adding these automatically would answer a question the paper did not ask.",
           "math": "",
           "eq": "",
           "rule": "<p>Use the tree clock for repeated halving. Use the link clock for moving bytes. For one message the slide problem gives cost = tₛ + m × t<sub>w</sub>. tₛ is the fixed start time. m here counts bytes, not tasks. t<sub>w</sub> is time per byte. Convert to one unit before adding. 1,000 ns = 1 µs. This is a preview of CS4.</p>",
@@ -3357,17 +3679,27 @@
           ],
           "routeTitle": "Worked with 1,024 bytes per KB",
           "slowTitle": "Count all rounds and convert every unit",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "A stack of bills halves every round. The courier makes one trip, with time to start and time to move each byte.",
+            "meaning": "Count levels for the tree. For one message, multiply bytes by cost per byte and add the start-up time once. Keep the answers separate here.",
+            "move": "Use the right clock",
+            "impact": "The tree takes 64 µs. The message takes 46.384 µs under the 1,024-byte convention. Adding these automatically would answer a question the paper did not ask.",
+            "hook": "March gives the tree more levels. Can a deeper tree still finish sooner?",
+            "art": "post",
+            "link": "tree",
+            "nextScene": "march"
+          }
         },
         {
           "scene": "march",
-          "title": "Exam practice · A deeper tree",
-          "body": "<p>There are two questions here. The first joins numbers in pairs. The second sends one message.</p>",
+          "title": "A bigger tree wins the race",
+          "body": "<p>Keep those two stopwatches. The March 2026 paper changes the numbers. The tree has more rows, the rounds are quicker and the message has a higher cost per byte.</p>",
           "action": "Inspect the two clocks. Try the other byte convention.",
           "kicker": "March 2026 · Q5(b) · 3 marks",
           "source": "Mar 2026 midsem · p. 2 · Q5(b) · 3 marks · CS2 · Slides 11, 18",
           "next": "Find the top scores",
-          "take": "The March tree is deeper than the December tree. Each round is faster, so it still finishes earlier.",
+          "take": "March needs 20 rounds at 2.5 µs, so 50 µs. December needs 16 at 4 µs, so 64 µs. Four extra rounds still finish 14 µs earlier.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3456,17 +3788,27 @@
           ],
           "routeTitle": "Worked with 1,024 bytes per KB",
           "slowTitle": "Count all rounds and convert every unit",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "More stairs need not take longer if every step is quicker. The distance and the time per step both matter.",
+            "meaning": "Tree time is levels multiplied by time per level. Message time uses bytes and start-up. Changing one clock does not automatically change the other.",
+            "move": "Compare two systems fairly",
+            "impact": "March needs 20 rounds at 2.5 µs, so 50 µs. December needs 16 at 4 µs, so 64 µs. Four extra rounds still finish 14 µs earlier.",
+            "hook": "If messages are costly, can the stalls send fewer scores without losing the winner?",
+            "art": "race",
+            "link": "mail",
+            "nextScene": "top"
+          }
         },
         {
           "scene": "top",
-          "title": "Exam practice · The final leaderboard",
-          "body": "<p>The top k are the k highest scores. Each machine keeps its own top k. A coordinator collects these candidates, sorts them and keeps the best k overall.</p>",
+          "title": "The judges only want the winners",
+          "body": "<p>The fair has a tasting contest. Each stall holds some scores. The judges want the best two from the whole fair. Does anyone need to send them every score?</p>",
           "action": "Try three shops with k = 2. Keep two winners per shop. Then collect them.",
           "kicker": "March 2026 · Q3 · 6 marks",
           "source": "Mar 2026 midsem · pp. 1–2 · Q3 · 6 marks · CS2 · Slides 19, 26",
           "next": "Explain two kinds of work",
-          "take": "If k people in your own shop beat you, at least k people in the whole group beat you too. This assumes one rule for ties.",
+          "take": "In March Q3 the judges need the best 20. The 12 machines send 12 × 20 = 240 candidates. At 32 bytes each, that is 240 × 32 = 7,680 bytes. A small proof tells you what you can leave behind.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3515,9 +3857,9 @@
           },
           "reflect": "Can a local third place be a global winner?",
           "facts": [
-            "Split n items evenly over p machines. Find the work on each, the number sent, the bytes and the final sorting cost.",
-            "Try the picture with 3 shops and 2 winners per shop. The exam uses 12 machines, 20 winners each and 32 bytes per record.",
-            "Assume each group has at least k items. Everyone breaks ties the same way."
+            "Let k mean how many winners to keep. The picture uses 3 stalls and k = 2. The exam uses p = 12 machines, k = 20 and 32 bytes per record.",
+            "Split n scores evenly across the machines. Each group has at least k scores. Use one tie rule everywhere. The judge who collects the lists is the coordinator.",
+            "Find the local work, the number of records sent, the bytes and the work to sort the final list."
           ],
           "terms": [
             "Top k",
@@ -3587,17 +3929,27 @@
                 "O((p × k) × log₂(p × k)). Keep the first k."
               ]
             ]
-          ]
+          ],
+          "story": {
+            "picture": "The third-best dish in one stall already has two dishes ahead of it. Those two will still be ahead when the other stalls join.",
+            "meaning": "Keep the best k in each group. Then merge those short lists. This is safe when everyone uses the same tie rule and scores are comparable.",
+            "move": "Cut messages without losing winners",
+            "impact": "In March Q3 the judges need the best 20. The 12 machines send 12 × 20 = 240 candidates. At 32 bytes each, that is 240 × 32 = 7,680 bytes. A small proof tells you what you can leave behind.",
+            "hook": "That plan used the same job in every stall and a different job at the judges’ table. How could you explain the distinction in an exam?",
+            "art": "prize",
+            "link": "logs",
+            "nextScene": "kinds"
+          }
         },
         {
           "scene": "kinds",
-          "title": "Exam practice · What did you divide?",
-          "body": "<p>A model can score many photos. At the same time, a computer can prepare another group of photos.</p>",
+          "title": "One rule or different jobs?",
+          "body": "<p>June 2025 Q2 asks for words and examples. Imagine explaining the contest to a younger student. Start by saying what you gave each helper to do.</p>",
           "action": "Compare one repeated operation with a pipeline of distinct operations.",
           "kicker": "June 2025 · Q2 · 6 marks",
           "source": "Jun 2025 midsem · p. 1 · Q2 · 6 marks · CS2 · Slides 8, 12, 13, 28",
-          "next": "See when a pipeline fails",
-          "take": "In an exam, name what you split, why it can run together, a real example and what limits it.",
+          "next": "Try the tree question",
+          "take": "A clear answer names what can run together and what might hold it up. The labels DLP and TLP are useful once you can draw those two pictures.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3637,8 +3989,8 @@
           },
           "reflect": "Same rule or different jobs?",
           "facts": [
-            "Explain data-level and task-level parallelism. Give a machine learning example for each.",
-            "Name what can overlap and one thing that could slow each method down."
+            "Explain data-level and task-level parallelism. Give a machine learning example of each.",
+            "Name the work that can start together. Give one thing that might slow it down."
           ],
           "terms": [
             "DLP",
@@ -3672,17 +4024,27 @@
           ],
           "routeTitle": "Two examples and their limits",
           "slowTitle": "Build a short written answer",
-          "quantitative": false
+          "quantitative": false,
+          "story": {
+            "picture": "If everyone puts the same sticker on a different photo, you split the photos. If one person loads photos while another scores an earlier group, you split the jobs.",
+            "meaning": "For data-level work, name the repeated action and the different inputs. For task-level work, name the jobs and why their inputs are ready.",
+            "move": "Explain a split in everyday words",
+            "impact": "A clear answer names what can run together and what might hold it up. The labels DLP and TLP are useful once you can draw those two pictures.",
+            "hook": "What if the next worker needs the first worker’s mistake before they can start?",
+            "art": "sorts",
+            "link": "mix",
+            "nextScene": "boost"
+          }
         },
         {
           "scene": "boost",
-          "title": "Exam practice · A tree learns from mistakes",
-          "body": "<p>A decision tree asks yes-or-no questions. XGBoost adds small trees in sequence. Each new tree helps correct the predictions made so far.</p>",
+          "title": "A tutor needs to see the mistake",
+          "body": "<p>The sandwich app once mistook lunch for cake. Imagine a second tutor who specialises in the first tutor’s mistakes. They can get the books ready, but can they correct a test they haven’t seen?</p>",
           "action": "Compare a safe overlap with one that asks for a result too early.",
           "kicker": "June 2025 · Q4 · 6 marks",
           "source": "Jun 2025 midsem · p. 1 · Q4 · 6 marks · CS2 · Slides 13, 18, 29",
-          "next": "Next",
-          "take": "Before moving work earlier, point to every input it needs. A free worker cannot create a missing answer.",
+          "next": "Choose a formula",
+          "take": "June Q4 asks where a pipeline helps. You can prepare data early and use several cores on one tree. Using old errors for the next tree would change what it learns.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3721,15 +4083,16 @@
           },
           "reflect": "Can a second teacher fix an unseen mistake?",
           "facts": [
-            "The error information changes when a new tree joins the model. The original features can stay the same.",
-            "Explain how to overlap useful work on several CPU cores and why exact boosting limits the overlap."
+            "XGBoost builds a model from small decision trees. Each tree asks yes-or-no questions. Each new tree helps correct earlier mistakes.",
+            "Show what different CPU cores can do together. Explain what must wait for the new predictions."
           ],
           "terms": [
             "Boosting",
             "Decision tree",
             "Pipeline",
             "Dependency",
-            "Weak learner"
+            "Weak learner",
+            "Bootstrap sample"
           ],
           "route": [
             [
@@ -3757,23 +4120,34 @@
           ],
           "routeTitle": "Check which input is already available",
           "slowTitle": "Trace the dependency",
-          "quantitative": false
+          "quantitative": false,
+          "story": {
+            "picture": "Preparing the next sheet early is safe. Marking an answer before the child writes it is impossible.",
+            "meaning": "Boosting adds small predictors in order. The next tree uses errors from the updated model. Reading unchanged inputs and counting separate rows can overlap.",
+            "move": "Know what must wait",
+            "impact": "June Q4 asks where a pipeline helps. You can prepare data early and use several cores on one tree. Using old errors for the next tree would change what it learns.",
+            "hook": "The papers used different words. Could one question point you to the right formula every time?",
+            "art": "tutor",
+            "link": "neighbour",
+            "nextScene": "compass"
+          }
         }
-      ]
+      ],
+      "power": "See a familiar problem in new words"
     },
     {
-      "label": "Recall and apply",
-      "sub": "Choose a formula and test yourself",
+      "label": "Beat the bell",
+      "sub": "Change one rule, time it again and look for the next delay.",
       "steps": [
         {
           "scene": "compass",
-          "title": "Choose a formula by reading the story",
-          "body": "<p>Before writing symbols, finish the sentence “The next thing has to wait for …”</p>",
+          "title": "What are we waiting for?",
+          "body": "<p>Imagine the exam has just started. Cover the equations for a moment. Think of a picture from the fair. Do you see a queue, a hatch, a pair of totals or a chain of arrows?</p>",
           "action": "Choose a situation. Use the lesson index to reopen any worked example.",
           "kicker": "Revision · Pick by meaning",
           "source": "CS2 · Slides 5, 9, 11, 14, 16, 22, 26, 29",
-          "next": "Try a new problem",
-          "take": "Mark your units. Draw the wait. Calculate one small case. Only then scale it up.",
+          "next": "Price the announcement",
+          "take": "You can rebuild the formula by naming the wait, writing down what you count and checking the unit. Try this before looking at a list of symbols.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3806,8 +4180,8 @@
           "worked": "",
           "reflect": "Which formula belongs here?",
           "facts": [
-            "Look for the quantity being asked for. Is it a time, a rate, a count or a ratio?",
-            "Choose a clue under the diagram. Read the rule, then check its assumptions."
+            "Start with what the answer measures. Is it seconds, tasks per second, a count or a ratio?",
+            "Pick a clue under the diagram. The rule and a small worked example appear together."
           ],
           "terms": [
             "Speedup",
@@ -3843,17 +4217,27 @@
           ],
           "routeTitle": "Match the wait to the rule",
           "slowTitle": "Check the units before calculating",
-          "quantitative": false
+          "quantitative": false,
+          "story": {
+            "picture": "The last person in a race points to a maximum. A pile that halves points to a logarithm. A courier points to a start-up cost and a cost per byte.",
+            "meaning": "Choose a clue below. The picture gives you the operation. The symbols are a short way to write that same thought.",
+            "move": "Choose a formula from the story",
+            "impact": "You can rebuild the formula by naming the wait, writing down what you count and checking the unit. Try this before looking at a list of symbols.",
+            "hook": "Can you use three of those clues in a single job?",
+            "art": "compass",
+            "link": "mix",
+            "nextScene": "recall"
+          }
         },
         {
           "scene": "recall",
-          "title": "Practice · Add, join, announce",
-          "body": "<p>There are 32 prices to add. Four workers share them equally. Each addition takes one second.</p>",
+          "title": "The announcement everyone waits for",
+          "body": "<p>Back at the fair, four cashiers must add 32 prices. They join their totals in pairs. Even after they finish, a manager needs time to read out the answer.</p>",
           "action": "Turn the time labels on. Match each stage with the numbers in the working.",
           "kicker": "New problem · Change one stage",
           "source": "CS2 · Slides 9, 11, 18",
-          "next": "Return to the lunch stall",
-          "take": "The team still needs 9 seconds for the maths. Only the announcement grew, so the finish moves from second 11 to second 13.",
+          "next": "Return to the stall",
+          "take": "The sum is ready at second 9. A 2-second announcement makes 11 seconds. Changing just the announcement to 4 seconds makes 13.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3933,17 +4317,27 @@
           ],
           "routeTitle": "Original 2-second announcement",
           "slowTitle": "Follow the original clock to second 11",
-          "quantitative": true
+          "quantitative": true,
+          "story": {
+            "picture": "First add your pile. Then meet another cashier. Finally listen for the announcement. Those three stages cannot trade places.",
+            "meaning": "Count local additions, add the pair rounds and pay the last delay once. A change to that last stage leaves the first two alone.",
+            "move": "Build a formula from smaller clocks",
+            "impact": "The sum is ready at second 9. A 2-second announcement makes 11 seconds. Changing just the announcement to 4 seconds makes 13.",
+            "hook": "We taught every helper separately at the start. What if one person could speak to everyone at once?",
+            "art": "announce",
+            "link": "tree",
+            "nextScene": "returning"
+          }
         },
         {
           "scene": "returning",
-          "title": "Back at the lunch stall",
-          "body": "<p>The same lunches still take you 24 minutes alone. This time every helper hears the same lesson together.</p>",
+          "title": "One lesson for all five people",
+          "body": "<p>Remember the fifth helper who made lunch 48 seconds late? They are still here. Tell everyone how to pack in a single two-minute lesson. Keep every other detail the same.</p>",
           "action": "Switch between individual and group briefings. Compare the same two teams.",
           "kicker": "New problem · The final choice",
           "source": "CS2 · Slides 4, 6, 13, 26, 29",
-          "next": "Next",
-          "take": "Earlier the fifth helper cost 48 seconds. With one shared lesson, that same helper saves 72 seconds. You changed how the team communicates.",
+          "next": "Run the whole stall",
+          "take": "Four now finish in 8 minutes. Five finish in 6.8 minutes and save 72 seconds. The helpers never got faster. The plan got better.",
           "math": "",
           "eq": "",
           "rule": "",
@@ -3984,8 +4378,8 @@
           },
           "reflect": "What if you changed the rule?",
           "facts": [
-            "Teach the entire team once for 2 minutes. Then everyone packs.",
-            "Compare four people with five. Switch back to separate lessons to see why the answer changes."
+            "You still pack with the team. The original job still takes 24 minutes for one person.",
+            "Start by teaching everyone together once for 2 minutes. Then pack. Compare that with teaching each helper separately."
           ],
           "terms": [
             "Overhead",
@@ -4047,13 +4441,153 @@
               "Pack",
               "Finish"
             ]
+          },
+          "story": {
+            "picture": "One teacher. Four listeners. Everyone hears the words at the same time. The cost no longer grows with the number listening.",
+            "meaning": "We changed how the workers communicate. The same fifth person who once slowed us down now helps because the extra lesson costs nothing.",
+            "move": "Change the rule that caused the wait",
+            "impact": "Four now finish in 8 minutes. Five finish in 6.8 minutes and save 72 seconds. The helpers never got faster. The plan got better.",
+            "hook": "Packing is ready. The front desk still needs the total and someone must walk the lunches to the gate. Can the whole order beat the bell?",
+            "art": "brief",
+            "link": "lunch",
+            "nextScene": "bell"
           }
+        },
+        {
+          "scene": "bell",
+          "kicker": "Final challenge · Original example",
+          "source": "CS2 · Slides 4–6, 11, 13–15, 26 and 29 · New application",
+          "facts": [
+            "Packing team · 5 people. Teaching takes 2 minutes per helper or 2 minutes for everyone together. They then share 24 minutes of packing.",
+            "Desk team · 4 different people add 16 bills. Start with piles of 10, 2, 2, 2 or give everyone 4. Each addition takes one minute in this example. Join the four totals in two rounds.",
+            "Both teams have their own inputs. They can take turns or start together. Once both finish, the walk to the gate takes 2 minutes."
+          ],
+          "action": "Start with the slow plan. Change one choice at a time. Try to reach the gate by minute 12.",
+          "terms": [
+            "Overhead",
+            "Load balance",
+            "Reduction",
+            "Critical path"
+          ],
+          "routeTitle": "One winning plan · same people throughout",
+          "route": [
+            [
+              "One lesson for everyone",
+              "1 × 2 = 2 min"
+            ],
+            [
+              "Pack together",
+              "24 ÷ 5 = 4.8 min"
+            ],
+            [
+              "Packing finishes",
+              "2 + 4.8 = 6.8 min"
+            ],
+            [
+              "Even piles",
+              "16 ÷ 4 = 4 bills each"
+            ],
+            [
+              "Add locally",
+              "4 − 1 = 3 min"
+            ],
+            [
+              "Join four totals",
+              "4 → 2 → 1 takes 2 min"
+            ],
+            [
+              "Desk finishes",
+              "3 + 2 = 5 min"
+            ],
+            [
+              "Both teams start at zero",
+              "max(6.8, 5) = 6.8 min"
+            ],
+            [
+              "Walk to the gate",
+              "6.8 + 2 = 8.8 min"
+            ],
+            [
+              "Time to spare",
+              "12 − 8.8 = 3.2 min"
+            ]
+          ],
+          "slowTitle": "Follow the whole clock from 25.8 to 8.8",
+          "slow": [
+            "Start with separate lessons. The four helpers need 4 × 2 = 8 minutes. Packing takes 24 ÷ 5 = 4.8 more. That is 8 + 4.8 = 12.8 minutes.",
+            "The busiest cashier has 10 bills. The first bill starts the total. Adding the other 9 takes 9 minutes. The three smaller piles each need 2 − 1 = 1 minute. Wait until all four totals are ready.",
+            "Join four totals into two, then two into one. Allow 2 minutes for these two rounds. The desk needs 9 + 2 = 11 minutes.",
+            "With turns, the wait is 12.8 + 11 = 23.8 minutes. The walk makes it 23.8 + 2 = 25.8 minutes.",
+            "Teach everyone together. Packing falls to 2 + 4.8 = 6.8 minutes. The total is now 6.8 + 11 + 2 = 19.8 minutes.",
+            "Balance the desk. Its time falls to 3 + 2 = 5 minutes. The finish is now 6.8 + 5 + 2 = 13.8 minutes. Still late.",
+            "Start together. The desk finishes at 5. Packing finishes at 6.8. You can leave at 6.8. Walk two minutes. Arrive at 8.8.",
+            "To read the clock, 0.8 × 60 = 48 seconds. You reach the gate at 8 minutes 48 seconds, with 3.2 minutes left. The small part is 0.2 × 60 = 12 seconds. That leaves 3 minutes 12 seconds."
+          ],
+          "quiz": {
+            "ask": "In the winning plan, the desk finishes at minute 5. Someone offers to cut it to 3. Would the lunches arrive any sooner?",
+            "options": [
+              "Yes, two minutes sooner.",
+              "No. The packing team is still busy until minute 6.8.",
+              "Yes, because the walk can start at minute 3."
+            ],
+            "correct": 1,
+            "hint": "The walk needs the food and the total. Which one comes last?",
+            "why": [
+              "The desk saves two minutes, but it already finished first. Check which team still has unfinished work at minute 5.",
+              "Exactly. The gate time stays at max(6.8, 3) + 2 = 8.8 minutes. Cut the packing or walking time to arrive sooner.",
+              "The bill is ready at 3, but the food is still being packed. A shorter desk time cannot move the walk earlier."
+            ]
+          },
+          "more": [
+            [
+              "Could the real fair work differently?",
+              "<p>Yes. The desk has the orders in advance here. If it needed the final weight of each packed box, the two teams could no longer start everything at once. Draw the new arrows before reusing the calculation.</p>"
+            ],
+            [
+              "Try tomorrow · change only one rule",
+              "<p>The gate is farther away. The walk now takes 6 minutes. Can faster billing save the winning plan?</p><p>The finish is 6.8 + 6 = 12.8 minutes. Faster billing still cannot help. Save at least 0.8 minute on packing or on the walk. That is 0.8 × 60 = 48 seconds.</p>"
+            ]
+          ],
+          "covers": {
+            "slides": [
+              4,
+              5,
+              6,
+              11,
+              13,
+              14,
+              15,
+              26,
+              29
+            ],
+            "practice": [],
+            "papers": []
+          },
+          "eq": "",
+          "rule": "",
+          "math": "",
+          "quantitative": true,
+          "title": "The bell rings in twelve minutes",
+          "body": "<p>It’s time to put the whole order together. You have a packing team and a separate desk team. Both have the same order list. The food and the signed total must travel to the gate together.</p>",
+          "story": {
+            "picture": "Two paths come together at one gate. The person carrying lunch cannot leave until both paths are ready.",
+            "meaning": "You can change the teaching rule, the size of each pile and when the two teams start. Watch the last finish move. The 12-minute deadline stays put.",
+            "move": "Find the change that actually helps",
+            "impact": "The same people can take 25.8 minutes or 8.8 minutes. The best plan saves 25.8 − 8.8 = 17 minutes. When a system feels slow, draw what must finish last. That is where to look first.",
+            "hook": "Tomorrow, try the same test on a slow app. What is ready early? What are you still waiting for?",
+            "art": "gate",
+            "link": "returning",
+            "nextScene": ""
+          },
+          "next": "Review your powers",
+          "take": "The same people can take 25.8 minutes or 8.8 minutes. The best plan saves 25.8 − 8.8 = 17 minutes. When a system feels slow, draw what must finish last. That is where to look first."
         }
-      ]
+      ],
+      "power": "Repair a whole system"
     }
   ],
   "subject": "Parallelization paradigms",
-  "revision": "guided.1",
+  "revision": "bell.1",
   "code": "CS2",
   "glossary": {
     "Worker": "A person or part of a computer doing a piece of work. Four people packing lunches are four workers.",
@@ -4157,5 +4691,10 @@
     "Communication": "Moving information between workers. A message can have a start-up cost plus a cost per byte.",
     "Parallelism": "Doing pieces of work at the same time. To make a job faster the saving must exceed the cost of coordinating the pieces.",
     "Weak learner": "A simple predictor, often a small tree. Boosting combines several of them to make a stronger model."
+  },
+  "thread": {
+    "title": "The lunch bell",
+    "goal": "Get every lunch to the gate in 12 minutes. Use the same five packers. Can a better plan beat the bell?",
+    "question": "What are we waiting for?"
   }
 }

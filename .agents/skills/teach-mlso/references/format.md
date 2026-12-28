@@ -8,7 +8,13 @@ The Python 3.10+ command uses the standard library. Use UTF-8. Run commands from
 
 ## Author a full lesson
 
-Use `--session` with the player in `assets/session/`. The compact three-lab sample demonstrates `--example` only. It has a different interface. For a full lesson use a JSON object with `title`, `subject`, `revision`, `glossary` and `tracks`. Use a short storage version such as `guided.1`. Change it when old quiz answers or step positions no longer apply. The build sets a session code and derives practice, chapter and step counts. Each track has a `label`, a short `sub` and an ordered `steps` array. Define every glossary key as a plain-language string with a concrete example.
+Give the session a `thread` object. Use `title` for the story name, `goal` for the opening decision with its real constraint and `question` for the short question the lesson revisits. Write these as plain text.
+
+Each step carries a `story` object. `picture` directs the eye, `meaning` maps the picture to the mechanism, `move` names the new ability, and `impact` gives a concrete consequence. Use the same consequence for `take`. `art` selects a drawing. `hook` asks a question answered in the next step. The player repeats that question on arrival. `nextScene` must be the following scene ID, including across chapters. Use an empty string only on the last step and ask the learner to transfer the idea once more. An optional `link` names an earlier scene to revisit. Draw every step with `drawStory(step)`, a pure function returning a self-contained accessible SVG with class `sceneArt`, a 360 by 150 viewBox, a meaningful text alternative and no IDs shared between drawings. The player may show all of them at once. The interactive figure remains separate.
+
+The report lists both the course references and each transition. Test the actual meaning of the transitions by reading them in order. Open “Read the story”, jump to a new lab, check “Find my step” and “From the start”, then return to a partially solved step. The reading view never adds to completion.
+
+Use `--session` with the player in `assets/session/`. The compact three-lab sample demonstrates `--example` only. It has a different interface. For a full lesson use a JSON object with `title`, `subject`, `revision`, `thread`, `glossary` and `tracks`. Use a short storage version such as `guided.1`. Change it when old quiz answers or step positions no longer apply. The build sets a session code and derives practice, chapter and step counts. Each track has a `label`, a short `sub`, a `power` written as a concrete ability and an ordered `steps` array. Define every glossary key as a plain-language string with a concrete example.
 
 For paired examples, order the visible `route` as all rows of the first case, the same rows for the second case, then any final comparisons. Add `"pair":{"groups":["4 people","5 people"],"labels":["Helpers","Teach","Pack","Total"]}` for a two-column table with four labelled rows. To keep another slide case or a table of costs visible below the main pair of panels, use `supplement` as [heading, list of [label, value] rows]. Put the most important arithmetic in the main route.
 
@@ -24,6 +30,15 @@ Use this shape inside a complete session. Give each scene a unique name.
   "facts": ["Seven shoppers arrive together.", "Three cashiers work at once. Each shopper stays at one till."],
   "terms": ["Round", "Ceiling"],
   "scene": "checkout",
+  "story": {
+    "picture": "Look at the two empty tills in the third minute.",
+    "meaning": "Each worker takes a whole job. Even a partly filled row needs a full minute.",
+    "move": "Count whole rounds",
+    "impact": "The last shopper sets the finish time.",
+    "art": "tills",
+    "hook": "How many more shoppers could we serve in those three minutes?",
+    "nextScene": "emptyPlaces"
+  },
   "action": "Add a shopper and follow the last row.",
   "routeTitle": "Seven shoppers at three tills",
   "route": [["First two rounds", "3 × 2 = 6 shoppers"], ["Still waiting", "7 − 6 = 1 shopper"], ["Time for everyone", "2 + 1 = 3 minutes"]],
@@ -44,7 +59,7 @@ Use this shape inside a complete session. Give each scene a unique name.
 ```
 
 - In `body` put one short introduction, followed by plain `facts` bullets for the numbers and conditions. `terms` links to glossary keys. Populate `route` as a list of [what to find, calculation with units] pairs. These numbered lines are always visible beside the diagram before choices. Use reasoning pairs for qualitative questions. Provide `slow` as plain small steps available without revealing the answer. Use `slowTitle` for a useful label.
-- Use a zero-based correct option. Give each option specific feedback and provide a hint. On a reading step omit `quiz` and set `reflect` to one concrete question. Every step needs `take`, a source and an action. Use `next` for destinations and `Next` to enter the following track.
+- Use a zero-based correct option. Give each option specific feedback and provide a hint. On a reading step omit `quiz` and set `reflect` to one concrete question. Every step needs `take`, a source and an action. Use a short, specific `next` button label even when entering another track.
 - Use `math` or `worked` for the full answer key. Opening the key marks an unanswered quiz as reviewed. Keep every essential step in `route`. Optional `more` items are [summary, HTML] pairs. For `eq` use a string like `"3, 5–7"` and fill `rule` with the meaning, units, assumptions and derivation. For CS2 cover 1–42. Include a `compass` scene for choosing the right formula. Use `exercise` for a fresh attempt with `ask`, numeric `target`, `unit` and `why` including every calculation. Optional `tolerance` is absolute.
 - Map `covers.slides` to page numbers, `covers.practice` to Q01-style IDs and `covers.papers` to the verified IDs. For a paper include `exam` with page and marks, `worked` with the complete answer and one changed case. Keep one primary exam reference per step. Use only actual locators. Add optional cross-session entries in `related` with `label`, `ref`, `title`, `question`, `reason`, `solve` (list of lines) and `variation`. Avoid hiding main-route content in those entries.
 - Only `body`, `math`, `worked`, `rule` and the bodies of `more` accept trusted authored HTML. Escape all other text. Confirm the reader can calculate every result in a fixed or moving diagram from what they see before answering.

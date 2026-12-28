@@ -65,9 +65,10 @@ footer{margin:32px 0;color:#a9bdd4;font-size:14px}
 <p>Open a row to find the slides, exercises and related exam questions. A mapped session is a study guide. Complete lessons get their own button when they are ready.</p>
 """
     if all((ROOT/'lessons'/('CS02.'+ext)).is_file() for ext in ('html','coverage.json')):
-        start=start.replace('<h2>Explore the sessions</h2>',"""<section>
-<h2>CS2 · Parallelization paradigms</h2>
-<p>Start with four people packing lunch. Add a helper and follow both clocks. Try 40 illustrated steps, with the main calculations in view, a glossary and a calculator.</p>
+        total=json.loads((ROOT/'lessons/CS02.coverage.json').read_text(encoding='utf8'))['session']['steps']
+        start=start.replace('<h2>Explore the sessions</h2>',f"""<section>
+<h2>CS2 · The lunch bell</h2>
+<p>Lunch is due in twelve minutes. Can a fifth helper make it late? Follow one order through the kitchen and its app. Read the illustrated story or explore {total} steps with worked calculations. Then race the bell.</p>
 <a class="start" href="lessons/CS02.html">Open CS2 →</a>
 </section><h2>Explore the sessions</h2>""")
     sections=''.join(section(data,k,u) for k,u in data['units'].items())

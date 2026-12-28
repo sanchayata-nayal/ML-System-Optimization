@@ -6,7 +6,11 @@ An offline HTML project for learning one idea at a time. Start with a situation 
 
 **[Open CS2 · Parallelization paradigms](lessons/CS02.html)** · [Browse the glossary](course/CS02_Glossary.md) · [Review coverage](lessons/CS02.coverage.json)
 
-Start at the lunch stall. Read the short setup, move the clock on the left, then follow the comparison beside it. On a phone the question comes after the picture. All 40 steps show the main reasoning before the choices. The slower explanations, glossary and calculator do not mark questions as answered.
+It’s school fair day. The lunch stall has twelve minutes. Will a fifth helper save time? Follow one order from a tray photo to the bill and the school gate. The clocks change as you change the plan. The last challenge brings the same people back.
+
+- Choose **Read the story** to scroll through all 41 illustrated steps. Each picture leads to its experiment. Choose **Find my step** to get back to your place. Reading mode shows outcomes without changing your progress.
+- To experiment first, start with **6 min** on the first clock. Check who is still teaching. Then try **12 min**. Follow the two columns of arithmetic, choose an answer and use the arrow to follow the photo. On a phone the question comes after the picture.
+- Use **Show every small step**, a definition or the calculator whenever you want. These tools leave your attempt intact. **Recall** opens an earlier idea without moving your place.
 
 - Use **Index** for the nine topics, the next unfinished step, the 14 numerical sets, the formula guide and the exam questions.
 - The progress bar measures steps explored. A correct response, an answer reveal or moving on from a reading step completes that step. Answers shown are recorded separately. Optional questions add no progress requirement.

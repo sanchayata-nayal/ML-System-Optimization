@@ -24,13 +24,14 @@ function showBar(){
  byId('journey').setAttribute('aria-label',byId('pct').textContent+', '+byId('left').textContent+', '+byId('here').textContent+', '+byId('topicCount').textContent+'. Open index.');
 }
 
+function chapterCount(){return lessons.tracks.filter((_,k)=>!topicInfo(k).left).length}
 function progress(){
  showBar();
  const s=flat[idx],t=lessons.tracks[s.k];
  byId('tracks').innerHTML=lessons.tracks.map((t,k)=>{const full=t.steps.every((_,j)=>completed(place(k,j)));return `<button class="${full?'past':''}" aria-current="${s.k===k}" title="${esc(t.sub||t.label)}" data-track="${k}"><span>${full&&s.k!==k?'✓':num(k+1)}</span>${esc(t.label)}</button>`}).join('');
  many('[data-track]').forEach((b,k)=>b.onclick=()=>{const first=flat.findIndex((x,i)=>x.k===k&&!completed(i));jump(first<0?place(k):first)});
  const n=flat.filter((_,i)=>completed(i)).length,earned=flat.filter((x,i)=>x.quiz&&memo.answers[i]?.earned).length;
- byId('overall').innerHTML=`<div class="rail"><i style="width:${100*n/flat.length}%"></i></div>${n} of ${flat.length} steps explored<br>${earned} solved without reveal`;
+ byId('overall').innerHTML=`<div class="rail"><i style="width:${100*n/flat.length}%"></i></div>${n} of ${flat.length} steps explored<br>${chapterCount()} of ${lessons.tracks.length} topics covered<br>${earned} solved without reveal`;
  byId('chapter').textContent=num(s.k+1)+' · '+t.label+'  ⌄';
  byId('position').textContent='Step '+(s.j+1)+' of '+t.steps.length;
  byId('dots').innerHTML=t.steps.map((x,j)=>{const d=memo.answers[place(s.k,j)]||{};return `<button aria-current="${s.j===j?'step':'false'}" class="${d.shown?'seen':d.done?'done':''}" title="${esc(x.title)}" aria-label="Step ${j+1}. ${esc(x.title)}"></button>`}).join('');
@@ -54,7 +55,7 @@ function indexPanel(mode){
  if(mode==='topics'){
   out='<div id="overview">'+lessons.tracks.map((t,k)=>{
   const h=topicInfo(k),cur=flat[idx].k===k,i=flat.findIndex((step,n)=>step.k===k&&!completed(n));
-  return `<button class="chapterEntry ${cur?'current':''}" data-go="${i===-1?place(k):i}"><span class="between"><span>${num(k+1)} · ${esc(t.label)}</span><b>${h.pct}%</b></span><small>${esc(t.sub||t.label)}${cur?' · You are here':''}</small><span class="rail"><i style="width:${h.pct}%"></i></span><small>${h.n} of ${h.total} steps covered · ${h.left?' '+h.left+' left':'✓ Complete'} →</small></button>`
+  return `<button class="chapterEntry ${cur?'current':''}" data-go="${i===-1?place(k):i}"><span class="between"><span>${num(k+1)} · ${esc(t.label)}</span><b>${h.pct}%</b></span><small class="powerLine">${esc(t.power)}</small><small>${esc(t.sub||t.label)}${cur?' · You are here':''}</small><span class="rail"><i style="width:${h.pct}%"></i></span><small>${h.n} of ${h.total} steps covered · ${h.left?' '+h.left+' left':'✓ Complete'} →</small></button>`
   }).join('')+'</div><p><button class="quiet" id="startFresh">Clear session progress</button></p>';
  }else if(mode==='practice'){
  for(const id of practiceIds){const items=flat.map((s,i)=>[s,i]).filter(([s])=>s.covers.practice.includes(id));
@@ -86,6 +87,36 @@ byId('close').onclick=()=>byId('drawer').close();
 byId('reset').onclick=()=>{delete memo.answers[idx];save();paint(true)};
 byId('again').onclick=()=>{if(confirm('Clear progress for this '+label+' lesson and return to the first step?')){memo.answers={};jump(0)}};
 function disclosure(id,title,value){return `<details id="${id}"><summary>${esc(title)}</summary><div class="info">${value}</div></details>`}
+// The reading view has no controls that score or mark a step. Jumping to a lab
+// preserves each attempt. The incoming question also appears on non-linear visits.
+const book=byId('book'), bt=lessons.thread;
+byId('exitBook').onclick=()=>book.close();
+byId('bookStart').onclick=()=>{byId('bookList').scrollTop=0};
+byId('bookCurrent').onclick=()=>byId('strip'+idx).scrollIntoView({block:'start'});
+function openBook(at=idx) {
+ byId('bookTitle').textContent=bt.title;
+ byId('bookCount').textContent=chapterCount()+' of '+lessons.tracks.length+' topics covered';
+ byId('bookList').innerHTML=`<div class="bookIntro"><b>${esc(bt.goal)}</b><p>Read the ideas in order, including what happens at the end of each experiment. Use a picture’s button to try it yourself. Your progress changes only in the lesson.</p></div>`+
+ flat.map((x,i)=>{
+  const v=x.story, t=lessons.tracks[x.k];
+  return `<section class="strip" id="strip${i}" aria-label="Step ${i+1}">
+   ${x.j===0?`<div class="part"><b>${num(x.k+1)} · ${esc(t.label)}</b><br>${esc(t.power)}</div>`:''}
+   <div class="spread"><div class="stripPicture">${drawStory(x)}<p>${esc(v.picture)}</p>
+   <button data-read="${i}" class="quiet">${i===idx?'Back to this step':'Try step '+(i+1)} →</button></div>
+   <div><div class="kicker">${i===idx?'You are here · ':''}${num(i+1)} / ${flat.length} · ${esc(v.move)}</div>
+   <h3>${esc(x.title)}</h3>${x.body}<p>${esc(v.meaning)}</p>
+   <details class="bookWork" ${i===0?'open':''}><summary>${esc(x.routeTitle||'How does it work?')}</summary>
+   <ul class="facts">${x.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+   <ol class="route">${x.route.map(([name,value])=>`<li><div><span>${esc(name)}</span><strong>${esc(value)}</strong></div></li>`).join('')}</ol>
+   <details><summary>Show every small step</summary><ol class="slow">${x.slow.map(y=>`<li>${esc(y)}</li>`).join('')}</ol></details>
+   </details><p class="consequence">${esc(v.impact)}</p></div></div>
+   <div class="storyQuestion">${esc(v.hook)}</div></section>`
+ }).join('');
+ many('[data-read]').forEach(b=>b.onclick=()=>{const i=+b.dataset.read;book.close();if(i!==idx)jump(i)});
+ book.showModal();
+ if(at===0)byId('bookList').scrollTop=0;
+ else byId('strip'+at).scrollIntoView({block:'start'});
+}
 function paint(focus){
  const s=flat[idx],a=data(),q=s.quiz,x=s.exercise,solution=s.worked||s.math;
  progress();byId('src').textContent=s.source;
@@ -106,25 +137,42 @@ function paint(focus){
    return `<table class="twoteams" aria-label="Compare both cases"><thead><tr><th scope="col">Step</th><th scope="col">${esc(groups[0])}</th><th scope="col">${esc(groups[1])}</th></tr></thead><tbody>${rows}</tbody></table>`+list(s.route.slice(n*2));
  };
  const slow=disclosure('smallSteps',s.slowTitle||'Show every small step',`<ol class="slow">${s.slow.map(row=>'<li>'+esc(row)+'</li>').join('')}</ol>`);
- byId('lesson').innerHTML=`<article class="panel"><section class="lead" aria-labelledby="heading"><div class="kicker">01 &nbsp; The setup &nbsp; / &nbsp; ${esc(s.kicker)}</div>
+ const v=s.story,prior=flat[idx-1],track=lessons.tracks[s.k],linked=flat.findIndex(y=>y.scene===v.link);
+ const carry=prior?prior.story.hook:bt.goal;
+ byId('lesson').innerHTML=`<article class="panel">
+ <div class="thread"><div><b>${esc(bt.title)} &nbsp; · &nbsp; ${esc(idx?prior.story.move:bt.question)}</b>
+ <div id="carry">${esc(carry)}</div></div><button id="openBook">Read the story</button></div>
+ <section class="lead" aria-labelledby="heading"><div class="intro">
+ <div><div class="kicker">01 &nbsp; The setup &nbsp; / &nbsp; ${esc(s.kicker)}</div>
  <h1 id="heading" tabindex="-1">${esc(s.title)}</h1><div class="prose">${s.body}<ul class="facts">${bullets}</ul></div>
- <div class="terms"><span>Definitions</span>${terms}</div></section>
+ <div class="terms"><span>Definitions</span>${terms}</div></div>
+ <figure class="vignette">${drawStory(s)}<figcaption>${esc(v.picture)}</figcaption></figure></div>
+ <div class="linkIdea"><b>${esc(v.move)}</b> ${esc(v.meaning)}${linked>=0?` <button id="lookBack">Recall · ${esc(flat[linked].title)}</button>`:''}</div>
+ </section>
  <div class="grid"><section id="image" class="visual" aria-label="2. Explore the diagram"></section>
  <section class="interact" aria-labelledby="ask"><div class="kicker">03 &nbsp; ${q?'Your question':'Think it through'}</div>
  <h2 id="ask" class="question">${esc(q?.ask||s.reflect)}</h2>
  <div class="guidebox"><div class="routeLabel">${esc(s.routeTitle||'Follow the steps')}</div>${workedSteps()}${slow}</div>
- ${qs}<div class="insight" id="take" ${q?'hidden':''}><span>Remember</span>${esc(s.take)}</div>
+ ${qs}<div class="insight" id="take" ${q?'hidden':''}><span>Power-up · ${esc(v.move)}</span>${esc(v.impact)}</div>
  ${solution?'<button class="quiet" id="openwork">'+(s.exam?'Read the full exam answer ↓':'Review the full solution ↓')+'</button>':''}
- </section></div>${supp}<div class="foot"><button id="back" ${idx===0?'disabled':''}>← Back</button><span id="guide"></span><button id="next" class="primary"></button></div></article>
+ </section></div>${supp}
+ <div id="handoff" ${q?'hidden':''}><div id="earnedTopic"></div><b>${idx===flat.length-1?'One last question':'What happens next?'}</b><div id="outgoing">${esc(v.hook)}</div></div>
+ <div class="foot"><button id="back" ${idx===0?'disabled':''}>← Back</button><span id="guide"></span><button id="next" class="primary"></button></div></article>
  <div id="extra">${work}${form}${(s.more||[]).map((v,i)=>disclosure('more'+i,v[0],v[1])).join('')}${fields}${cases}</div>`;
  many('[data-term]').forEach(b=>b.onclick=()=>openWords(b.dataset.term));
+ byId('openBook').onclick=()=>openBook();
+ if(linked>=0)byId('lookBack').onclick=()=>openBook(linked);
  const next=byId('next'),guide=byId('guide');
  function nav(){
+  byId('handoff').hidden=!!q&&!a.done;
+  const end=s.j+1===track.steps.length;
+  const pending=topicInfo(s.k).left;
+  byId('earnedTopic').textContent=end?(pending===0?'✓ Topic covered · ':pending===1&&!q&&!a.done?'Finish this topic · ':'Topic skill · ')+track.power:'';
   if(q&&!a.done){guide.textContent=a.choice==null?'Choose an option. You can try again.':'Pick another answer or see the solution.';next.textContent=a.choice==null?'Choose an answer ↑':'Show answer';next.disabled=a.choice==null;next.onclick=()=>grade(q.correct,true);return}
   const last=idx===flat.length-1;let label=last?'Review the lesson':(!s.next||s.next==='Next')?lessons.tracks[flat[idx+1].k].label:s.next;
   guide.textContent=last?'You reached the end. Replay any step.':s.exam?'Open the working or try the next question.':s.eq?'Explore the maths below or move on.':'Ready for the next idea?';
   next.disabled=false;next.textContent=label+' →';if(!q&&!a.done)guide.textContent='Move on to mark this step as read.';
-  next.onclick=()=>{a.done=true;save();if(last){progress();byId('map').click()}else jump(idx+1)};
+  next.onclick=()=>{a.done=true;save();if(last){progress();nav();byId('map').click()}else jump(idx+1)};
  }
  const image=byId('image');
  const update=()=>{scenes[s.scene](image,a,s,update);save()};

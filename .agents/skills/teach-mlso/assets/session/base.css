@@ -106,3 +106,37 @@ details,.panel{scroll-margin-top:86px}#dots button:hover:after{background:var(--
 
 #links .jump,.chapterEntry,.foot,.foot button,main,.wrap,.dash,.jline{min-width:0}.foot button,#guide,.chip,.mark,.chapterEntry{overflow-wrap:anywhere}.foot #guide{flex:1}.foot button{max-width:44%}#lex .dhead,#calculator .dhead{flex-wrap:wrap}
 @media(max-width:880px){.foot #guide{flex:0 0 100%}.foot button{max-width:67%}}
+
+/* Each next question is carried intact to the following page. */
+.thread,.bookNav{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.thread{background:var(--tint);padding:14px clamp(16px,2.1vw,30px);border-bottom:1px solid var(--line);line-height:1.35;font-size:16px}
+.thread>div{flex:1;min-width:min(100%,300px)}.thread b,.linkIdea b,#handoff b{font-size:13px;font-weight:750;letter-spacing:.015em;color:var(--mint);display:block;margin:0 0 4px}
+#openBook{border-color:var(--mint);background:transparent;color:var(--ink)}
+#openBook:hover{background:var(--card)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,32%);gap:clamp(16px,2vw,32px);align-items:center}
+.sceneArt{width:100%;height:auto;display:block;border-radius:14px;aspect-ratio:12/5;background:#11223b}
+.vignette{margin:0}.vignette figcaption,.stripPicture p{font-size:14px;color:var(--mute);margin:9px 2px 0;line-height:1.45}
+.linkIdea{margin:15px 0 0;border-left:3px solid var(--gold);background:var(--surface);padding:12px 16px;border-radius:2px 12px 12px 2px;line-height:1.42;font-size:15.5px}
+.linkIdea b{color:var(--gold);font-size:15.5px}.linkIdea button{color:var(--blue);background:none;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:4px 1px;min-height:28px}
+#handoff{margin:0 clamp(16px,2vw,28px) 16px;padding:15px 19px;border-radius:13px;background:var(--shade);line-height:1.46}
+#handoff[hidden]{display:none}#earnedTopic:not(:empty){font-weight:650;color:var(--gold);margin-bottom:8px}
+.chapterEntry .powerLine{color:var(--mint);font-weight:620;font-size:14px}
+#book{width:min(950px,96%);max-height:92vh;padding:20px 24px;overflow:hidden}
+#book[open]{display:flex;flex-direction:column}#book .dhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#bookTitle{margin:0}#bookList{overflow:auto;overscroll-behavior:contain;padding:0 12px 0 0;min-height:0;scrollbar-color:var(--line) var(--card)}
+#book .dhead button{flex-shrink:0}.bookNav{margin:14px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);justify-content:flex-start;gap:8px}
+.bookNav span{font-size:13px;color:var(--mute);margin-left:auto}.bookIntro{padding:20px 0 0}.bookIntro p{margin:6px 0 16px;color:var(--mute)}
+.part{margin-top:12px;background:var(--tint);padding:14px 18px;color:var(--ink);border-radius:12px}.part b{color:var(--mint)}
+.spread{display:grid;grid-template-columns:35% minmax(0,1fr);gap:26px;align-items:center;padding:26px 3px 16px}
+.stripPicture .quiet{margin-top:12px}.spread h3{margin:7px 0;font-size:23px;line-height:1.22}.spread p{margin:10px 0}
+.bookWork{margin-top:12px}.bookWork .facts{margin:5px 14px 12px;font-size:15px}.bookWork .route{padding:0 12px}.bookWork details{margin:10px}.bookWork .slow{padding-right:12px}.bookWork .route li>div{display:block}.bookWork .route strong{display:block}.consequence{color:var(--mint)}.storyQuestion{padding:0 8px 18px 32px;border-bottom:1px solid var(--line);color:var(--gold);position:relative;font-weight:560}.storyQuestion::before{content:'↓';position:absolute;left:5px}
+.strip:last-child .storyQuestion::before{content:'✓'}.strip:last-child .storyQuestion{border-bottom:0}
+@media(max-width:759px){
+ .thread{padding:13px 16px;gap:9px;font-size:15px}.thread>div{min-width:100%}#openBook{font-size:13px;min-height:38px;padding:8px 12px}
+ .intro,.spread{grid-template-columns:minmax(0,1fr);gap:12px}.vignette,.stripPicture{width:100%;max-width:420px;margin:0 auto}
+ .spread{padding:18px 1px 12px}.stripPicture{display:contents}.stripPicture svg{order:-1}.stripPicture p{order:0;margin:0}.stripPicture button{order:2;justify-self:start}.spread>div:last-child{order:1}.spread h3{font-size:21px}
+ #book{padding:15px 12px}#bookList{padding-right:5px}#bookTitle{font-size:18px}#book button{font-size:13px;padding:8px 10px}.bookNav{margin:10px 0 0;padding-bottom:9px}.bookNav span{margin:0}
+ .linkIdea{font-size:15px;padding:10px 12px}.linkIdea button{min-height:40px}#handoff{padding:12px;font-size:15px}
+}
+@media(max-width:380px){#book button{font-size:12px;padding:6px 8px}#book .dhead button{flex-shrink:1}#bookTitle{font-size:16px}}
+@media(max-height:510px){#book{padding:8px 12px;max-height:98vh}#book button{min-height:34px}.bookNav{padding:2px 0 5px;margin:0}.bookNav span{display:none}}

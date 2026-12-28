@@ -60,7 +60,7 @@ function init(size=820){
  vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],ctx,{timeout:3000});
 }
 const click=id=>get(id).click(), pick=i=>qsa('[data-action]')[i].click(),choice=i=>qsa('.ans')[i].click();
-const run=code=>vm.runInNewContext(code,ctx), go=i=>run('jump('+i+')'), move=id=>go(flat.findIndex(x=>x.scene===id)), held=()=>JSON.parse(localStorage['mlso.cs2.guided.1']);
+const run=code=>vm.runInNewContext(code,ctx), go=i=>run('jump('+i+')'), move=id=>go(flat.findIndex(x=>x.scene===id)), held=()=>JSON.parse(localStorage['mlso.cs2.bell.1']);
 const sub=key=>qsa('[data-tab]').find(b=>b.dataset.tab===key).click();
 function act(label){let b=qsa('[data-action]').find(el=>el.textContent===label);assert(b,label);b.click()}
 const input=(id,v)=>{const b=get('range-'+id);b.value=String(v);b.oninput()};
@@ -75,17 +75,17 @@ function checkFig(){
  states++;
 }
 init();
-assert.equal(text('pct'),'CS2 · 0%');assert.equal(text('left'),'0/40 done · 40 left');
+assert.equal(text('pct'),'CS2 · 0%');assert.equal(text('left'),'0/41 done · 41 left');
 click('journey');assert.equal(qsa('.chapterEntry').length,9);assert(get('drawer').open);
-sub('all');assert.equal(qsa('[data-go]').length,40);
+sub('all');assert.equal(qsa('[data-go]').length,41);
 sub('exam');assert.equal(qsa('[data-go]').length,6);
 sub('practice');assert.equal(new Set(qsa('[data-go]').map(b=>flat[+b.dataset.go].covers.practice[0])).size,14);
 sub('formula');assert(qsa('[data-go]').length>14);
 qsa('[data-go]')[1].click();assert(get('rule').open);assert(!get('drawer').open);click('journey');click('resume');
 assert.equal(text('heading'),flat[0].title);
-choice(0);assert(text('answer').includes('Incorrect'));assert.equal(text('pct'),'CS2 · 0%');choice(1);assert.equal(text('pct'),'CS2 · 2.5%');
+choice(0);assert(text('answer').includes('Incorrect'));assert.equal(text('pct'),'CS2 · 0%');choice(1);assert.equal(text('pct'),'CS2 · 2.4%');
 assert.equal(text('topicCount'),'20% · 4 of 5 left');
-click('next');pick(0);click('theme');assert.equal(document.dataset.theme,'light');init(750);assert.equal(held().idx,1);assert.equal(document.dataset.theme,'light');assert.match(fig(),/core has a copy/);click('next');assert.equal(text('pct'),'CS2 · 5%');click('reset');click('again');click('theme');
+click('next');pick(0);click('theme');assert.equal(document.dataset.theme,'light');init(750);assert.equal(held().idx,1);assert.equal(document.dataset.theme,'light');assert.match(fig(),/core has a copy/);click('next');assert.equal(text('pct'),'CS2 · 4.9%');click('reset');click('again');click('theme');
 assert.equal(text('pct'),'CS2 · 0%');
 for(const [i,s] of flat.entries()){
  try{
@@ -114,11 +114,11 @@ for(const [i,s] of flat.entries()){
   choice(s.quiz.correct);assert(held().answers[i].earned);
  }
  if(s.worked||s.math){click('openwork');assert(get('solve').open)}
- assert(!get('next').disabled);click('next');assert.equal(text('left'),(i+1)+'/40 done · '+(39-i)+' left');
+ assert(!get('next').disabled);click('next');assert.equal(text('left'),(i+1)+'/41 done · '+(40-i)+' left');
  }catch(e){console.log('Failed at',i,s.scene);throw e}
 }
-assert.equal(text('pct'),'CS2 · 100%');assert.equal(run('count()'),40);
-click('close');init(860);assert.equal(text('pct'),'CS2 · 100%');assert.equal(held().idx,39);
+assert.equal(text('pct'),'CS2 · 100%');assert.equal(run('count()'),41);
+click('close');init(860);assert.equal(text('pct'),'CS2 · 100%');assert.equal(held().idx,40);
 click('journey');assert(qsa('.chapterEntry').every(el=>el.textContent.includes('100%')));click('close');
 move('gpu');input('n',3);assert(fig().includes('114 ms'));
 move('optimum');act('4× the work');input('n',24);assert(fig().includes('Best at 24'));
@@ -126,7 +126,7 @@ move('tree');for(let j=0;j<5;j++)pick(0);assert(fig().includes('136'));assert(fi
 move('schedule');act('Round-robin');assert(fig().includes('7 / 6 / 3'));act('LPT');assert(fig().includes('6 / 4 / 6'));act('Clear');for(let j of [0,1,2,2,0])pick(j);assert(fig().includes('6 / 4 / 6'));
 move('merge');pick(1);assert.match(fig(),/larger/);for(let j=0;j<8;j++)pick(2);assert.match(fig(),/All eight/);pick(3);assert(!fig().includes('All eight'));
 move('mail');input('tick',16);assert.match(fig(),/46.384 µs/);pick(1);assert(fig().includes('46 µs'));move('march');assert(fig().includes('66.384 µs'));
-move('returning');click('reset');assert.equal(text('pct'),'CS2 · 97.5%');click('map');click('resume');assert.equal(held().idx,39);
+move('bell');click('reset');assert.equal(text('pct'),'CS2 · 97.6%');click('map');click('resume');assert.equal(held().idx,40);
 click('again');assert.equal(text('pct'),'CS2 · 0%');
 if(process.env.FIGURES)fs.writeFileSync(process.env.FIGURES,JSON.stringify(gallery));
 console.log({chapters:doc.tracks.length,steps:flat.length,primaryQuizzes:flat.filter(x=>x.quiz).length,correctChecks,exercises,interactions,states,progress:'0 to 100%, persistence, reveal, rollover, reset, missing step, all passed'});
@@ -182,3 +182,58 @@ move('mail');act('1 KB = 1,000 B');assert(fig().includes('30 + 16 = 46 µs'));
 move('returning');act('Separate briefings');assert(fig().includes('12.8 − 12 = 0.8 min later.'));
 act('One briefing');assert(fig().includes('8 − 6.8 = 1.2 min saved.'));
 console.log('Visible steps, glossary, comparison table, clock, calculator, case changes and progress isolation passed.');
+
+// Continuity, index jumps and reading mode must leave attempts intact.
+click('again');
+act('6 min');choice(0);
+assert(get('handoff').hidden);
+click('openBook');assert(get('book').open);
+assert.equal(qsa('[data-read]').length,flat.length);
+assert.equal(qsa('.strip').length,flat.length);
+assert.equal(qsa('.part').length,doc.tracks.length);
+assert(text('bookList').includes(doc.thread.goal));
+click('bookCurrent');click('bookStart');click('exitBook');assert(!get('book').open);
+assert(fig().includes('The smaller team can start packing.'));
+assert(text('answer').includes('Incorrect'));assert.equal(run('count()'),0);
+click('openBook');qsa('[data-read]')[2].click();assert(!get('book').open);assert.equal(held().idx,2);
+click('lookBack');assert(get('book').open);click('exitBook');assert.equal(held().idx,2);
+click('again');
+const art=[];
+for(const [i,s] of flat.entries()){
+ assert.equal(held().idx,i);
+ assert.equal(text('carry'),i?flat[i-1].story.hook:doc.thread.goal);
+ const pic=run('drawStory(flat[idx])');
+ assert(pic.includes('class="sceneArt"')&&pic.includes('role="img"')&&pic.length>600);
+ assert(!/NaN|undefined|Infinity|The school fair<| id="/.test(pic),s.scene);
+ art.push([s.scene,pic]);
+ if(s.quiz)choice(s.quiz.correct);
+ assert(!get('handoff').hidden);
+ assert(text('take').includes(s.story.move));
+ assert.equal(text('outgoing'),s.story.hook);
+ assert.equal(s.story.nextScene,flat[i+1]?.scene||'');
+ click('next');
+}
+assert.equal(run('chapterCount()'),9);
+click('close');click('openBook');assert(text('bookCount').includes('9 of 9'));click('exitBook');
+if(process.env.STORYART)fs.writeFileSync(process.env.STORYART,JSON.stringify(art));
+click('again');move('bell');
+const actions=[['Teach one by one','Teach together'],['Piles of 10, 2, 2, 2','Four equal piles'],['Take turns','Start together']];
+let winners=0;
+for(let k=0;k<8;k++){
+ const bits=[k&1,(k>>1)&1,(k>>2)&1];
+ actions.forEach((pair,j)=>act(pair[bits[j]]));
+ const plan=run('orderTime(data())');
+ const p=(bits[0]?2:4*2)+24/5, desk=Math.max(...(bits[1]?[4,4,4,4]:[10,2,2,2]))-1+Math.log2(4);
+ const total=(bits[2]?Math.max(p,desk):p+desk)+2;
+ assert(Math.abs(plan.end-total)<1e-8);
+ assert(fig().includes('= '+Number(total.toFixed(1))+' min.'),fig());
+ assert.equal(plan.win,total<=12);
+ winners+=Number(plan.win);
+}
+assert.equal(winners,1);
+assert(fig().includes('8.8 min'));assert.equal(run('count()'),0);
+move('compass');
+for(const b of qsa('[data-action]')){
+ act(b.textContent);assert(get('image').querySelector('.equation').textContent.includes('=')||get('image').querySelector('.equation').textContent.includes('2.5 trips'));
+}
+console.log('Reading view, topic powers, all transitions, formula examples and 8 final plans passed.');

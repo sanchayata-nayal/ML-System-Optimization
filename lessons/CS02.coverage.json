@@ -1,405 +1,721 @@
 {
   "slides": {
     "1": [
-      "One more helper / Two lunch teams, one deadline",
-      "One more helper / One tiny square in a photo"
+      "The lunch rush / Twelve minutes until the bell",
+      "The lunch rush / A sandwich made of numbers"
     ],
     "2": [
-      "One more helper / Two lunch teams, one deadline",
-      "One more helper / One tiny square in a photo"
+      "The lunch rush / Twelve minutes until the bell",
+      "The lunch rush / A sandwich made of numbers"
     ],
     "3": [
-      "One more helper / Two lunch teams, one deadline",
-      "One more helper / One tiny square in a photo"
+      "The lunch rush / Twelve minutes until the bell",
+      "The lunch rush / A sandwich made of numbers"
     ],
     "4": [
-      "One more helper / Two lunch teams, one deadline",
-      "One more helper / One tiny square in a photo",
-      "Recall and apply / Back at the lunch stall"
+      "The lunch rush / Twelve minutes until the bell",
+      "The lunch rush / A sandwich made of numbers",
+      "Beat the bell / One lesson for all five people",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "5": [
-      "One more helper / From lunch boxes to training a model",
-      "Recall and apply / Choose a formula by reading the story"
+      "The lunch rush / The fifth helper is back. This time it’s a chip.",
+      "Beat the bell / What are we waiting for?",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "6": [
-      "One more helper / The price of one more GPU",
-      "Recall and apply / Back at the lunch stall"
+      "The lunch rush / Will one more chip help?",
+      "Beat the bell / One lesson for all five people",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "7": [
-      "One more helper / The quickest team"
+      "The lunch rush / Where the two costs meet"
     ],
     "8": [
-      "One rule, many inputs / Twelve pixels, three workers",
-      "One rule, many inputs / Two editors and the same photo",
-      "Exam room / Exam practice · What did you divide?"
+      "A photo order / Give each worker a strip of the photo",
+      "A photo order / Reading together or waiting for an answer?",
+      "Paper practice / One rule or different jobs?"
     ],
     "12": [
-      "One rule, many inputs / Two editors and the same photo",
-      "Many answers become one / One column for each model setting",
-      "Exam room / Exam practice · What did you divide?"
+      "A photo order / Reading together or waiting for an answer?",
+      "One total / What the chips were talking about",
+      "Paper practice / One rule or different jobs?"
     ],
     "9": [
-      "One rule, many inputs / Ten boxes and four hands",
-      "Exam room / Exam practice · The checkout line",
-      "Recall and apply / Choose a formula by reading the story",
-      "Recall and apply / Practice · Add, join, announce"
+      "A photo order / Two boxes ride for free",
+      "Paper practice / One second at the checkout",
+      "Beat the bell / What are we waiting for?",
+      "Beat the bell / The announcement everyone waits for"
     ],
     "10": [
-      "One rule, many inputs / One supply hatch for every cook"
+      "A photo order / The hatch that holds up a hundred cooks"
     ],
     "11": [
-      "Many answers become one / Sixteen bills, one total",
-      "Many answers become one / More people, more joining",
-      "Exam room / Exam practice · Two separate clocks",
-      "Exam room / Exam practice · A deeper tree",
-      "Recall and apply / Choose a formula by reading the story",
-      "Recall and apply / Practice · Add, join, announce"
+      "One total / Sixteen bills, one answer",
+      "One total / A thousand helpers still have to meet",
+      "Paper practice / Add the bills. Send one envelope.",
+      "Paper practice / A bigger tree wins the race",
+      "Beat the bell / What are we waiting for?",
+      "Beat the bell / The announcement everyone waits for",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "13": [
-      "Different jobs at once / One tray bakes while the next is prepared",
-      "Exam room / Exam practice · What did you divide?",
-      "Exam room / Exam practice · A tree learns from mistakes",
-      "Recall and apply / Back at the lunch stall"
+      "A busy kitchen / The next tray need not wait",
+      "Paper practice / One rule or different jobs?",
+      "Paper practice / A tutor needs to see the mistake",
+      "Beat the bell / One lesson for all five people",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "14": [
-      "Different jobs at once / Three jobs leave the starting line",
-      "Exam room / Exam practice · The checkout line",
-      "Recall and apply / Choose a formula by reading the story"
+      "A busy kitchen / Who gets to switch off the lights?",
+      "Paper practice / One second at the checkout",
+      "Beat the bell / What are we waiting for?",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "18": [
-      "Different jobs at once / Three jobs leave the starting line",
-      "Different jobs at once / When the labels cost more than the job",
-      "Exam room / Exam practice · Two separate clocks",
-      "Exam room / Exam practice · A deeper tree",
-      "Exam room / Exam practice · A tree learns from mistakes",
-      "Recall and apply / Practice · Add, join, announce"
+      "A busy kitchen / Who gets to switch off the lights?",
+      "A busy kitchen / A label on every grain of rice",
+      "Paper practice / Add the bills. Send one envelope.",
+      "Paper practice / A bigger tree wins the race",
+      "Paper practice / A tutor needs to see the mistake",
+      "Beat the bell / The announcement everyone waits for"
     ],
     "15": [
-      "Different jobs at once / The worker holding everyone up"
+      "A busy kitchen / The fastest worker is the one who can help",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "16": [
-      "Different jobs at once / Five trials and three GPUs",
-      "Recall and apply / Choose a formula by reading the story"
+      "A busy kitchen / Five jobs that cannot be cut up",
+      "Beat the bell / What are we waiting for?"
     ],
     "17": [
-      "Different jobs at once / A deadline we can prove"
+      "A busy kitchen / Can we promise a five-hour finish?"
     ],
     "19": [
-      "Sort and merge / Three sorted lists, one jumbled day",
-      "Exam room / Exam practice · The final leaderboard"
+      "The order queue / The 9 am order stuck behind 5 pm",
+      "Paper practice / The judges only want the winners"
     ],
     "20": [
-      "Sort and merge / Sorting a hand of eight cards"
+      "The order queue / Let the earliest ticket through"
     ],
     "22": [
-      "Sort and merge / One picture, two ways to count",
-      "Sort and merge / Four workers and a finish-time promise",
-      "Recall and apply / Choose a formula by reading the story"
+      "The order queue / Count the hands. Then count the wait.",
+      "The order queue / What can four workers promise?",
+      "Beat the bell / What are we waiting for?"
     ],
     "21": [
-      "Sort and merge / A million cards, one last merge"
+      "The order queue / The last hand still touches every ticket"
     ],
     "23": [
-      "Multiply in blocks / Four bills from two price lists",
-      "Multiply in blocks / When each square holds a smaller grid"
+      "The shopping bill / A cheap rice box can hide an expensive bill",
+      "The shopping bill / Give each worker a patch of the bill sheet"
     ],
     "24": [
-      "Multiply in blocks / Seven multiplications for the same four bills",
-      "Multiply in blocks / One saving repeated ten times"
+      "The shopping bill / Seven products can give the same four bills",
+      "The shopping bill / A missing branch has a whole family"
     ],
     "25": [
-      "Multiply in blocks / One saving repeated ten times",
-      "Multiply in blocks / Small squares, growing work"
+      "The shopping bill / A missing branch has a whole family",
+      "The shopping bill / Small tiles, big total area"
     ],
     "26": [
-      "Choose the split / Many editors, one final video",
-      "Exam room / Exam practice · The final leaderboard",
-      "Recall and apply / Choose a formula by reading the story",
-      "Recall and apply / Back at the lunch stall"
+      "The whole app / The school fair film",
+      "Paper practice / The judges only want the winners",
+      "Beat the bell / What are we waiting for?",
+      "Beat the bell / One lesson for all five people",
+      "Beat the bell / The bell rings in twelve minutes"
     ],
     "27": [
-      "Choose the split / A sound wave and a hot plate"
+      "The whole app / A sound and a sizzling plate"
     ],
     "28": [
-      "Choose the split / Three ways to divide one training step",
-      "Exam room / Exam practice · What did you divide?"
+      "The whole app / One photo passes through all three ideas",
+      "Paper practice / One rule or different jobs?"
     ],
     "29": [
-      "Choose the split / Three ways to divide one training step",
-      "Exam room / Exam practice · A tree learns from mistakes",
-      "Recall and apply / Choose a formula by reading the story",
-      "Recall and apply / Back at the lunch stall"
+      "The whole app / One photo passes through all three ideas",
+      "Paper practice / A tutor needs to see the mistake",
+      "Beat the bell / What are we waiting for?",
+      "Beat the bell / One lesson for all five people",
+      "Beat the bell / The bell rings in twelve minutes"
     ]
   },
   "practice": {
     "Q01": [
-      "One more helper / From lunch boxes to training a model",
-      "One more helper / The price of one more GPU",
-      "One more helper / The quickest team"
+      "The lunch rush / The fifth helper is back. This time it’s a chip.",
+      "The lunch rush / Will one more chip help?",
+      "The lunch rush / Where the two costs meet"
     ],
     "Q02": [
-      "One rule, many inputs / Twelve pixels, three workers"
+      "A photo order / Give each worker a strip of the photo"
     ],
     "Q03": [
-      "One rule, many inputs / Ten boxes and four hands"
+      "A photo order / Two boxes ride for free"
     ],
     "Q04": [
-      "One rule, many inputs / One supply hatch for every cook"
+      "A photo order / The hatch that holds up a hundred cooks"
     ],
     "Q05": [
-      "Many answers become one / Sixteen bills, one total",
-      "Many answers become one / More people, more joining"
+      "One total / Sixteen bills, one answer",
+      "One total / A thousand helpers still have to meet"
     ],
     "Q06": [
-      "Different jobs at once / Three jobs leave the starting line"
+      "A busy kitchen / Who gets to switch off the lights?"
     ],
     "Q07": [
-      "Different jobs at once / The worker holding everyone up"
+      "A busy kitchen / The fastest worker is the one who can help"
     ],
     "Q08": [
-      "Different jobs at once / Five trials and three GPUs",
-      "Different jobs at once / A deadline we can prove"
+      "A busy kitchen / Five jobs that cannot be cut up",
+      "A busy kitchen / Can we promise a five-hour finish?"
     ],
     "Q09": [
-      "Different jobs at once / When the labels cost more than the job"
+      "A busy kitchen / A label on every grain of rice"
     ],
     "Q10": [
-      "Sort and merge / Sorting a hand of eight cards"
+      "The order queue / Let the earliest ticket through"
     ],
     "Q12": [
-      "Sort and merge / One picture, two ways to count"
+      "The order queue / Count the hands. Then count the wait."
     ],
     "Q11": [
-      "Sort and merge / A million cards, one last merge",
-      "Sort and merge / Four workers and a finish-time promise"
+      "The order queue / The last hand still touches every ticket",
+      "The order queue / What can four workers promise?"
     ],
     "Q13": [
-      "Multiply in blocks / Four bills from two price lists",
-      "Multiply in blocks / When each square holds a smaller grid"
+      "The shopping bill / A cheap rice box can hide an expensive bill",
+      "The shopping bill / Give each worker a patch of the bill sheet"
     ],
     "Q14": [
-      "Multiply in blocks / One saving repeated ten times",
-      "Multiply in blocks / Small squares, growing work"
+      "The shopping bill / A missing branch has a whole family",
+      "The shopping bill / Small tiles, big total area"
     ]
   },
   "papers": {
     "D26-Q5a": [
-      "Exam room / Exam practice · The checkout line"
+      "Paper practice / One second at the checkout"
     ],
     "D26-Q5b": [
-      "Exam room / Exam practice · Two separate clocks"
+      "Paper practice / Add the bills. Send one envelope."
     ],
     "M26-Q5b": [
-      "Exam room / Exam practice · A deeper tree"
+      "Paper practice / A bigger tree wins the race"
     ],
     "M26-Q3": [
-      "Exam room / Exam practice · The final leaderboard"
+      "Paper practice / The judges only want the winners"
     ],
     "J25-Q2": [
-      "Exam room / Exam practice · What did you divide?"
+      "Paper practice / One rule or different jobs?"
     ],
     "J25-Q4": [
-      "Exam room / Exam practice · A tree learns from mistakes"
+      "Paper practice / A tutor needs to see the mistake"
     ]
   },
   "equations": {
     "1": [
-      "One more helper / From lunch boxes to training a model"
+      "The lunch rush / The fifth helper is back. This time it’s a chip."
     ],
     "2": [
-      "One more helper / From lunch boxes to training a model"
+      "The lunch rush / The fifth helper is back. This time it’s a chip."
     ],
     "3": [
-      "One more helper / The price of one more GPU"
+      "The lunch rush / Will one more chip help?"
     ],
     "4": [
-      "One more helper / The quickest team"
+      "The lunch rush / Where the two costs meet"
     ],
     "5": [
-      "One more helper / The quickest team"
+      "The lunch rush / Where the two costs meet"
     ],
     "6": [
-      "One more helper / The quickest team"
+      "The lunch rush / Where the two costs meet"
     ],
     "7": [
-      "One rule, many inputs / Twelve pixels, three workers"
+      "A photo order / Give each worker a strip of the photo"
     ],
     "8": [
-      "One rule, many inputs / Twelve pixels, three workers"
+      "A photo order / Give each worker a strip of the photo"
     ],
     "9": [
-      "One rule, many inputs / Ten boxes and four hands"
+      "A photo order / Two boxes ride for free"
     ],
     "10": [
-      "One rule, many inputs / Ten boxes and four hands"
+      "A photo order / Two boxes ride for free"
     ],
     "11": [
-      "One rule, many inputs / Ten boxes and four hands"
+      "A photo order / Two boxes ride for free"
     ],
     "12": [
-      "One rule, many inputs / One supply hatch for every cook"
+      "A photo order / The hatch that holds up a hundred cooks"
     ],
     "13": [
-      "One rule, many inputs / One supply hatch for every cook"
+      "A photo order / The hatch that holds up a hundred cooks"
     ],
     "14": [
-      "One rule, many inputs / One supply hatch for every cook"
+      "A photo order / The hatch that holds up a hundred cooks"
     ],
     "15": [
-      "Many answers become one / Sixteen bills, one total",
-      "Many answers become one / More people, more joining"
+      "One total / Sixteen bills, one answer",
+      "One total / A thousand helpers still have to meet"
     ],
     "16": [
-      "Many answers become one / Sixteen bills, one total",
-      "Many answers become one / More people, more joining"
+      "One total / Sixteen bills, one answer",
+      "One total / A thousand helpers still have to meet"
     ],
     "17": [
-      "Different jobs at once / Three jobs leave the starting line"
+      "A busy kitchen / Who gets to switch off the lights?"
     ],
     "18": [
-      "Different jobs at once / Three jobs leave the starting line"
+      "A busy kitchen / Who gets to switch off the lights?"
     ],
     "19": [
-      "Different jobs at once / Three jobs leave the starting line"
+      "A busy kitchen / Who gets to switch off the lights?"
     ],
     "20": [
-      "Different jobs at once / The worker holding everyone up"
+      "A busy kitchen / The fastest worker is the one who can help"
     ],
     "21": [
-      "Different jobs at once / The worker holding everyone up"
+      "A busy kitchen / The fastest worker is the one who can help"
     ],
     "22": [
-      "Different jobs at once / The worker holding everyone up"
+      "A busy kitchen / The fastest worker is the one who can help"
     ],
     "23": [
-      "Different jobs at once / Five trials and three GPUs"
+      "A busy kitchen / Five jobs that cannot be cut up"
     ],
     "24": [
-      "Different jobs at once / A deadline we can prove"
+      "A busy kitchen / Can we promise a five-hour finish?"
     ],
     "25": [
-      "Different jobs at once / A deadline we can prove"
+      "A busy kitchen / Can we promise a five-hour finish?"
     ],
     "26": [
-      "Different jobs at once / A deadline we can prove"
+      "A busy kitchen / Can we promise a five-hour finish?"
     ],
     "27": [
-      "Different jobs at once / Three jobs leave the starting line"
+      "A busy kitchen / Who gets to switch off the lights?"
     ],
     "28": [
-      "Different jobs at once / Three jobs leave the starting line"
+      "A busy kitchen / Who gets to switch off the lights?"
     ],
     "29": [
-      "Different jobs at once / When the labels cost more than the job"
+      "A busy kitchen / A label on every grain of rice"
     ],
     "30": [
-      "Sort and merge / Sorting a hand of eight cards"
+      "The order queue / Let the earliest ticket through"
     ],
     "31": [
-      "Sort and merge / A million cards, one last merge"
+      "The order queue / The last hand still touches every ticket"
     ],
     "32": [
-      "Sort and merge / A million cards, one last merge"
+      "The order queue / The last hand still touches every ticket"
     ],
     "33": [
-      "Sort and merge / One picture, two ways to count",
-      "Sort and merge / Four workers and a finish-time promise"
+      "The order queue / Count the hands. Then count the wait.",
+      "The order queue / What can four workers promise?"
     ],
     "34": [
-      "Sort and merge / Four workers and a finish-time promise"
+      "The order queue / What can four workers promise?"
     ],
     "35": [
-      "Multiply in blocks / Four bills from two price lists",
-      "Multiply in blocks / When each square holds a smaller grid"
+      "The shopping bill / A cheap rice box can hide an expensive bill",
+      "The shopping bill / Give each worker a patch of the bill sheet"
     ],
     "36": [
-      "Multiply in blocks / When each square holds a smaller grid"
+      "The shopping bill / Give each worker a patch of the bill sheet"
     ],
     "37": [
-      "Multiply in blocks / Seven multiplications for the same four bills",
-      "Multiply in blocks / One saving repeated ten times"
+      "The shopping bill / Seven products can give the same four bills",
+      "The shopping bill / A missing branch has a whole family"
     ],
     "38": [
-      "Multiply in blocks / Seven multiplications for the same four bills"
+      "The shopping bill / Seven products can give the same four bills"
     ],
     "39": [
-      "Multiply in blocks / One saving repeated ten times",
-      "Multiply in blocks / Small squares, growing work"
+      "The shopping bill / A missing branch has a whole family",
+      "The shopping bill / Small tiles, big total area"
     ],
     "40": [
-      "Multiply in blocks / One saving repeated ten times",
-      "Multiply in blocks / Small squares, growing work"
+      "The shopping bill / A missing branch has a whole family",
+      "The shopping bill / Small tiles, big total area"
     ],
     "41": [
-      "Choose the split / Many editors, one final video"
+      "The whole app / The school fair film"
     ],
     "42": [
-      "Choose the split / Many editors, one final video"
+      "The whole app / The school fair film"
     ]
   },
   "optional_paper_connections": {
     "Dec 2026 · Q1": {
       "reference": "December 2026 midsem · p. 1 · Q1 · 6 marks · CS1 connection",
       "question": "Would 64 machines meet a 15× target?",
-      "location": "One more helper / From lunch boxes to training a model"
+      "location": "The lunch rush / The fifth helper is back. This time it’s a chip."
     },
     "Dec 2026 · Q4": {
       "reference": "December 2026 midsem · p. 2 · Q4 · 7 marks · CS6 and CS8 connection",
       "question": "How do several workers teach one model?",
-      "location": "Many answers become one / One column for each model setting"
+      "location": "One total / What the chips were talking about"
     },
     "Mar 2026 · Q4": {
       "reference": "March 2026 midsem · p. 2 · Q4 · 7 marks · CS5 connection",
       "question": "How can a failed worker rejoin a forest?",
-      "location": "Different jobs at once / One tray bakes while the next is prepared"
+      "location": "A busy kitchen / The next tray need not wait"
     },
     "Jun 2025 · Q1": {
       "reference": "June 2025 midsem · p. 1 · Q1 · 6 marks · CS1 connection",
       "question": "Why can a fifth worker sit idle?",
-      "location": "Choose the split / Many editors, one final video"
+      "location": "The whole app / The school fair film"
     }
   },
   "session": {
-    "title": "CS2 · Parallelization paradigms | ML System Optimization",
-    "steps": 40,
-    "percent_per_step": 2.5,
+    "title": "The lunch bell · CS2 · Parallelization paradigms",
+    "steps": 41,
+    "percent_per_step": 2.4390243902439024,
     "glossary_terms": 101,
     "topics": [
       {
-        "topic": "One more helper",
+        "topic": "The lunch rush",
         "steps": 5
       },
       {
-        "topic": "One rule, many inputs",
+        "topic": "A photo order",
         "steps": 4
       },
       {
-        "topic": "Many answers become one",
+        "topic": "One total",
         "steps": 3
       },
       {
-        "topic": "Different jobs at once",
+        "topic": "A busy kitchen",
         "steps": 6
       },
       {
-        "topic": "Sort and merge",
+        "topic": "The order queue",
         "steps": 5
       },
       {
-        "topic": "Multiply in blocks",
+        "topic": "The shopping bill",
         "steps": 5
       },
       {
-        "topic": "Choose the split",
+        "topic": "The whole app",
         "steps": 3
       },
       {
-        "topic": "Exam room",
+        "topic": "Paper practice",
         "steps": 6
       },
       {
-        "topic": "Recall and apply",
-        "steps": 3
+        "topic": "Beat the bell",
+        "steps": 4
+      }
+    ]
+  },
+  "story": {
+    "title": "The lunch bell",
+    "goal": "Get every lunch to the gate in 12 minutes. Use the same five packers. Can a better plan beat the bell?",
+    "question": "What are we waiting for?",
+    "chapters": [
+      {
+        "topic": "The lunch rush",
+        "ability": "Know when to stop adding workers",
+        "steps": [
+          {
+            "scene": "lunch",
+            "ability": "Count the cost of helping",
+            "question": "The app that took the order is slow too. Could extra helpers slow down a computer? Let’s follow one lunch photo inside.",
+            "next": "pixel"
+          },
+          {
+            "scene": "pixel",
+            "ability": "Follow a number through a chip",
+            "question": "What if the app gets the dish wrong? The computer has to learn from old photos. Will extra chips help it learn faster?",
+            "next": "gpu"
+          },
+          {
+            "scene": "gpu",
+            "ability": "Split the clock into three parts",
+            "question": "Three GPUs helped. Would you pay for one more every time?",
+            "next": "change"
+          },
+          {
+            "scene": "change",
+            "ability": "Judge the next worker",
+            "question": "That tiny loss tells us there is a fastest team. Can we find it without testing every size?",
+            "next": "optimum"
+          },
+          {
+            "scene": "optimum",
+            "ability": "Find the best team size",
+            "question": "All this assumes the work can be shared. How do we know which bits of a real photo can start together?",
+            "next": "vector"
+          }
+        ]
+      },
+      {
+        "topic": "A photo order",
+        "ability": "Spot work that can run together",
+        "steps": [
+          {
+            "scene": "vector",
+            "ability": "Find independent work",
+            "question": "The edges of the photo look rough. To smooth them, two workers need the same nearby pixel. Must one wait?",
+            "next": "neighbour"
+          },
+          {
+            "scene": "neighbour",
+            "ability": "Spot a hidden wait",
+            "question": "Suppose every box really is independent. Will four workers always make the job four times faster?",
+            "next": "rounds"
+          },
+          {
+            "scene": "rounds",
+            "ability": "Count whole rounds",
+            "question": "Even a full tray has to get through the serving hatch. What if that hatch is the slowest part?",
+            "next": "bandwidth"
+          },
+          {
+            "scene": "bandwidth",
+            "ability": "Find the real speed limit",
+            "question": "Our workers can now handle many orders. The cashier wants one total from all those separate bills. Who adds them?",
+            "next": "tree"
+          }
+        ]
+      },
+      {
+        "topic": "One total",
+        "ability": "Turn many answers into one",
+        "steps": [
+          {
+            "scene": "tree",
+            "ability": "Join answers in pairs",
+            "question": "If everyone gets just one bill, will the total be ready instantly?",
+            "next": "scale"
+          },
+          {
+            "scene": "scale",
+            "ability": "Check how much time people spend waiting",
+            "question": "That explains a bill total. What exactly were the chips in our photo app sending each other?",
+            "next": "positions"
+          },
+          {
+            "scene": "positions",
+            "ability": "See two kinds of work in one picture",
+            "question": "While one batch of photos is being studied, could the CPU get the next batch ready?",
+            "next": "pipe"
+          }
+        ]
+      },
+      {
+        "topic": "A busy kitchen",
+        "ability": "Keep the slowest worker moving",
+        "steps": [
+          {
+            "scene": "pipe",
+            "ability": "Overlap work safely",
+            "question": "Training finishes. Testing, saving and sending results can now start. When can everyone leave?",
+            "next": "tasks"
+          },
+          {
+            "scene": "tasks",
+            "ability": "Decide whether to add or take the longest time",
+            "question": "If the long job can be shared, can the people who finish early take some of it?",
+            "next": "balance"
+          },
+          {
+            "scene": "balance",
+            "ability": "Recover wasted time",
+            "question": "Moving a photo was easy. What if each job has to stay in one piece?",
+            "next": "schedule"
+          },
+          {
+            "scene": "schedule",
+            "ability": "Place the next job wisely",
+            "question": "You have a six-hour plan. How would you convince someone that five hours is impossible?",
+            "next": "bounds"
+          },
+          {
+            "scene": "bounds",
+            "ability": "Prove when to stop searching",
+            "question": "Can we keep every worker busy by making the jobs much smaller?",
+            "next": "tiny"
+          },
+          {
+            "scene": "tiny",
+            "ability": "Choose a useful piece size",
+            "question": "We split the orders between three stalls. Each stall kept a list as the orders came in. Can we simply stick the lists together?",
+            "next": "logs"
+          }
+        ]
+      },
+      {
+        "topic": "The order queue",
+        "ability": "Find the wait that cannot be skipped",
+        "steps": [
+          {
+            "scene": "logs",
+            "ability": "Check that the pieces fit",
+            "question": "Could we make one fair queue by looking at only two front cards at a time?",
+            "next": "merge"
+          },
+          {
+            "scene": "merge",
+            "ability": "Build a safe join",
+            "question": "Would a worker at every little merge cut those sixteen steps further?",
+            "next": "graph"
+          },
+          {
+            "scene": "graph",
+            "ability": "Read the longest chain",
+            "question": "That last merge was expensive with eight tickets. What happens with a million?",
+            "next": "span"
+          },
+          {
+            "scene": "span",
+            "ability": "See the limit before buying machines",
+            "question": "The school can afford four workers. How close can four come to that ceiling?",
+            "next": "brent"
+          },
+          {
+            "scene": "brent",
+            "ability": "Give an honest time range",
+            "question": "The earliest order is now first in line. The next job is pricing each order. Could we choose a recipe where no two helpers need to write on the same bill?",
+            "next": "dot"
+          }
+        ]
+      },
+      {
+        "topic": "The shopping bill",
+        "ability": "Save work by changing the recipe",
+        "steps": [
+          {
+            "scene": "dot",
+            "ability": "Read a row and a column",
+            "question": "If there are thousands of orders, can each worker own a whole patch of this grid?",
+            "next": "blocks"
+          },
+          {
+            "scene": "blocks",
+            "ability": "Prevent two writers from colliding",
+            "question": "The recipe calls for eight products. Is eight a law of nature, or just the way we chose to do it?",
+            "next": "seven"
+          },
+          {
+            "scene": "seven",
+            "ability": "Trade one kind of work for another",
+            "question": "If one large product disappears, what happens to all the little products that would have been inside it?",
+            "next": "multiply"
+          },
+          {
+            "scene": "multiply",
+            "ability": "See why a small saving grows",
+            "question": "Seven branches look good. But where did all those extra additions go?",
+            "next": "level"
+          },
+          {
+            "scene": "level",
+            "ability": "Understand where the power comes from",
+            "question": "Both the order queue and the bill sheet were split and joined. Can we use this pattern outside the stall?",
+            "next": "combine"
+          }
+        ]
+      },
+      {
+        "topic": "The whole app",
+        "ability": "Choose what to split",
+        "steps": [
+          {
+            "scene": "combine",
+            "ability": "Separate the split from the join",
+            "question": "Does joining always happen at the very end? Listen to the film and look at the hot plate in it.",
+            "next": "patterns"
+          },
+          {
+            "scene": "patterns",
+            "ability": "Find the information that must travel",
+            "question": "Could the same food app use all three ways of splitting work at once?",
+            "next": "mix"
+          },
+          {
+            "scene": "mix",
+            "ability": "Choose the right split for each part",
+            "question": "The exam now takes the stall away and gives you a processor. Can you still see a checkout line?",
+            "next": "rate"
+          }
+        ]
+      },
+      {
+        "topic": "Paper practice",
+        "ability": "See a familiar problem in new words",
+        "steps": [
+          {
+            "scene": "rate",
+            "ability": "Turn a waiting time into a rate",
+            "question": "The tills have six totals. The next question asks how to combine many totals and send one message.",
+            "next": "mail"
+          },
+          {
+            "scene": "mail",
+            "ability": "Use the right clock",
+            "question": "March gives the tree more levels. Can a deeper tree still finish sooner?",
+            "next": "march"
+          },
+          {
+            "scene": "march",
+            "ability": "Compare two systems fairly",
+            "question": "If messages are costly, can the stalls send fewer scores without losing the winner?",
+            "next": "top"
+          },
+          {
+            "scene": "top",
+            "ability": "Cut messages without losing winners",
+            "question": "That plan used the same job in every stall and a different job at the judges’ table. How could you explain the distinction in an exam?",
+            "next": "kinds"
+          },
+          {
+            "scene": "kinds",
+            "ability": "Explain a split in everyday words",
+            "question": "What if the next worker needs the first worker’s mistake before they can start?",
+            "next": "boost"
+          },
+          {
+            "scene": "boost",
+            "ability": "Know what must wait",
+            "question": "The papers used different words. Could one question point you to the right formula every time?",
+            "next": "compass"
+          }
+        ]
+      },
+      {
+        "topic": "Beat the bell",
+        "ability": "Repair a whole system",
+        "steps": [
+          {
+            "scene": "compass",
+            "ability": "Choose a formula from the story",
+            "question": "Can you use three of those clues in a single job?",
+            "next": "recall"
+          },
+          {
+            "scene": "recall",
+            "ability": "Build a formula from smaller clocks",
+            "question": "We taught every helper separately at the start. What if one person could speak to everyone at once?",
+            "next": "returning"
+          },
+          {
+            "scene": "returning",
+            "ability": "Change the rule that caused the wait",
+            "question": "Packing is ready. The front desk still needs the total and someone must walk the lunches to the gate. Can the whole order beat the bell?",
+            "next": "bell"
+          },
+          {
+            "scene": "bell",
+            "ability": "Find the change that actually helps",
+            "question": "Tomorrow, try the same test on a slow app. What is ready early? What are you still waiting for?",
+            "next": ""
+          }
+        ]
       }
     ]
   }

@@ -23,7 +23,7 @@ class SessionChecks(unittest.TestCase):
         self.assertEqual(api["load"](source.with_suffix(".coverage.json")), json.loads(json.dumps(mapped)))
         self.assertEqual([len(mapped[k]) for k in ("slides", "practice", "papers",
                         "optional_paper_connections","equations")], [29, 14, 6, 4, 42])
-        self.assertEqual(len(steps), 40)
+        self.assertEqual(len(steps), 41)
         self.assertEqual(sum(bool(s.get("exercise")) for s in steps),18)
         self.assertEqual(len(set(by_name)),len(steps))
 
@@ -43,6 +43,27 @@ class SessionChecks(unittest.TestCase):
                 broken['tracks'][0]['steps'][0].pop(field)
                 with self.assertRaisesRegex(ValueError,msg):
                     api['build'](broken,scenes,'CS2')
+
+    def test_story_chain(self):
+        report = api["coverage"](lesson, "CS2")["story"]
+        self.assertEqual(len(report["chapters"]), 9)
+        mapped = [row for chapter in report["chapters"] for row in chapter["steps"]]
+        self.assertEqual([x["scene"] for x in mapped], list(by_name))
+        prior = set()
+        for i, step in enumerate(steps):
+            story = step["story"]
+            self.assertEqual(story["nextScene"], steps[i+1]["scene"] if i+1<len(steps) else "")
+            self.assertEqual(mapped[i]["question"], story["hook"])
+            if "link" in story:
+                self.assertIn(story["link"], prior)
+            prior.add(step["scene"])
+        for key, value, msg in [("nextScene","bell","Broken transition"),
+                                ("move","","Missing story detail"),
+                                ("link","lunch","Recall an earlier step")]:
+            broken = copy.deepcopy(lesson)
+            broken["tracks"][0]["steps"][0]["story"][key] = value
+            with self.assertRaisesRegex(ValueError,msg):
+                api["build"](broken,scenes,"CS2")
 
     def test_team_comparison(self):
         rows = [line for name,line in by_name['lunch']['route']]

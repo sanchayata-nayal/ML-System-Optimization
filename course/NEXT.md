@@ -4,7 +4,7 @@ The aim is a reader who can explain **why** a formula applies before using it. T
 
 ## Copy this request into the project
 
-> Use $teach-mlso to build the full CS1 lesson. Follow the worked CS2 layout. Use the private source index and the actual session slides. Follow the order in each deck and inspect the diagrams. Assume the reader has never met a CPU, a GPU, a byte, a logarithm or a training batch. Start with a small everyday decision. Let me make a guess, show what changed, build the maths with units and return to the decision. Give each topic an illustration I can use. Explain each wrong choice and let me try again or open the working. Teach all slide examples, the 11 indexed CS1 practice items and the related December 2026 and earlier exam questions. Mark original variations. Make one anonymous offline HTML file with dark mode, plain English, visible steps, a formula chooser and replayable practice. Keep links and raw material private. Provide a separate coverage report, verify the numerical results and test the controls. State any remaining gaps.
+> Use $teach-mlso to build the full CS1 lesson. Follow the worked CS2 layout. Follow one everyday story across the whole session. Have each step ask the question that opens the next. Offer Read the story for continuous reading. Give each topic one new ability, then combine several of them to change the opening outcome. Use the private source index and the actual session slides. Follow the order in each deck and inspect the diagrams. Assume the reader has never met a CPU, a GPU, a byte, a logarithm or a training batch. Start with a small everyday decision. Let me make a guess, show what changed, build the maths with units and return to the decision. Give each topic an illustration I can use. Explain each wrong choice and let me try again or open the working. Teach all slide examples, the 11 indexed CS1 practice items and the related December 2026 and earlier exam questions. Mark original variations. Make one anonymous offline HTML file with dark mode, plain English, visible steps, a formula chooser and replayable practice. Keep links and raw material private. Provide a separate coverage report, verify the numerical results and test the controls. State any remaining gaps.
 
 ## Evidence to open first
 
@@ -33,9 +33,9 @@ Begin with a customer whose photo has to be brightened. Draw a single pixel, the
 
 Cover Q01–Q11 on practice pages 1–2. Use D26-Q1 and Q5a, M26-Q2 and Q5a, J25-Q1 and the throughput and scaling parts of E26-Q3. Keep the k-means algorithm in its own chapter later. The correct result for the slide 33 efficiency case is 62.5%. Explain the slide inconsistency.
 
-### CS2 · Would a thirteenth helper make lunch later?
+### CS2 · Can we beat the lunch bell?
 
-Start with the clock left on screen at the end of CS1. Every helper saves time on a smaller share of the work. Every helper also takes time to coordinate. Show the two amounts on the same scale. Ask the reader to decide when to stop adding helpers.
+Pick up the clock from CS1. Compare four and five packers. Follow a photo order into the app before comparing twelve and thirteen GPUs. Revisit the stall when the app needs to combine totals or order tickets by time. Finish with the food, the signed bill and a walk to the gate. Every helper saves time on a smaller share of the work. Every helper also takes time to coordinate. Show the two amounts on the same scale. Ask the reader to decide when to stop adding helpers.
 
 | Slides | What the learner changes | A question to make the idea stick |
 | --- | --- | --- |
@@ -53,6 +53,7 @@ Show a short everyday setup with bullet points. Place the interactive diagram on
 
 ## Acceptance checks
 
+- [ ] Check that each closing question appears on arrival at the next step. Follow the illustrated story from beginning to end. Check every source change and every callback. Test the final plan under all eight combinations in CS2.
 - [ ] Explain a pixel, number, operation, memory, core and worker before assuming them.
 - [ ] For every new symbol, identify a meaning, a unit, a value in the picture and the decision it supports.
 - [ ] Include a guided calculation and a changed case. For each common trap show how to recognise it next time.

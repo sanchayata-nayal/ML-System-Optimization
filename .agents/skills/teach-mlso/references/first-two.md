@@ -22,7 +22,13 @@ For the March 2026 Q2 application distinguish capacity from offered load. At 120
 
 ## CS2 · When does one more helper slow us down?
 
-Carry forward the first lesson’s clock. Let the learner hire a 13th worker. Animate the time saved and time added separately. Give a route through the arithmetic without derivatives, then show why the derivative agrees. Track N for workers, n for input length and P for the shareable fraction. Clarify a notation change at its first use.
+Start at a school lunch stall with a twelve-minute deadline. Meet the extra helper before writing a variable. Follow a photo order into the app. Brighten one pixel to explain memory and a core. Train the app on more examples to motivate splitting the job and sharing updates. Point out which of the new clocks belong to machines and which still belong to the stall.
+
+Trace orders through the serving hatch, the cashiers, the kitchen, the time-stamped queue and the price sheet. Reuse the cashiers to explain how machines combine partial results. Use the queue to explain why a parent needs two sorted lists. Bring the sheets back when a single answer depends on several products. Show the same decisions hidden in the words of the papers.
+
+Finish with an original design challenge. Keep the same five packers. A separate desk team of four can start from the same order list. Ask the reader to choose how to teach, how to divide sixteen bills and when the teams should start. Add the walk only after both are ready. Prove the finish time for each setting and ask whether improving the quicker team would help. Label these extra timings as an invented example.
+
+Carry forward the first lesson’s clock. Once the app is familiar, let the learner hire a 13th worker. Animate the time saved and time added separately. Give a route through the arithmetic without derivatives, then show why the derivative agrees. Track N for workers, n for input length and P for the shareable fraction. Clarify a notation change at its first use.
 
 - **Slides 1–7.** Split work and add the cost of talking. Test 3, 4, 11, 12 and 13 workers. Derive the change for one additional worker. Then derive and test the continuous optimum. Compare neighbouring integers, with a minimum of one. Handle zero overhead separately.
 - **8–12.** Distribute numbered array cells. Show leftovers and idle slots. Change bytes per item and sustained bandwidth. Let the learner reduce a small tree one round at a time. Contrast total additions, local additions per worker and dependent rounds. Work through the slide applications.

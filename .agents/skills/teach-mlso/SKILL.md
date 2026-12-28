@@ -16,6 +16,13 @@ Produce one self-contained HTML file per requested contact session by default. M
 
 ## Write and illustrate
 
+### Make one story carry the session
+
+- Start with an everyday decision and a visible deadline, cost or limit. Name the thing we want to change. Follow the same people, objects and numbers for as long as the example allows. Say why we need to look inside the machine at that point. When an exam or slide changes the inputs, name what changed and what stayed true.
+- Plan each move before writing the screens. What did we just find? Which puzzle is still open? What can we do after solving it? Write one plain question that leads to the next scene. Make the opening of the next scene answer it, including between topics. Read just those pairs aloud and repair every jump. A title or a “Next” button alone cannot carry the story.
+- Give each topic one power the learner can demonstrate with an action. Make every illustration explain a relationship. Connect the familiar object to its actual counterpart, explain why the technique exists, move one thing and state the effect on time, cost or correctness. Use short, ordinary words a ten-year-old can follow. Put technical names beside the familiar objects after introducing them. Explain where an analogy stops working.
+- Provide an illustrated “Read the story” path that scrolls from first problem to final decision. Let readers open any experiment from it and return to a remembered example without losing their attempt. Close with a new test that combines at least two earlier decisions in the opening situation. Show before and after with the same clock or unit. Ask which change would now be useless, and why.
+
 Read `references/teaching.md` and `references/format.md`. For CS1 or CS2 also read `references/first-two.md`. Start by drawing a source-to-step checklist. For CS1 and CS2, place a short bridge between them that tests whether more workers always help. Use the December paper as an application after explaining the idea, then change the inputs for an independent attempt. Include every worked example in the original slides even if absent from the practice index. Group title slides with orientation. Do not equate a page link with teaching its contents.
 
 - Assume no hardware, maths or machine learning vocabulary. Teach a real decision first. Let a learner change one thing and see its cause. Show the formal name after the idea is visible.
