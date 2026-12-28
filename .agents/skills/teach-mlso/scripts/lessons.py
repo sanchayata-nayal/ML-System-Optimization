@@ -150,16 +150,92 @@ def coverage(doc,code):
     for k in expected:
         missing=expected[k]-set(seen[k])
         check(not missing,f"Unmapped {k} in {p['code']}: "+', '.join(map(str,sorted(missing))))
+    equations={}
+    extra={}
+    for t in doc["tracks"]:
+        for s in t["steps"]:
+            location=t['label']+' / '+s['title']
+            for part in filter(None,s.get('eq','').split(',')):
+                m=re.fullmatch(r'\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*',part)
+                check(m is not None,"Use equation numbers or ranges in eq")
+                start=int(m[1])
+                end=int(m[2] or m[1])
+                check(1<=start<=end<=1000,"Invalid equation range")
+                for n in range(start,end+1):
+                    equations.setdefault(n,[]).append(location)
+            for r in s.get("related",[]):
+                extra[r["label"]]=dict(reference=r["ref"],question=r["title"],location=location)
+    seen['equations']={str(k):equations[k] for k in sorted(equations)}
+    seen['optional_paper_connections']=extra
+    n=sum(len(t['steps']) for t in doc['tracks'])
+    seen['session']=dict(title=doc['title'],steps=n,percent_per_step=100/n,
+        glossary_terms=len(doc.get('glossary',{})),
+        topics=[dict(topic=t['label'],steps=len(t['steps'])) for t in doc['tracks']])
     return seen
+
+def validate_session(doc, js):
+    """Catch empty teaching steps before creating a full lesson."""
+    def filled(s):
+        return isinstance(s,str) and bool(s.strip())
+    def items(lst,n):
+        return isinstance(lst,list) and len(lst)>=n and all(map(filled,lst))
+    check(filled(doc.get("subject")), "Give the lesson a subject")
+    check(re.fullmatch(r'[A-Za-z0-9_.-]+',doc.get('revision','')), "Set a progress revision")
+    words=doc.get('glossary')
+    check(isinstance(words,dict) and words and all(filled(k) and filled(v) for k,v in words.items()), "Add a glossary with definitions")
+    ids=set()
+    for t in doc['tracks']:
+        for s in t['steps']:
+            title=s['title']
+            check(s['scene'] not in ids,'Use a unique scene per step for bookmarks')
+            ids.add(s['scene'])
+            check(items(s.get('facts'),1),'Add setup bullets to '+title)
+            check(items(s.get('terms'),1) and all(w in words for w in s['terms']),'Missing glossary term on '+title)
+            check(filled(s.get('take')) and (s.get('quiz') or filled(s.get('reflect'))),'Add a question and takeaway to '+title)
+            check(filled(s.get('action')), 'Give the diagram an action on '+title)
+            rows=s.get('route')
+            check(isinstance(rows,list) and len(rows)>=2 and all(items(row,2) and len(row)==2 for row in rows),
+                  'Show the main steps before the answers on '+title)
+            check(items(s.get('slow'),2),'Add a slower explanation on '+title)
+            if s.get('pair'):
+                pair=s['pair']
+                check(items(pair.get('groups'),2) and len(pair['groups'])==2 and items(pair.get('labels'),1)
+                      and 2*len(pair['labels'])<=len(rows),'Check the paired comparison on '+title)
+            if s.get('supplement'):
+                table=s['supplement']
+                check(isinstance(table,list) and len(table)==2 and filled(table[0]) and table[1]
+                      and all(items(row,2) and len(row)==2 for row in table[1]),'Missing comparison values on '+title)
+            if s.get('quantitative') or s.get('exercise') or s.get('math'):
+                check(any(re.search(r'[0-9]',v) and re.search(r'[=≈÷×+−*/→]| - ',v) for _,v in rows),
+                      'Show the arithmetic with values on '+title)
+            if s.get('eq'):
+                check(filled(s.get('rule')),'Explain the numbered formula on '+title)
+            if s.get('covers',{}).get('papers'):
+                check(filled(s.get('exam')) and filled(s.get('worked')), 'Supply the full exam working on '+title)
+            if s.get('exercise'):
+                x=s['exercise']
+                check(type(x.get('target')) in (int,float) and all(filled(x.get(k)) for k in ('ask','unit','why')),
+                      'Incomplete new example on '+title)
+    check(not re.search(r'\b(?:const|let|function|var)\s+(esc|fmt)\b',js),'Use the shared esc and fmt functions')
 
 def build(doc,js,session=None):
     validate(doc,js)
+    assets=ROOT/'assets'
+    parts={}
     if session:
-        coverage(doc,session)
-    parts=dict(TITLE=html.escape(doc['title']),STYLE=read(ROOT/'assets/base.css'),
+        report=coverage(doc,session)
+        validate_session(doc,js)
+        if key(session)=='cs02':
+            check(set(map(int,report['equations']))==set(range(1,43)),'Map CS2 equations 1–42')
+        assets=assets/'session'
+        label='CS'+str(int(key(session)[2:]))
+        doc=dict(doc,code=label)
+        parts.update(SUBJECT=html.escape(label+' · '+doc['subject']),LABEL=label,
+                     STEPS=str(report['session']['steps']),PRACTICE=str(len(report['practice'])))
+    parts.update(TITLE=html.escape(doc['title']),STYLE=read(assets/'base.css'),
                SCENES=js,DATA=json.dumps(doc,ensure_ascii=False).replace('<',r'\u003c'),
-               PLAYER=read(ROOT/'assets/player.js'))
-    result=re.sub('@@([A-Z]+)@@',lambda m:parts[m[1]],read(ROOT/'assets/frame.html'))
+               PLAYER=read(assets/'player.js'))
+    result=re.sub('@@([A-Z]+)@@',lambda m:parts[m[1]],read(assets/'frame.html'))
     privacy(result)
     return result
 

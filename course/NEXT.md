@@ -1,10 +1,10 @@
 # The next two lessons
 
-The aim is a reader who can explain **why** a formula applies before using it. This is a production brief. The two full lessons remain to be authored.
+The aim is a reader who can explain **why** a formula applies before using it. This is a production brief. The [CS2 lesson](../lessons/CS02.html) is ready. Use it as a full-session example for CS1.
 
 ## Copy this request into the project
 
-> Use $teach-mlso to build the full CS1 and CS2 lessons. Use the private source index and the actual session slides. Follow the order in each deck and inspect the diagrams. Assume the reader has never met a CPU, a GPU, a byte, a logarithm or a training batch. Start with a small everyday decision. Let me make a guess, show what changed, build the maths with units and return to the decision. Give each topic an illustration I can use. Explain each wrong choice and let me try again or open the working. Teach all slide examples, the 25 indexed practice items and the related December 2026 and earlier exam questions. Mark original variations. Make two anonymous offline HTML files with dark mode, plain English, visible steps, a formula chooser and replayable practice. Keep links and raw material private. Provide separate coverage reports, verify the numerical results and test the controls. State any remaining gaps.
+> Use $teach-mlso to build the full CS1 lesson. Follow the worked CS2 layout. Use the private source index and the actual session slides. Follow the order in each deck and inspect the diagrams. Assume the reader has never met a CPU, a GPU, a byte, a logarithm or a training batch. Start with a small everyday decision. Let me make a guess, show what changed, build the maths with units and return to the decision. Give each topic an illustration I can use. Explain each wrong choice and let me try again or open the working. Teach all slide examples, the 11 indexed CS1 practice items and the related December 2026 and earlier exam questions. Mark original variations. Make one anonymous offline HTML file with dark mode, plain English, visible steps, a formula chooser and replayable practice. Keep links and raw material private. Provide a separate coverage report, verify the numerical results and test the controls. State any remaining gaps.
 
 ## Evidence to open first
 
@@ -46,6 +46,10 @@ Start with the clock left on screen at the end of CS1. Every helper saves time o
 | 26–29 | Change a real workload. Choose and defend a split. | Is the work limited by its data, its dependencies or the cost of splitting it? |
 
 Cover Q01–Q14 on practice pages 3–4. Use D26-Q5a and Q5b, M26-Q3 and Q5b, J25-Q2 and Q4. Mark any deeper transport material as a CS4 preview. Explain why reduction levels, number of additions and message time are different. Check the original image on page 2 of March 2026 for exponents.
+
+## Reading order
+
+Show a short everyday setup with bullet points. Place the interactive diagram on the left and the question with numbered working on the right. On a narrow screen preserve that reading order in one column. Show intermediate values, units, totals and comparisons before any answer. Offer slower arithmetic on request. Include glossary terms, a calculator and a progress index. Test the starting case and one changed case before releasing the file.
 
 ## Acceptance checks
 

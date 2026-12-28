@@ -2,6 +2,17 @@
 
 An offline HTML project for learning one idea at a time. Start with a situation you can picture. Make one prediction, try a change and see whether the explanation holds. Work through the formula after you know the question it answers.
 
+## Study CS2
+
+**[Open CS2 · Parallelization paradigms](lessons/CS02.html)** · [Browse the glossary](course/CS02_Glossary.md) · [Review coverage](lessons/CS02.coverage.json)
+
+Start at the lunch stall. Read the short setup, move the clock on the left, then follow the comparison beside it. On a phone the question comes after the picture. All 40 steps show the main reasoning before the choices. The slower explanations, glossary and calculator do not mark questions as answered.
+
+- Use **Index** for the nine topics, the next unfinished step, the 14 numerical sets, the formula guide and the exam questions.
+- The progress bar measures steps explored. A correct response, an answer reveal or moving on from a reading step completes that step. Answers shown are recorded separately. Optional questions add no progress requirement.
+- The current step, answers and theme can be saved in local browser storage. This revision starts a new progress record. Moving the file or switching browsers can start another one. To share a lesson, send just the HTML.
+- The author inputs are [CS02.json](lessons/CS02.json) and [CS02.js](lessons/CS02.js). The lesson maps all 29 slides and 42 equations. It includes six directly mapped exam questions and four related examples.
+
 ## Start here
 
 Open [index.html](index.html) in a browser after extracting the project. It lists every session, the mapped practice items and the related paper questions. Open [the three visual labs](lessons/MLSO_Coffee_Labs.html) directly to learn. No installation, account, API key or web connection is needed to read a lesson. If a preview shows code or disables buttons, save the HTML and open it in a browser.
@@ -14,7 +25,7 @@ Open [index.html](index.html) in a browser after extracting the project. It list
 
 Choose the lab at the top, then select an answer or use the labelled controls. A wrong choice gives a reason and a way to try again. A hint points to the detail to look at. Answer reveal shows the working. Use the labelled arrow at the bottom to move on. Restart clears the current lab. The theme setting is stored locally where the browser permits it.
 
-The three labs are a sample. The next two full contact sessions are specified in [course/NEXT.md](course/NEXT.md). This project includes the instructions, source map, example and player needed to author them. The build command assembles authored material. A teaching assistant or author still needs to read the sources, create the content and check the results.
+The three labs are a sample. See [course/NEXT.md](course/NEXT.md) for the first two session briefs. The build command assembles authored material. A teaching assistant or author still needs to read the sources, create the content and check the results.
 
 ## What is mapped
 
@@ -50,17 +61,20 @@ Keep console output containing links private. A successful file match only confi
 
 ## Build and verify
 
-The [format guide](.agents/skills/teach-mlso/references/format.md) defines the lesson JSON, scene functions and coverage rules. The [teaching guide](.agents/skills/teach-mlso/references/teaching.md) gives a routine for building intuition and marking answers. The example demonstrates the complete player and drawing API.
+The [format guide](.agents/skills/teach-mlso/references/format.md) defines the lesson JSON, scene functions and coverage rules. The [teaching guide](.agents/skills/teach-mlso/references/teaching.md) gives a routine for building intuition and marking answers. The full-session player uses the structured input demonstrated by CS02. The compact sample keeps its own player.
 
 ```sh
 python tools/lesson.py build examples/labs.json examples/labs.js lessons/MLSO_Coffee_Labs.html --example
+python tools/lesson.py build lessons/CS02.json lessons/CS02.js lessons/CS02.html --session CS2
+python tools/glossary.py CS02
 python tools/course_map.py
 python tools/home.py
 python -m unittest discover -s tests
 node tests/player.cjs
+node tests/cs02.cjs
 ```
 
-The last command needs Node.js 18+ and uses no dependencies. It tests the built example’s handlers and calculations using a minimal document model. For layout checks, `python tests/browser_smoke.py` is an optional separate test for environments with Playwright and its Chromium browser installed. Use the manual review in the format guide as well.
+The two Node.js 18+ tests use a minimal document model. They test the built sample and CS2 without additional packages. Run `python tests/cs02_browser.py` on a machine with Playwright and Chromium to check both CS2 layouts. For layout checks, `python tests/browser_smoke.py` is an optional separate test for environments with Playwright and its Chromium browser installed. Use the manual review in the format guide as well.
 
 After authoring a complete session use `--session CS1` or the matching session ID. The build writes one standalone HTML file plus an author coverage report. It checks for missing page, practice and paper references. Inspect the explanations and solutions separately. Run `python tools/home.py` again to include the newly built lesson on the home page.
 

@@ -15,6 +15,29 @@ Carry one setting through a chapter. Familiar objects should correspond to a rea
 5. **Apply it.** Show a complete slide problem, a near miss and a fresh question. Leave a learner who knows the formula a challenge about when it fails. For design questions ask for a trade-off, a diagram, a reason and one possible failure.
 6. **Return to the decision.** Connect the answer to money, power, waiting, memory or reliability. Close with one sentence a learner could say aloud and a next-day question with changed numbers.
 
+## Calculation check
+
+Teach a worked example first. Use words for the question and a picture for the situation. Show the reasoning needed to answer with the explanation panels shut. Then test the interpretation or change the inputs for independent practice. Prefer short, parallel bullets over long blocks. Keep definitions in a searchable glossary that opens and closes without changing the current step.
+
+- Count the roles. State whether the organiser is included, whether everyone starts together, whether tasks can be cut up and what each label in the picture counts.
+- Label each operation by what it finds. Show the inputs, substituted arithmetic, intermediate result and unit on screen. Explain why to add, divide, subtract one, take the maximum, round up, count levels or convert units. Explain which clock is running at each stage.
+- Trace the original and changed case to their totals. Show the subtraction or ratio linking them. Compare the result with the clock, picture or an estimate. Recompute the visible equations when a control changes. Clearly label fixed question inputs when a live diagram can move away from them.
+- Put slow arithmetic in a separate, ungraded expansion. Break division into equal groups and a remainder. Show the decimal and its unit. Keep full precision for later calculations and mark rounded values with ≈. Give calculator instructions for powers, roots and logs. Give changed-number attempts complete working after check or reveal.
+- Repeat this check for introductory stories, graph labels, tables, exam applications and review. Test the opening before the first click. A displayed total without its arithmetic is a defect even if the final answer is right.
+
+### A worked example
+
+Packing alone takes 24 minutes. The leader already knows the job and packs too. Training is one helper at a time. Packing starts only after training.
+
+| Find | Four people | Five people |
+| --- | --- | --- |
+| Extra helpers | 4 − 1 = 3 | 5 − 1 = 4 |
+| Teaching time | 3 × 2 = 6 min | 4 × 2 = 8 min |
+| Packing time | 24 ÷ 4 = 6 min | 24 ÷ 5 = 4.8 min |
+| Finish | 6 + 6 = 12 min | 8 + 4.8 = 12.8 min |
+
+The wait grows by 12.8 − 12 = 0.8 minute. Multiply by 60 to get 48 seconds. Explain in the slower route that 24 = 5 × 4 + 4. Split the 4 remaining minutes into 40 tenths. Each person gets 8 tenths more. Return to the decision by changing the training rule.
+
 ## The formula test
 
 Beside each formula answer these in this order.

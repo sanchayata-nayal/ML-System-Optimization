@@ -64,6 +64,12 @@ footer{margin:32px 0;color:#a9bdd4;font-size:14px}
 <h2>Explore the sessions</h2>
 <p>Open a row to find the slides, exercises and related exam questions. A mapped session is a study guide. Complete lessons get their own button when they are ready.</p>
 """
+    if all((ROOT/'lessons'/('CS02.'+ext)).is_file() for ext in ('html','coverage.json')):
+        start=start.replace('<h2>Explore the sessions</h2>',"""<section>
+<h2>CS2 · Parallelization paradigms</h2>
+<p>Start with four people packing lunch. Add a helper and follow both clocks. Try 40 illustrated steps, with the main calculations in view, a glossary and a calculator.</p>
+<a class="start" href="lessons/CS02.html">Open CS2 →</a>
+</section><h2>Explore the sessions</h2>""")
     sections=''.join(section(data,k,u) for k,u in data['units'].items())
     return start+sections+'<footer>Independent study map · CS1–6 use the original decks and PDFs. CS7–8 use additional session PDFs. CS9–16 await confirmation.</footer></main></body></html>\n'
 

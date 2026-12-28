@@ -1,0 +1,406 @@
+{
+  "slides": {
+    "1": [
+      "One more helper / Two lunch teams, one deadline",
+      "One more helper / One tiny square in a photo"
+    ],
+    "2": [
+      "One more helper / Two lunch teams, one deadline",
+      "One more helper / One tiny square in a photo"
+    ],
+    "3": [
+      "One more helper / Two lunch teams, one deadline",
+      "One more helper / One tiny square in a photo"
+    ],
+    "4": [
+      "One more helper / Two lunch teams, one deadline",
+      "One more helper / One tiny square in a photo",
+      "Recall and apply / Back at the lunch stall"
+    ],
+    "5": [
+      "One more helper / From lunch boxes to training a model",
+      "Recall and apply / Choose a formula by reading the story"
+    ],
+    "6": [
+      "One more helper / The price of one more GPU",
+      "Recall and apply / Back at the lunch stall"
+    ],
+    "7": [
+      "One more helper / The quickest team"
+    ],
+    "8": [
+      "One rule, many inputs / Twelve pixels, three workers",
+      "One rule, many inputs / Two editors and the same photo",
+      "Exam room / Exam practice · What did you divide?"
+    ],
+    "12": [
+      "One rule, many inputs / Two editors and the same photo",
+      "Many answers become one / One column for each model setting",
+      "Exam room / Exam practice · What did you divide?"
+    ],
+    "9": [
+      "One rule, many inputs / Ten boxes and four hands",
+      "Exam room / Exam practice · The checkout line",
+      "Recall and apply / Choose a formula by reading the story",
+      "Recall and apply / Practice · Add, join, announce"
+    ],
+    "10": [
+      "One rule, many inputs / One supply hatch for every cook"
+    ],
+    "11": [
+      "Many answers become one / Sixteen bills, one total",
+      "Many answers become one / More people, more joining",
+      "Exam room / Exam practice · Two separate clocks",
+      "Exam room / Exam practice · A deeper tree",
+      "Recall and apply / Choose a formula by reading the story",
+      "Recall and apply / Practice · Add, join, announce"
+    ],
+    "13": [
+      "Different jobs at once / One tray bakes while the next is prepared",
+      "Exam room / Exam practice · What did you divide?",
+      "Exam room / Exam practice · A tree learns from mistakes",
+      "Recall and apply / Back at the lunch stall"
+    ],
+    "14": [
+      "Different jobs at once / Three jobs leave the starting line",
+      "Exam room / Exam practice · The checkout line",
+      "Recall and apply / Choose a formula by reading the story"
+    ],
+    "18": [
+      "Different jobs at once / Three jobs leave the starting line",
+      "Different jobs at once / When the labels cost more than the job",
+      "Exam room / Exam practice · Two separate clocks",
+      "Exam room / Exam practice · A deeper tree",
+      "Exam room / Exam practice · A tree learns from mistakes",
+      "Recall and apply / Practice · Add, join, announce"
+    ],
+    "15": [
+      "Different jobs at once / The worker holding everyone up"
+    ],
+    "16": [
+      "Different jobs at once / Five trials and three GPUs",
+      "Recall and apply / Choose a formula by reading the story"
+    ],
+    "17": [
+      "Different jobs at once / A deadline we can prove"
+    ],
+    "19": [
+      "Sort and merge / Three sorted lists, one jumbled day",
+      "Exam room / Exam practice · The final leaderboard"
+    ],
+    "20": [
+      "Sort and merge / Sorting a hand of eight cards"
+    ],
+    "22": [
+      "Sort and merge / One picture, two ways to count",
+      "Sort and merge / Four workers and a finish-time promise",
+      "Recall and apply / Choose a formula by reading the story"
+    ],
+    "21": [
+      "Sort and merge / A million cards, one last merge"
+    ],
+    "23": [
+      "Multiply in blocks / Four bills from two price lists",
+      "Multiply in blocks / When each square holds a smaller grid"
+    ],
+    "24": [
+      "Multiply in blocks / Seven multiplications for the same four bills",
+      "Multiply in blocks / One saving repeated ten times"
+    ],
+    "25": [
+      "Multiply in blocks / One saving repeated ten times",
+      "Multiply in blocks / Small squares, growing work"
+    ],
+    "26": [
+      "Choose the split / Many editors, one final video",
+      "Exam room / Exam practice · The final leaderboard",
+      "Recall and apply / Choose a formula by reading the story",
+      "Recall and apply / Back at the lunch stall"
+    ],
+    "27": [
+      "Choose the split / A sound wave and a hot plate"
+    ],
+    "28": [
+      "Choose the split / Three ways to divide one training step",
+      "Exam room / Exam practice · What did you divide?"
+    ],
+    "29": [
+      "Choose the split / Three ways to divide one training step",
+      "Exam room / Exam practice · A tree learns from mistakes",
+      "Recall and apply / Choose a formula by reading the story",
+      "Recall and apply / Back at the lunch stall"
+    ]
+  },
+  "practice": {
+    "Q01": [
+      "One more helper / From lunch boxes to training a model",
+      "One more helper / The price of one more GPU",
+      "One more helper / The quickest team"
+    ],
+    "Q02": [
+      "One rule, many inputs / Twelve pixels, three workers"
+    ],
+    "Q03": [
+      "One rule, many inputs / Ten boxes and four hands"
+    ],
+    "Q04": [
+      "One rule, many inputs / One supply hatch for every cook"
+    ],
+    "Q05": [
+      "Many answers become one / Sixteen bills, one total",
+      "Many answers become one / More people, more joining"
+    ],
+    "Q06": [
+      "Different jobs at once / Three jobs leave the starting line"
+    ],
+    "Q07": [
+      "Different jobs at once / The worker holding everyone up"
+    ],
+    "Q08": [
+      "Different jobs at once / Five trials and three GPUs",
+      "Different jobs at once / A deadline we can prove"
+    ],
+    "Q09": [
+      "Different jobs at once / When the labels cost more than the job"
+    ],
+    "Q10": [
+      "Sort and merge / Sorting a hand of eight cards"
+    ],
+    "Q12": [
+      "Sort and merge / One picture, two ways to count"
+    ],
+    "Q11": [
+      "Sort and merge / A million cards, one last merge",
+      "Sort and merge / Four workers and a finish-time promise"
+    ],
+    "Q13": [
+      "Multiply in blocks / Four bills from two price lists",
+      "Multiply in blocks / When each square holds a smaller grid"
+    ],
+    "Q14": [
+      "Multiply in blocks / One saving repeated ten times",
+      "Multiply in blocks / Small squares, growing work"
+    ]
+  },
+  "papers": {
+    "D26-Q5a": [
+      "Exam room / Exam practice · The checkout line"
+    ],
+    "D26-Q5b": [
+      "Exam room / Exam practice · Two separate clocks"
+    ],
+    "M26-Q5b": [
+      "Exam room / Exam practice · A deeper tree"
+    ],
+    "M26-Q3": [
+      "Exam room / Exam practice · The final leaderboard"
+    ],
+    "J25-Q2": [
+      "Exam room / Exam practice · What did you divide?"
+    ],
+    "J25-Q4": [
+      "Exam room / Exam practice · A tree learns from mistakes"
+    ]
+  },
+  "equations": {
+    "1": [
+      "One more helper / From lunch boxes to training a model"
+    ],
+    "2": [
+      "One more helper / From lunch boxes to training a model"
+    ],
+    "3": [
+      "One more helper / The price of one more GPU"
+    ],
+    "4": [
+      "One more helper / The quickest team"
+    ],
+    "5": [
+      "One more helper / The quickest team"
+    ],
+    "6": [
+      "One more helper / The quickest team"
+    ],
+    "7": [
+      "One rule, many inputs / Twelve pixels, three workers"
+    ],
+    "8": [
+      "One rule, many inputs / Twelve pixels, three workers"
+    ],
+    "9": [
+      "One rule, many inputs / Ten boxes and four hands"
+    ],
+    "10": [
+      "One rule, many inputs / Ten boxes and four hands"
+    ],
+    "11": [
+      "One rule, many inputs / Ten boxes and four hands"
+    ],
+    "12": [
+      "One rule, many inputs / One supply hatch for every cook"
+    ],
+    "13": [
+      "One rule, many inputs / One supply hatch for every cook"
+    ],
+    "14": [
+      "One rule, many inputs / One supply hatch for every cook"
+    ],
+    "15": [
+      "Many answers become one / Sixteen bills, one total",
+      "Many answers become one / More people, more joining"
+    ],
+    "16": [
+      "Many answers become one / Sixteen bills, one total",
+      "Many answers become one / More people, more joining"
+    ],
+    "17": [
+      "Different jobs at once / Three jobs leave the starting line"
+    ],
+    "18": [
+      "Different jobs at once / Three jobs leave the starting line"
+    ],
+    "19": [
+      "Different jobs at once / Three jobs leave the starting line"
+    ],
+    "20": [
+      "Different jobs at once / The worker holding everyone up"
+    ],
+    "21": [
+      "Different jobs at once / The worker holding everyone up"
+    ],
+    "22": [
+      "Different jobs at once / The worker holding everyone up"
+    ],
+    "23": [
+      "Different jobs at once / Five trials and three GPUs"
+    ],
+    "24": [
+      "Different jobs at once / A deadline we can prove"
+    ],
+    "25": [
+      "Different jobs at once / A deadline we can prove"
+    ],
+    "26": [
+      "Different jobs at once / A deadline we can prove"
+    ],
+    "27": [
+      "Different jobs at once / Three jobs leave the starting line"
+    ],
+    "28": [
+      "Different jobs at once / Three jobs leave the starting line"
+    ],
+    "29": [
+      "Different jobs at once / When the labels cost more than the job"
+    ],
+    "30": [
+      "Sort and merge / Sorting a hand of eight cards"
+    ],
+    "31": [
+      "Sort and merge / A million cards, one last merge"
+    ],
+    "32": [
+      "Sort and merge / A million cards, one last merge"
+    ],
+    "33": [
+      "Sort and merge / One picture, two ways to count",
+      "Sort and merge / Four workers and a finish-time promise"
+    ],
+    "34": [
+      "Sort and merge / Four workers and a finish-time promise"
+    ],
+    "35": [
+      "Multiply in blocks / Four bills from two price lists",
+      "Multiply in blocks / When each square holds a smaller grid"
+    ],
+    "36": [
+      "Multiply in blocks / When each square holds a smaller grid"
+    ],
+    "37": [
+      "Multiply in blocks / Seven multiplications for the same four bills",
+      "Multiply in blocks / One saving repeated ten times"
+    ],
+    "38": [
+      "Multiply in blocks / Seven multiplications for the same four bills"
+    ],
+    "39": [
+      "Multiply in blocks / One saving repeated ten times",
+      "Multiply in blocks / Small squares, growing work"
+    ],
+    "40": [
+      "Multiply in blocks / One saving repeated ten times",
+      "Multiply in blocks / Small squares, growing work"
+    ],
+    "41": [
+      "Choose the split / Many editors, one final video"
+    ],
+    "42": [
+      "Choose the split / Many editors, one final video"
+    ]
+  },
+  "optional_paper_connections": {
+    "Dec 2026 · Q1": {
+      "reference": "December 2026 midsem · p. 1 · Q1 · 6 marks · CS1 connection",
+      "question": "Would 64 machines meet a 15× target?",
+      "location": "One more helper / From lunch boxes to training a model"
+    },
+    "Dec 2026 · Q4": {
+      "reference": "December 2026 midsem · p. 2 · Q4 · 7 marks · CS6 and CS8 connection",
+      "question": "How do several workers teach one model?",
+      "location": "Many answers become one / One column for each model setting"
+    },
+    "Mar 2026 · Q4": {
+      "reference": "March 2026 midsem · p. 2 · Q4 · 7 marks · CS5 connection",
+      "question": "How can a failed worker rejoin a forest?",
+      "location": "Different jobs at once / One tray bakes while the next is prepared"
+    },
+    "Jun 2025 · Q1": {
+      "reference": "June 2025 midsem · p. 1 · Q1 · 6 marks · CS1 connection",
+      "question": "Why can a fifth worker sit idle?",
+      "location": "Choose the split / Many editors, one final video"
+    }
+  },
+  "session": {
+    "title": "CS2 · Parallelization paradigms | ML System Optimization",
+    "steps": 40,
+    "percent_per_step": 2.5,
+    "glossary_terms": 101,
+    "topics": [
+      {
+        "topic": "One more helper",
+        "steps": 5
+      },
+      {
+        "topic": "One rule, many inputs",
+        "steps": 4
+      },
+      {
+        "topic": "Many answers become one",
+        "steps": 3
+      },
+      {
+        "topic": "Different jobs at once",
+        "steps": 6
+      },
+      {
+        "topic": "Sort and merge",
+        "steps": 5
+      },
+      {
+        "topic": "Multiply in blocks",
+        "steps": 5
+      },
+      {
+        "topic": "Choose the split",
+        "steps": 3
+      },
+      {
+        "topic": "Exam room",
+        "steps": 6
+      },
+      {
+        "topic": "Recall and apply",
+        "steps": 3
+      }
+    ]
+  }
+}

@@ -23,6 +23,13 @@ Read `references/teaching.md` and `references/format.md`. For CS1 or CS2 also re
 - Produce original diagrams and wording. No requester names, profile details, personal chat, instructor impersonation, endorsements, private links, or embedded slide images. Don't rely on an online service. Use dark mode initially, a light switch, step count, back, restart, immediate correctness text and a clear next action.
 - For a full session, divide chapters into short tracks. Use the shared player in `assets/` or improve it when justified. Author a material JSON and subject-specific scene JavaScript per session. Consult `examples/labs.json` and `examples/labs.js` when the project is available. The full-session command generates an audit map. Never use example mode to evade gaps.
 
+## Teach before testing
+
+- Put a short everyday setup across the page first. Use concrete bullet points for the givens, roles, order of events and units. Then place the moving diagram on the left and the question with its visible numbered working on the right. On phones stack setup, diagram, question, working, then choices in that order. Use a descriptive title so the quiz comes after the context.
+- Assume no mental arithmetic. Show the main arithmetic for every example **before the learner has to answer**. Account for every number shown in the diagram, including the starting case and each changed case. Keep extra detail one tap away. Opening it, looking up words or using the calculator must leave the attempt intact. Follow the calculation check in `references/teaching.md`.
+- Keep a separate, searchable glossary inside the HTML. Define unfamiliar terms briefly where they first occur. Offer a short definition and a concrete example. Link the relevant terms on each step. Keep visible session and topic progress, counts remaining, a topic index, a way to resume, a calculator, hint, specific correction and next action. Derive totals from the session data.
+- Use the full player in `assets/session/` for every `--session` lesson. Reserve the compact sample player for `--example` only. Check a complete calculation and a changed input without opening a solution. Test that structured explanations remain visible on both themes.
+
 ## Deliver
 
 Build with `python scripts/lessons.py build lessons/CS01.json lessons/CS01.js lessons/CS01.html --session CS1` from this folder, adjusting paths to the project. Test the actual lesson using `references/format.md`. Check all arithmetic independently, scan for identifiers, and report real limitations. Give the shareable HTML first. Keep raw materials, detailed provenance and private links out of learner output. No automatic publication.

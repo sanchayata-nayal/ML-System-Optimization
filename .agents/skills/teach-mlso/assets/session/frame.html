@@ -1,0 +1,31 @@
+<!doctype html><html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title><style>@@STYLE@@</style></head><body>
+<header><div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="var(--mint)" rx="12"/><path d="M9 20H13Q15 20 17 16L18 14Q20 10 23 10H31M13 20H31M13 20Q15 20 17 24L18 26Q20 30 23 30H31" fill="none" stroke="var(--on)" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>ML System Optimization</b><small>@@SUBJECT@@</small></div></div>
+<div class="quick"><button data-index="all" id="map">☷ &nbsp;Lesson index</button><button data-index="practice">@@PRACTICE@@ numericals</button><button data-index="exam">Exam room</button><button data-index="formula">Formulas</button></div><button id="theme">Light</button></header>
+<div class="sticky"><div class="dash"><button id="journey" data-index="topics" aria-label="Session progress. Open your topic index."><span class="sessionBar"><span class="jline"><b id="pct"></b><span id="left"></span></span><span class="rail" role="progressbar" aria-label="Steps covered" aria-valuemin="0" aria-valuemax="@@STEPS@@" id="bar"><i id="level"></i></span></span><span class="topicBar"><b id="here"></b><span id="topicCount"></span></span><span class="jbutton">Index ☷</span></button><div class="assist"><button id="words">Glossary</button><button id="mathpad" aria-label="Open calculator" title="Calculator"><span aria-hidden="true">±</span> Calc</button></div></div></div>
+<div class="wrap">
+<aside><div class="asideTitle">CHAPTERS</div><nav id="tracks" aria-label="Chapters"></nav><div id="overall"></div><button id="again">Start over</button></aside>
+<main>
+<div class="meter"><button id="chapter" data-index="all"></button><span id="position"></span><div id="dots" role="group" aria-label="Steps in this chapter"></div><button id="reset" title="Reset this step">↺ Reset step</button></div>
+<div id="lesson"></div><noscript>Please open this file in a web browser with JavaScript enabled.</noscript>
+<footer><span id="src"></span><span>Independent study material · Works offline</span></footer>
+</main></div>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="dhead"><h2 id="drawerTitle">@@LABEL@@ · Lesson index</h2><button id="close">Close ✕</button></div><div id="chooser"></div><div id="statusBox"></div><div id="links"></div></dialog>
+<dialog id="lex" aria-labelledby="lexhead"><div class="dhead"><h2 id="lexhead">Glossary</h2><button id="exitLex">Back to lesson ✕</button></div>
+<label for="findWord">Find a term, symbol or example</label><input autocomplete="off" type="search" id="findWord" placeholder="Search the glossary"><div class="between"><small id="termCount" role="status"></small><button class="quiet" id="allWords">Clear search</button></div><div id="entries"></div></dialog>
+<dialog id="calculator" aria-labelledby="calchead"><div class="dhead"><h2 id="calchead">Calculator</h2><button id="exitCalc">Close ✕</button></div>
+<p>Do one operation at a time. Use = after each step.</p><div class="display"><div id="calcTrail"></div><output id="total" aria-live="polite"></output></div>
+<div id="keypad"></div><p>Use xʸ for powers. For 2¹⁰, press 2, xʸ, 10, then =. Use √ or log₂ after a number.</p></dialog>
+<script id="material" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const lessons=JSON.parse(document.getElementById('material').textContent);
+const scenes=Object.create(null);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=(x,d=2)=>Number(x.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d});
+@@SCENES@@
+@@PLAYER@@
+</script></body></html>
